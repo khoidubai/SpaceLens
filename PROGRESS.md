@@ -2,29 +2,46 @@
 
 ## Current state — 2026-12-06 (Asia/Taipei)
 
-PHASE1-001 is complete: the pretrained MoGe-2 baseline and experimental partial
-room pipeline were implemented, executed and tested on Windows. Source branch
-`feat/windows/phase1-moge2` is published. Binary artifacts remain local, ignored
-and checksummed; no remote CI, mobile deployment or metric-accuracy result is claimed.
+PHASE1-001, VISUAL-001 and MULTIVIEW-001 are implemented and executed on Windows.
+Current handoff branch feat/windows/phase1-multiview is published; original MoGe
+baseline/locks are preserved. Local FastAPI/Three.js demo runs on port 8765 with
+real Quick Scan and Multi-View generation, durable test cases/history and exports.
+Binary artifacts remain local/ignored/checksummed. No ground-truth accuracy,
+complete room dimensions, remote CI or mobile result is claimed.
 
 ## Updates
 
-- MULTIVIEW-001 in progress on feat/windows/phase1-multiview, base cb2da93.
-  Official source/Apache V1 checkpoint pinned, separate environment preparation
-  in progress; real MapAnything execution still pending. Two genuine official
-  Desk photos are local and checksummed. Open3D Redwood livingroom sample was
-  rejected as synthetic, not counted as real-world evidence. Owner photos later.
-  Cases, dual web modes, pose exports and measured comparison routes implemented.
-  Four actual Quick Scan cases pass live artifact/ZIP integrity checks; 35 CPU/API
-  tests and JS syntax pass. Browser Quick Scan generation, full/LOD/pointcloud,
-  keyboard pan and reset verified; MapAnything GPU/browser checks remain pending.
+- MULTIVIEW-001: official Apache V1 MapAnything, separate Windows NumPy 2.1.3
+  runtime, exact source/checkpoint/DINOv2 code pins and strict shared-alias-aware
+  safetensors loading. Three actual two-view/518 runs succeeded without OOM;
+  373,002 points, 176,850 full triangles, 19,999 LOD, 3,741,598,720-byte allocator
+  peak. Uploaded matched-case inference: MoGe 1.076596 s vs MapAnything 1.663934 s;
+  worker totals 8.587577 vs 26.004281 s, individual executions rather than ranking.
+  Per-view arrays matched exactly over these three same-GPU runs.
+- Four genuine single-image cases executed: house, office, restaurant, Desk.
+  All exports reload and downloaded ZIP CRC/SHA checks pass. Qualitative review
+  found gaps/thin fragments and missing room closure; multi-view adds the second
+  wall-side view but does not demonstrate overall geometry-quality improvement.
+- 35 CPU/API tests PASS; both pip checks PASS; JS syntax PASS. Live upload/case/
+  Quick+Multi E2E PASS, pose/gauge/intrinsics/depth/GLB/schema validation PASS.
+  Browser actual generation in both modes, full/LOD/PLY render counts, both depth
+  views, orbit/zoom/pan/reset and camera-pose download hash verified. Small UI
+  selection-race and input-label issues corrected. Local server intentionally kept.
+- Three integration failures remain in history/evidence, with elapsed/allocator
+  metrics: package name collision, upstream Hub lookup and shared-alias loading.
+  Fixed before successful runs; no fake prediction or ignored required weights.
+  Open3D synthetic sample excluded. No user room capture or ground truth yet.
+- Room remains partial with two unclassified multi-view plane candidates and all
+  dimensions null. Next: owner overlapping captures/gravity/reference evidence,
+  view-indexed plane support/merging research, Mac import and artifact transfer.
+  See PHASE1_MULTIVIEW_001.md and MULTIVIEW-001-windows-02.md for exact resume steps.
 
-- VISUAL-001 in progress on feat/windows/phase1-visual-demo (base b7d8826).
+- VISUAL-001 source checkpoint cb2da93 (base b7d8826), now included in multi-view.
   FastAPI loopback service, isolated real GPU jobs, original-photo upload,
   locally cached Three.js viewer, partial room display and actual exports are
   implemented. 33 CPU/API tests PASS outside the sandbox; JS syntax check PASS.
-  Sandbox asyncio socketpair initialization was diagnosed as the reason for the
-  initial TestClient hang. Live CUDA/API and Windows browser E2E remain pending.
+  Sandbox asyncio socketpair initialization caused the initial TestClient hang;
+  outside-sandbox live CUDA/API and Windows browser E2E subsequently passed.
 
 - Changes: official-source review of all five requested models; isolated pinned
   Windows runtime; strict local-weight MoGe-2 adapter; finite/outlier filtering,

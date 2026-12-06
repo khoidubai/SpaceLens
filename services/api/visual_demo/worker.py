@@ -1,4 +1,4 @@
-"""One isolated real MoGe-2 GPU job, followed by cached-geometry LOD and room estimation."""
+"""One isolated real MoGe-2 or MapAnything GPU job with geometry, room and exports."""
 import argparse
 from dataclasses import asdict
 import hashlib

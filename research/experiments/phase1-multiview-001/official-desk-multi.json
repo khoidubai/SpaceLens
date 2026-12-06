@@ -1,0 +1,159 @@
+{
+  "case_id": "official-desk",
+  "mode": "multi",
+  "job_id": "aab1e7a0e81d4fbfa445d415e17c8fbd",
+  "metrics": {
+    "schema_version": "1.0.0",
+    "adapter": "mapanything",
+    "view_count": 2,
+    "started_utc": "2026-12-06T14:01:51.336075+00:00",
+    "timings_seconds": {
+      "model_loading": 11.384621300036088,
+      "preprocessing": 0.9840018999530002,
+      "inference": 1.7653043000027537,
+      "geometry_and_exports": 2.8703533000079915,
+      "total_reconstruction": 22.757339300005697
+    },
+    "timing_scope": "Inference includes official infer postprocessing and CPU output transfer; total includes checkpoint SHA verification and room/export generation",
+    "gpu_peak_allocated_bytes": 3741598720,
+    "gpu_peak_reserved_bytes": 4146069504,
+    "geometry": {
+      "valid_points": 373002,
+      "mesh_vertices": 92909,
+      "mesh_triangles": 176850,
+      "glb_bytes": 3609748,
+      "pointcloud_bytes": 5968275
+    },
+    "simplified_geometry": {
+      "valid_points": 373002,
+      "mesh_vertices": 11065,
+      "mesh_triangles": 19999,
+      "glb_bytes": 418024,
+      "pointcloud_bytes": 5968275
+    },
+    "checkpoint_bytes": 2253444224,
+    "coverage_proxies": {
+      "union_voxels_at_2cm_predicted_scale": 176421,
+      "valid_pixels_per_view": [
+        184225,
+        188777
+      ],
+      "note": "Predicted-scale support proxies, not ground-truth room coverage"
+    },
+    "accuracy": {
+      "ground_truth_available": false,
+      "metric_error": null
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch_cuda_runtime": "12.8"
+    },
+    "software": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "uniception": "0.1.7",
+      "numpy": "2.1.3",
+      "safetensors": "0.6.2"
+    }
+  },
+  "demo_metrics": {
+    "schema_version": "1.0.0",
+    "total_processing_seconds": 26.901509100105613,
+    "total_processing_scope": "Real MapAnything, per-view geometry, pose exports, partial room and ZIP; excludes upload/queue",
+    "simplified_geometry": {
+      "valid_points": 373002,
+      "mesh_vertices": 11065,
+      "mesh_triangles": 19999,
+      "glb_bytes": 418024,
+      "pointcloud_bytes": 5968275
+    },
+    "pipeline_metrics": "full/metrics.json"
+  },
+  "provenance": {
+    "schema_version": "1.0.0",
+    "adapter": "mapanything",
+    "source_commit": "c4680443d0c01edd8483852d1bd4660ab91f44f0",
+    "source_dirty": false,
+    "model_configuration": {
+      "source_repository": "https://github.com/facebookresearch/map-anything.git",
+      "source_revision": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+      "encoder_source_repository": "https://github.com/facebookresearch/dinov2.git",
+      "encoder_source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "model_repository": "facebook/map-anything-apache-v1",
+      "model_revision": "59bcb2c461d5439939f91e5608877db5c58363eb",
+      "checkpoint_sha256": "c77ba70391067e4a8e525117a2cafdfe34605130d04edd213ed429630ab82283",
+      "checkpoint_local": "models/map-anything-apache-v1",
+      "license": "Apache-2.0",
+      "checkpoint_selection": "Official smaller V1 Apache release for 8 GB feasibility; not the latest giant release",
+      "resize_long_edge": 518,
+      "fallback_long_edge": 280,
+      "max_views": 4,
+      "memory_efficient_inference": true,
+      "minibatch_size": 1,
+      "amp_dtype": "bf16",
+      "mesh_stride": 2,
+      "seed": 42
+    },
+    "attempts": [
+      {
+        "long_edge": 518,
+        "views": 2,
+        "status": "ok"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "view-00.jpg",
+        "sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215"
+      },
+      {
+        "name": "view-01.jpg",
+        "sha256": "a186834d16c2ac2b4ea2340024b5bc19e4b3316f814e73ccd17bfbc271789b20"
+      }
+    ],
+    "units": "meter",
+    "scale_source": "learned_metric_prior_uncalibrated",
+    "environment_lock_sha256": "8073fa68253b4dab1d99b068ae46a5b49078dbc68a5129a4cd0ca9f0a1d7d246",
+    "scope": "observed_multi_view_surface_estimates_not_complete_room",
+    "world_gauge_change": "Rigid transform to first predicted camera; original poses preserved; no scale change",
+    "mesh_policy": "Per-view continuous surfaces concatenated; no cross-view hole filling or watertight completion"
+  },
+  "verification": {
+    "status": "pass",
+    "point_count": 373002,
+    "camera_count": 2,
+    "meshes": {
+      "scene.glb": {
+        "vertices": 92909,
+        "triangles": 176850,
+        "size_bytes": 3609748
+      },
+      "scene_simplified.glb": {
+        "vertices": 11065,
+        "triangles": 19999,
+        "size_bytes": 418024
+      }
+    },
+    "pinhole_self_consistency": [
+      {
+        "view": 0,
+        "median_px": 1.8519591906626425,
+        "p95_px": 5.041889979695817,
+        "interpretation": "Model point rays vs estimated pinhole intrinsics; self-consistency, not ground-truth accuracy"
+      },
+      {
+        "view": 1,
+        "median_px": 1.7269118115342355,
+        "p95_px": 4.848026421101161,
+        "interpretation": "Model point rays vs estimated pinhole intrinsics; self-consistency, not ground-truth accuracy"
+      }
+    ],
+    "room_dimensions": {
+      "width": null,
+      "depth": null,
+      "height": null
+    },
+    "output_directory_bytes": 33969497,
+    "ground_truth_evaluated": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "failures": [
+    {
+      "job_id": "6378c6d7c52b4644b24f2d1dad07f9ac",
+      "metrics": {
+        "status": "failed",
+        "type": "ModuleNotFoundError",
+        "message": "No module named 'scripts.reconstruct_multiview'",
+        "elapsed_seconds_until_failure": 0.0011177000124007463,
+        "gpu_peak_allocated_bytes": null,
+        "gpu_peak_reserved_bytes": null
+      }
+    },
+    {
+      "job_id": "5a77545fa9e34b9b8ceedd2f821105cf",
+      "metrics": {
+        "status": "failed",
+        "type": "HTTPError",
+        "message": "HTTP Error 502: Bad Gateway or Proxy Error",
+        "elapsed_seconds_until_failure": 20.450181300053373,
+        "gpu_peak_allocated_bytes": 0,
+        "gpu_peak_reserved_bytes": 0
+      }
+    },
+    {
+      "job_id": "f2436c42097541dcb1cff0c72060cf12",
+      "metrics": {
+        "status": "failed",
+        "type": "RuntimeError",
+        "message": "Error(s) in loading state_dict for MapAnything:\n\tMissing key(s) in state_dict: \"dpt_feature_head.scratch.layer1_rn.weight\", \"dpt_feature_head.scratch.layer2_rn.weight\", \"dpt_feature_head.scratch.layer3_rn.weight\", \"dpt_feature_head.scratch.layer4_rn.weight\", \"dpt_feature_head.scratch.layer_rn.0.weight\", \"dpt_feature_head.scratch.layer_rn.1.weight\", \"dpt_feature_head.scratch.layer_rn.2.weight\", \"dpt_feature_head.scratch.layer_rn.3.weight\", \"dpt_feature_head.scratch.refinenet1.out_conv.weight\", \"dpt_feature_head.scratch.refinenet1.out_conv.bias\", \"dpt_feature_head.scratch.refinenet1.resConfUnit1.conv1.weight\", \"dpt_feature_head.scratch.refinenet1.resConfUnit1.conv1.bias\", \"dpt_feature_head.scratch.refinenet1.resConfUnit1.conv2.weight\", \"dpt_feature_head.scratch.refinenet1.resConfUnit1.conv2.bias\", \"dpt_feature_head.scratch.refinenet1.resConfUnit2.conv1.weight\", \"dpt_feature_head.scratch.refinenet1.resConfUnit2.conv1.bias\", \"dpt_feature_head.scratch.refinenet1.resConfUnit2.conv2.weight\", \"dpt_feature_head.scratch.refinenet1.resConfUnit2.conv2.bias\", \"dpt_feature_head.scratch.refinenet2.out_conv.weight\", \"dpt_feature_head.scratch.refinenet2.out_conv.bias\", \"dpt_feature_head.scratch.refinenet2.resConfUnit1.conv1.weight\", \"dpt_feature_head.scratch.refinenet2.resConfUnit1.conv1.bias\", \"dpt_feature_head.scratch.refinenet2.resConfUnit1.conv2.weight\", \"dpt_feature_head.scratch.refinenet2.resConfUnit1.conv2.bias\", \"dpt_feature_head.scratch.refinenet2.resConfUnit2.conv1.weight\", \"dpt_feature_head.scratch.refinenet2.resConfUnit2.conv1.bias\", \"dpt_feature_head.scratch.refinenet2.resConfUnit2.conv2.weight\", \"dpt_feature_head.scratch.refinenet2.resConfUnit2.conv2.bias\", \"dpt_feature_head.scratch.refinenet3.out_conv.weight\", \"dpt_feature_head.scratch.refinenet3.out_conv.bias\", \"dpt_feature_head.scratch.refinenet3.resConfUnit1.conv1.weight\", \"dpt_feature_head.scratch.refinenet3.resConfUnit1.conv1.bias\", \"dpt_feature_head.scratch.refinenet3.resConfUnit1.conv2.weight\", \"dpt_feature_head.scratch.refinenet3.resConfUnit1.conv2.bias\", \"dpt_feature_head.scratch.refinenet3.resConfUnit2.conv1.weight\", \"dpt_feature_head.scratch.refinenet3.resConfUnit2.conv1.bias\", \"dpt_feature_head.scratch.refinenet3.resConfUnit2.conv2.weight\", \"dpt_feature_head.scratch.refinenet3.resConfUnit2.conv2.bias\", \"dpt_feature_head.scratch.refinenet4.out_conv.weight\", \"dpt_feature_head.scratch.refinenet4.out_conv.bias\", \"dpt_feature_head.scratch.refinenet4.resConfUnit2.conv1.weight\", \"dpt_feature_head.scratch.refinenet4.resConfUnit2.conv1.bias\", \"dpt_feature_head.scratch.refinenet4.resConfUnit2.conv2.weight\", \"dpt_feature_head.scratch.refinenet4.resConfUnit2.conv2.bias\", \"dpt_feature_head.input_process.0.0.0.weight\", \"dpt_feature_head.input_process.0.0.0.bias\", \"dpt_feature_head.input_process.0.0.1.weight\", \"dpt_feature_head.input_process.0.0.1.bias\", \"dpt_feature_head.input_process.0.1.weight\", \"dpt_feature_head.input_process.1.0.0.weight\", \"dpt_feature_head.input_process.1.0.0.bias\", \"dpt_feature_head.input_process.1.0.1.weight\", \"dpt_feature_head.input_process.1.0.1.bias\", \"dpt_feature_head.input_process.1.1.weight\", \"dpt_feature_head.input_process.2.0.0.weight\", \"dpt_feature_head.input_process.2.0.0.bias\", \"dpt_feature_head.input_process.2.1.weight\", \"dpt_feature_head.input_process.3.0.0.weight\", \"dpt_feature_head.input_process.3.0.0.bias\", \"dpt_feature_head.input_process.3.0.1.weight\", \"dpt_feature_head.input_process.3.0.1.bias\", \"dpt_feature_head.input_process.3.1.weight\", \"dpt_regressor_head.conv1.weight\", \"dpt_regressor_head.conv1.bias\", \"dpt_regressor_head.conv2.0.weight\", \"dpt_regressor_head.conv2.0.bias\", \"dpt_regressor_head.conv2.2.weight\", \"dpt_regressor_head.conv2.2.bias\", \"dense_head.0.scratch.layer1_rn.weight\", \"dense_head.0.scratch.layer2_rn.weight\", \"dense_head.0.scratch.layer3_rn.weight\", \"dense_head.0.scratch.layer4_rn.weight\", \"dense_head.0.scratch.layer_rn.0.weight\", \"dense_head.0.scratch.layer_rn.1.weight\", \"dense_head.0.scratch.layer_rn.2.weight\", \"dense_head.0.scratch.layer_rn.3.weight\". ",
+        "elapsed_seconds_until_failure": 17.76838859997224,
+        "gpu_peak_allocated_bytes": 0,
+        "gpu_peak_reserved_bytes": 0
+      }
+    }
+  ]
+}

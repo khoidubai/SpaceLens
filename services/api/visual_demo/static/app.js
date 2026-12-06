@@ -216,6 +216,9 @@ async function loadResult(id) {
   }
   $('same-scene').checked = !!state.activeCase?.same_scene;
   updateScanControls();
+  $('input-name').textContent = `${result.name} · ${state.inputs.length} ảnh`;
+  $('input-name').title = result.name;
+  $('rgb-size').textContent = '';
   clearViewer();
   state.result = result;
   const metrics = result.metrics;
@@ -285,6 +288,8 @@ function renderGallery() {
     button.append(thumbnail, document.createTextNode(`View ${index + 1}`));
     button.addEventListener('click', () => {
       $('rgb').src = image.url;
+      $('input-name').textContent = image.name;
+      $('input-name').title = image.name;
       if (image.depth && state.result) $('depth').src = image.depth;
       for (const item of $('view-gallery').children) item.classList.remove('active');
       button.classList.add('active');
@@ -315,7 +320,8 @@ async function refreshExperiments() {
   $('comparison-rows').replaceChildren();
   for (const row of data.rows) {
     const tr = document.createElement('tr');
-    const values = [(`${row.case_id || row.name} · ${row.mode === 'multi' ? 'MapAnything' : 'MoGe-2'}`), row.views, row.inference_seconds.toFixed(3) + ' s', row.total_processing_seconds.toFixed(2) + ' s', (row.gpu_peak_allocated_bytes / 1073741824).toFixed(2) + ' GiB', count(row.geometry.valid_points), bytes(row.geometry.glb_bytes)];
+    const caseName = state.cases.find(item => item.id === row.case_id)?.name || row.name;
+    const values = [(`${caseName} · ${row.mode === 'multi' ? 'MapAnything' : 'MoGe-2'}`), row.views, row.inference_seconds.toFixed(3) + ' s', row.total_processing_seconds.toFixed(2) + ' s', (row.gpu_peak_allocated_bytes / 1073741824).toFixed(2) + ' GiB', count(row.geometry.valid_points), bytes(row.geometry.glb_bytes)];
     for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; tr.append(cell); }
     $('comparison-rows').append(tr);
   }
@@ -350,7 +356,7 @@ for (const button of document.querySelectorAll('[data-scan]')) button.addEventLi
   if (state.busy) return;
   state.scanMode = button.dataset.scan;
   if (state.scanMode === 'multi' && state.inputs.length < 2) {
-    const found = state.cases.find(item => item.image_count > 1);
+    const found = state.activeCase?.input_ids.length > 1 ? state.activeCase : state.cases.find(item => item.image_count > 1);
     if (found) selectCase(found);
     else if (state.input) selectInput(state.input);
   } else if (state.input) selectInput(state.input);
@@ -427,6 +433,8 @@ $('history').addEventListener('change', async event => {
 });
 
 async function boot() {
+  const inputControls = [...document.querySelectorAll('[data-scan]'), ...['case-select', 'upload', 'sample', 'save-case', 'generate'].map($)];
+  inputControls.forEach(control => { control.disabled = true; });
   try { initializeViewer(); } catch (failure) { message('WebGL không khả dụng trong trình duyệt này.'); error(failure.message); }
   try {
     const [health, inputs, runs, multi] = await Promise.all([request('/api/health'), request('/api/inputs'), refreshHistory(), request('/api/multiview/health'), refreshCases(), refreshExperiments()]);
@@ -438,5 +446,9 @@ async function boot() {
     if (runs.length) await loadResult(runs[0].id);
     if (!state.ready) error('Chưa đủ CUDA/checkpoint/source để Generate. Bạn vẫn có thể xem kết quả đã chạy.');
   } catch (failure) { error(failure.message); }
+  finally {
+    inputControls.forEach(control => { control.disabled = false; });
+    updateScanControls();
+  }
 }
 boot();

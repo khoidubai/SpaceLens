@@ -33,8 +33,13 @@ is `feat/windows/phase1-multiview`, based on visual-demo checkpoint `cb2da93`.
 MoGe baseline source/weights/locks remain preserved. MapAnything Apache V1 is the
 smaller official checkpoint selected for the 8 GB feasibility profile; it is not
 the latest giant checkpoint. See configs/mapanything.json for exact revisions.
-Multi-view execution is pending until checkpoint/dependencies and real GPU
-validation succeed. Official paired Desk photographs are available locally;
+Multi-view execution succeeded on two official Desk photographs at long edge
+518: three real GPU runs, 373,002 points, 176,850 full triangles, 19,999 LOD faces,
+3,741,598,720-byte peak allocated GPU memory, actual camera poses/depth/GLB/PLY.
+Full GLB is 3,609,748 bytes; LOD 418,024 bytes. No CUDA OOM occurred. Three/four
+views are accepted by the bounded profile but VRAM support is not yet measured.
+Four genuine indoor cases ran through MoGe; real uploads, both model modes,
+browser controls and downloads passed. Official paired Desk photographs are local;
 owner photographs will be provided later. Mobile/Unity deployment stays deferred.
 
 Config precedence: committed base TOML -> committed OS example -> ignored
@@ -47,15 +52,20 @@ their own explicit loading behavior.
 
 - Initial infrastructure main commit is `bc55a57`; remote main was fetched.
 - Origin: `https://github.com/khoidubai/SpaceLens.git`.
-- Task branch: `feat/windows/phase1-moge2`, published and verified at source
-  checkpoint `3a3e5fdfb17b0f9c9151d48556d9b07fac952d42`; subsequent result/context
-  commits follow on the same branch. Main is unchanged by Phase 1.
+- Current handoff branch: `feat/windows/phase1-multiview`, published and verified
+  at source checkpoint `c4680443d0c01edd8483852d1bd4660ab91f44f0`; final result/UI/
+  context commits follow on this branch. Original MoGe branch remains available
+  at b7d8826. Main is unchanged. Fetch the final branch tip before continuing.
 - Remote branch rules and CI results have not been inspected.
 - Pinned official MoGe-2 ViT-S Normal weights and official sample are local,
   ignored and checksummed; no private capture or dataset was acquired. External
   artifact store/tracker is still unconfigured.
 - GPU inference and Windows tests were executed successfully. macOS/Xcode,
   iPhone, Android and cross-hardware repeatability have not been tested.
+- Local demo is running at http://127.0.0.1:8765/ with Quick Scan / Multi-View
+  modes, local case/run history and measured comparison/export. Restart after a
+  reboot with .venv-moge2's scripts/serve_visual_demo.py. All output payloads are
+  ignored/local; small experiment evidence is in research/experiments/phase1-multiview-001.
 - Baseline: 390,952 points; full mesh 189,916 triangles / 3,837,344-byte GLB;
   simplified mesh 19,999 triangles / 411,180-byte GLB. Scale is learned and
   uncalibrated. RANSAC found only two wall candidates; room dimensions are null.
@@ -74,3 +84,6 @@ explicitly authorized Phase 1 scope. Next evidence: overlapping views, orientati
 and a measured reference; next integration validation is macOS geometry/import.
 Keep room captures private. Any room imagery sharing needs consent and a defined
 retention/access policy. Do not invent benchmark results or research conclusions.
+Latest evidence/report: research/experiments/PHASE1_MULTIVIEW_001.md and
+docs/handoffs/MULTIVIEW-001-windows-02.md. Joint pose-estimated support remains
+partial: two unclassified planes, unknown dimensions, learned uncalibrated scale.

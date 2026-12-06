@@ -15,8 +15,9 @@ task/branch; split independent work into separate IDs.
 | ENV-001 | blocked | unassigned | chore/shared/env-001 | Broader runtime locks await system survey; scoped Windows MoGe-2 and CPU geometry locks are complete under PHASE1-001. |
 | PHASE1-001 | done | windows/codex | feat/windows/phase1-moge2 | Three GPU runs, verified exports/LOD and partial room schema, 27 passing tests, actual measurements, local viewer ZIP and Mac handoff. |
 | ROOM-EVIDENCE-001 | todo | project-owner | TBD | Supply overlapping views, orientation evidence and measured reference before claiming complete room dimensions. |
-| VISUAL-001 | in_progress | windows/codex | feat/windows/phase1-visual-demo | Integrate real MoGe-2 with local FastAPI/Three.js upload/view/export, test API and browser E2E, keep a Windows localhost service running and record handoff. |
-| MULTIVIEW-001 | in_progress | windows/codex | feat/windows/phase1-multiview | Execute official MapAnything on genuine paired indoor views in isolated environment; add cases, comparisons, two web modes and shared evidence. Preserve MoGe baseline. |
+| VISUAL-001 | done | windows/codex | feat/windows/phase1-multiview (includes cb2da93) | Real FastAPI/Three.js upload/inference/view/export; live GPU/API and browser QA passed; localhost 8765 retained. See MULTIVIEW-001-windows-02.md. |
+| MULTIVIEW-001 | done | windows/codex | feat/windows/phase1-multiview | Official Apache V1 in isolated env; 3 real two-view runs, cases/upload E2E, actual comparisons, pose/depth/GLB/PLY, browser QA and handoff. MoGe baseline preserved. |
+| MULTIVIEW-002 | todo | unassigned | TBD | Owner capture with better overlapping views/reference/gravity; broader multi-view scenes, 3–4-view VRAM evidence and plane-support/parametric constraints survey before new implementation. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external

@@ -1,0 +1,28 @@
+[
+  {
+    "reference": "aab1e7a0e81d4fbfa445d415e17c8fbd",
+    "other": "58f44de12cae42bb87f79fe058589d7b",
+    "same_hardware_only": true,
+    "arrays": {
+      "00/depth.npy": true,
+      "00/pointmap.npy": true,
+      "00/geometry_mask.npy": true,
+      "01/depth.npy": true,
+      "01/pointmap.npy": true,
+      "01/geometry_mask.npy": true
+    }
+  },
+  {
+    "reference": "aab1e7a0e81d4fbfa445d415e17c8fbd",
+    "other": "1aed3d188898423b9d65ba10aeb44a53",
+    "same_hardware_only": true,
+    "arrays": {
+      "00/depth.npy": true,
+      "00/pointmap.npy": true,
+      "00/geometry_mask.npy": true,
+      "01/depth.npy": true,
+      "01/pointmap.npy": true,
+      "01/geometry_mask.npy": true
+    }
+  }
+]

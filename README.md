@@ -16,6 +16,9 @@ Xem [setup/view/export](docs/VISUAL_DEMO.md) và
 [multi-view MapAnything, test cases và so sánh](docs/MULTIVIEW.md).
 MoGe-2 và MapAnything dùng hai môi trường riêng; giữ nguyên baseline để đối chiếu.
 Ảnh phòng cá nhân có thể bổ sung sau qua upload, không cần cài lại project.
+Đã chạy thực tế MapAnything Apache V1 với hai ảnh trên RTX 4060 Laptop 8 GB;
+xem [số liệu và giới hạn](research/experiments/PHASE1_MULTIVIEW_001.md) và
+[bàn giao Windows → macOS](docs/handoffs/MULTIVIEW-001-windows-02.md).
 
 ## Cấu trúc
 

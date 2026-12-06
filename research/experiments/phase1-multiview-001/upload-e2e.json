@@ -1,0 +1,186 @@
+{
+  "status": "pass",
+  "original_upload_bytes_preserved": true,
+  "rows": [
+    {
+      "case_id": "4f56010649934ed8af3abdb329eaac1c",
+      "mode": "quick",
+      "export_bytes": 19451155,
+      "export_sha256": "0f7860867903584d0fa12dc898baca8c1ae119ddaddd4b564c3ea7c3b61fb40a",
+      "exports_verified": true,
+      "job_id": "8a9148f86b2e4c75ad2d03ec257dc7bf",
+      "metrics": {
+        "schema_version": "1.0.0",
+        "status": "measured_single_run",
+        "started_utc": "2026-12-06T14:02:35.969130+00:00",
+        "timings_seconds": {
+          "checkpoint_verification": 0.1139332999009639,
+          "preprocessing": 0.14673620008397847,
+          "model_loading": 0.4281563999829814,
+          "inference": 1.0765963000012562,
+          "geometry_and_exports": 1.9967745000030845,
+          "total_reconstruction": 4.297293599927798
+        },
+        "gpu_peak_allocated_bytes": 1188314112,
+        "gpu_peak_reserved_bytes": 1499463680,
+        "gpu_memory_scope": "PyTorch allocator for this process, includes model load; excludes desktop/driver allocations",
+        "checkpoint_bytes": 140550416,
+        "geometry": {
+          "valid_points": 437300,
+          "rejected_points": 5068,
+          "mesh_vertices": 108071,
+          "mesh_triangles": 209168,
+          "pointcloud_bytes": 6997043,
+          "glb_bytes": 4240164
+        },
+        "depth": {
+          "min_m": 0.7912405133247375,
+          "max_m": 5.828588485717773,
+          "median_m": 2.937840223312378,
+          "valid_fraction": 1.0
+        },
+        "accuracy": {
+          "ground_truth_available": false,
+          "metric_error": null
+        },
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_total_bytes": 8585216000,
+          "torch_cuda_runtime": "12.8"
+        },
+        "software": {
+          "python": "3.12.10",
+          "os": "Windows-11-10.0.26300-SP0",
+          "architecture": "AMD64",
+          "packages": {
+            "torch": "2.7.1+cu128",
+            "torchvision": "0.22.1+cu128",
+            "numpy": "1.26.4",
+            "scipy": "1.14.1",
+            "pillow": "11.3.0",
+            "trimesh": "4.5.1",
+            "fast-simplification": "0.1.12",
+            "opencv-python-headless": "4.10.0.84",
+            "utils3d": "1.3"
+          }
+        }
+      },
+      "total_processing_seconds": 8.587577400030568,
+      "simplified_geometry": {
+        "mesh_vertices": 10876,
+        "mesh_triangles": 19999,
+        "glb_bytes": 415020,
+        "valid_points": 437300,
+        "pointcloud_bytes": 6997043
+      }
+    },
+    {
+      "case_id": "4f56010649934ed8af3abdb329eaac1c",
+      "mode": "multi",
+      "export_bytes": 27807319,
+      "export_sha256": "e715aec995e725f4638479baeff98d2aa2e2be293394a2262dc825fda93f54c6",
+      "exports_verified": true,
+      "job_id": "58f44de12cae42bb87f79fe058589d7b",
+      "metrics": {
+        "schema_version": "1.0.0",
+        "adapter": "mapanything",
+        "view_count": 2,
+        "started_utc": "2026-12-06T14:02:45.992759+00:00",
+        "timings_seconds": {
+          "model_loading": 11.343415900017135,
+          "preprocessing": 0.8600916999857873,
+          "inference": 1.6639339999528602,
+          "geometry_and_exports": 2.6922837999882177,
+          "total_reconstruction": 22.097769100102596
+        },
+        "timing_scope": "Inference includes official infer postprocessing and CPU output transfer; total includes checkpoint SHA verification and room/export generation",
+        "gpu_peak_allocated_bytes": 3741598720,
+        "gpu_peak_reserved_bytes": 4146069504,
+        "geometry": {
+          "valid_points": 373002,
+          "mesh_vertices": 92909,
+          "mesh_triangles": 176850,
+          "glb_bytes": 3609748,
+          "pointcloud_bytes": 5968275
+        },
+        "simplified_geometry": {
+          "valid_points": 373002,
+          "mesh_vertices": 11065,
+          "mesh_triangles": 19999,
+          "glb_bytes": 418024,
+          "pointcloud_bytes": 5968275
+        },
+        "checkpoint_bytes": 2253444224,
+        "coverage_proxies": {
+          "union_voxels_at_2cm_predicted_scale": 176421,
+          "valid_pixels_per_view": [
+            184225,
+            188777
+          ],
+          "note": "Predicted-scale support proxies, not ground-truth room coverage"
+        },
+        "accuracy": {
+          "ground_truth_available": false,
+          "metric_error": null
+        },
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "torch_cuda_runtime": "12.8"
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "torchvision": "0.22.1+cu128",
+          "uniception": "0.1.7",
+          "numpy": "2.1.3",
+          "safetensors": "0.6.2"
+        }
+      },
+      "total_processing_seconds": 26.00428099988494,
+      "verification": {
+        "status": "pass",
+        "point_count": 373002,
+        "camera_count": 2,
+        "meshes": {
+          "scene.glb": {
+            "vertices": 92909,
+            "triangles": 176850,
+            "size_bytes": 3609748
+          },
+          "scene_simplified.glb": {
+            "vertices": 11065,
+            "triangles": 19999,
+            "size_bytes": 418024
+          }
+        },
+        "pinhole_self_consistency": [
+          {
+            "view": 0,
+            "median_px": 1.8519591906626425,
+            "p95_px": 5.041889979695817,
+            "interpretation": "Model point rays vs estimated pinhole intrinsics; self-consistency, not ground-truth accuracy"
+          },
+          {
+            "view": 1,
+            "median_px": 1.7269118115342355,
+            "p95_px": 4.848026421101161,
+            "interpretation": "Model point rays vs estimated pinhole intrinsics; self-consistency, not ground-truth accuracy"
+          }
+        ],
+        "room_dimensions": {
+          "width": null,
+          "depth": null,
+          "height": null
+        },
+        "output_directory_bytes": 33969596,
+        "ground_truth_evaluated": false
+      },
+      "simplified_geometry": {
+        "valid_points": 373002,
+        "mesh_vertices": 11065,
+        "mesh_triangles": 19999,
+        "glb_bytes": 418024,
+        "pointcloud_bytes": 5968275
+      }
+    }
+  ]
+}

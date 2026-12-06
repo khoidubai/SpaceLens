@@ -1,5 +1,12 @@
 # Phase 1 Visual Demo — local FastAPI and Three.js
 
+The executed extension now includes **Quick Scan (MoGe-2)** and **Multi-View Scan
+(MapAnything Apache V1)**, named test cases, multiple-image upload, per-view depth,
+camera poses, failure history and measured comparisons. See [multi-view setup](MULTIVIEW.md),
+[actual pilot results](../research/experiments/PHASE1_MULTIVIEW_001.md) and
+[final Windows handoff](handoffs/MULTIVIEW-001-windows-02.md). The instructions below
+describe the retained Quick Scan baseline; both modes share the local viewer.
+
 Open **http://127.0.0.1:8765/** on Windows while the local server is running.
 This app extends the existing repository/pipeline. All reconstruction data comes
 from saved measured artifacts or an actual new MoGe-2 run, never a mock response.
