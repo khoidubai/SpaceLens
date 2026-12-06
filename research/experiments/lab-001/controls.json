@@ -1,0 +1,116 @@
+{
+  "status": "pass",
+  "runtime_after_unload": {
+    "status": "unloaded",
+    "last_cleanup": {
+      "allocated_after_unload": 0,
+      "reserved_after_unload": 0
+    },
+    "note": "Benchmark models are released after each configuration process"
+  },
+  "oom": {
+    "id": "EXP-20261206-165001-d2bd9087",
+    "status": "completed_with_failures",
+    "total_units": 2,
+    "rows": [
+      {
+        "id": "unit-0000-run-000",
+        "model_id": "da3-large",
+        "status": "failed",
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 5.32 GiB is free. 1.60 GiB allowed; Of the allocated memory 1.56 GiB is allocated by PyTorch, and 20.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+        "gpu_peak_allocated_bytes": 1670958080,
+        "gpu_peak_reserved_bytes": 1692401664,
+        "geometry_processing_seconds": null,
+        "export_seconds": 0
+      },
+      {
+        "id": "unit-0001-run-000",
+        "model_id": "da3-small",
+        "status": "completed",
+        "oom": null,
+        "error": null,
+        "gpu_peak_allocated_bytes": 295081472,
+        "gpu_peak_reserved_bytes": 341835776,
+        "geometry_processing_seconds": 0.33880279993172735,
+        "export_seconds": 0.07427310012280941
+      }
+    ]
+  },
+  "retry": {
+    "id": "EXP-20261206-165016-01eda610",
+    "status": "completed_with_failures",
+    "total_units": 1,
+    "rows": [
+      {
+        "id": "unit-0000-run-000",
+        "model_id": "da3-large",
+        "status": "failed",
+        "oom": true,
+        "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 8.00 GiB of which 5.32 GiB is free. 1.60 GiB allowed; Of the allocated memory 1.56 GiB is allocated by PyTorch, and 20.45 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+        "gpu_peak_allocated_bytes": 1670958080,
+        "gpu_peak_reserved_bytes": 1692401664,
+        "geometry_processing_seconds": null,
+        "export_seconds": 0
+      }
+    ]
+  },
+  "cancel": {
+    "id": "EXP-20261206-165024-647a17fd",
+    "status": "cancelled",
+    "total_units": 1,
+    "rows": [
+      {
+        "id": "unit-0000-run-000",
+        "model_id": "da3-small",
+        "status": "failed",
+        "oom": null,
+        "error": "Geometry stage has not completed; no geometry result claimed",
+        "gpu_peak_allocated_bytes": 295081472,
+        "gpu_peak_reserved_bytes": 341835776,
+        "geometry_processing_seconds": null,
+        "export_seconds": 0.005022500059567392
+      },
+      {
+        "id": "unit-0000-run-001",
+        "model_id": "da3-small",
+        "status": "failed",
+        "oom": null,
+        "error": "Geometry stage has not completed; no geometry result claimed",
+        "gpu_peak_allocated_bytes": 294090240,
+        "gpu_peak_reserved_bytes": 341835776,
+        "geometry_processing_seconds": null,
+        "export_seconds": 0.0038799999747425318
+      },
+      {
+        "id": "unit-0000-run-002",
+        "model_id": "da3-small",
+        "status": "failed",
+        "oom": null,
+        "error": "Geometry stage has not completed; no geometry result claimed",
+        "gpu_peak_allocated_bytes": 294090240,
+        "gpu_peak_reserved_bytes": 341835776,
+        "geometry_processing_seconds": null,
+        "export_seconds": 0.004262199974618852
+      }
+    ]
+  },
+  "post_cancel": {
+    "id": "EXP-20261206-165034-1e10fb59",
+    "status": "completed",
+    "total_units": 1,
+    "rows": [
+      {
+        "id": "unit-0000-run-000",
+        "model_id": "da3-small",
+        "status": "completed",
+        "oom": null,
+        "error": null,
+        "gpu_peak_allocated_bytes": 295081472,
+        "gpu_peak_reserved_bytes": 341835776,
+        "geometry_processing_seconds": 0.32181500014849007,
+        "export_seconds": 0.06933559977915138
+      }
+    ]
+  }
+}

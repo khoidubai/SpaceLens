@@ -87,3 +87,31 @@ retention/access policy. Do not invent benchmark results or research conclusions
 Latest evidence/report: research/experiments/PHASE1_MULTIVIEW_001.md and
 docs/handoffs/MULTIVIEW-001-windows-02.md. Joint pose-estimated support remains
 partial: two unclassified planes, unknown dimensions, learned uncalibrated scale.
+
+## LAB-001 superseding current task context — 2026-12-07 Asia/Taipei
+
+The owner authorized the advanced reconstruction/benchmark laboratory. Current
+branch is `feat/windows/reconstruction-lab`, base `9539cedfe42652ef29baa3e9ec451a0fa1bb13f2`.
+Earlier multi-view branch/result paragraphs are historical baseline evidence.
+The new local page `/lab` extends the same FastAPI service; the original `/` and
+both baseline environments/pins stay available. See ADR-0008, docs/LABORATORY.md,
+research/survey/LAB_MODELS.md and docs/handoffs/LAB-001-windows-01.md.
+
+Six models executed real inference: MoGe-2, MapAnything Apache V1, DA3 Small/Base/
+Large, Pi3X. New DA3/Pi3X runtimes are isolated. All six completed a 52-run official
+Desk pilot (13 warmups, 39 measured reconstructions) with raw/refined/TSDF outputs.
+Omega checkpoint download actually returned 401 GatedRepo; optional LoopVGGT
+rejected the available MapAnything fusion layout. Both remain visibly disabled.
+No ground-truth dataset, owner captures or quantitative accuracy is available.
+Relative DA3 scale cannot be called calibrated meters; missing room dimensions
+stay null. Hardware support is measured only for the recorded profiles.
+
+Registry: configs/models.json. Versioned datasets: ignored data/lab/datasets.
+Durable experiment index: artifacts/lab/experiments-index.json. Outputs default
+artifacts/benchmarks, with explicit allowed subdirectories. Sequential GPU worker
+processes and a shared cross-process lease prevent baseline/lab overlap. Actual
+OOM/cancel/retry/load-unload checks passed, including zero allocated/reserved
+PyTorch memory after unload. GPU board power includes desktop/background use.
+Model binaries and dataset images are local, not published to Git. The Mac agent
+must transfer checksummed artifacts through ARTIFACT-001 before importing them;
+Windows CUDA locks have not been validated for macOS.

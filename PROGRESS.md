@@ -1,6 +1,19 @@
 # Progress
 
-## Current state — 2026-12-06 (Asia/Taipei)
+## Current state — 2026-12-07 (Asia/Taipei)
+
+LAB-001 is in final validation on feat/windows/reconstruction-lab, base 9539ced.
+The new `/lab` page has six executed models, model/dataset managers, geometry
+refinement and TSDF, durable sequential benchmarks, actual metrics/exports,
+history and interactive viewers. Initial six-model pilot: 52 successful GPU runs
+including 13 warmups / 39 measured reconstructions. 42 regression tests PASS;
+real bounded OOM, exact retry, cancel, post-cancel inference, memory cleanup and
+atomic ZIP/retention control E2E PASS. Remaining: final browser and baseline live
+regression, source checkpoint publication and final report/handoff validation.
+Omega 401 access and Loop compatibility guard are verified blockers. No owner
+photos/ground truth or complete room dimensions. See LABORATORY.md and LAB handoff.
+
+## Previous completed Phase 1 state — 2026-12-06 (Asia/Taipei)
 
 PHASE1-001, VISUAL-001 and MULTIVIEW-001 are implemented and executed on Windows.
 Current handoff branch feat/windows/phase1-multiview is published; original MoGe

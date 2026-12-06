@@ -110,3 +110,23 @@ decisions require evidence from the technical survey and owner acceptance.
   schema. No watertight completion, inferred hidden walls or invented dimensions.
 - Revisit: actual Windows VRAM/quality evidence, owner capture with sufficient
   overlap, gravity/reference measurements, then parametric constraints research.
+
+## ADR-0008 — Owner-authorized reconstruction laboratory and explicit evidence
+
+- Date: 2026-12-07 (Asia/Taipei).
+- Status: accepted scope, implemented and undergoing final live/browser validation.
+- Context: the owner requests actual additional model integrations, conservative
+  refinement and repeatable sequential benchmark tooling while preserving baselines.
+- Decision: central pinned registry, separate DA3/Pi3X environments, model-native
+  inference with strict weight loading, immutable raw maps, shared GPU gate,
+  durable local manifests/experiment records and explicit measured failures.
+  LoopVGGT is an optional compatibility-gated optimization, not a model.
+- Consequences: no silent benchmark fallback on OOM; retry is a new experiment
+  with original settings/input identity. TSDF is interpolation near predicted
+  observed support, not unseen structure. Relative scale stays distinct from
+  learned uncalibrated metric estimates. Accuracy needs an explicit verified
+  reference protocol; no ranking based on counts. Omega access is blocked and
+  current Loop layout is incompatible, so neither is claimed as executed.
+- Evidence: LAB_MODELS.md, laboratory reports and LAB-001-windows-01 handoff.
+- Revisit: official access grant, compatible Loop backbones, measured larger
+  profiles, owner reference captures, or explicitly authorized mobile/parametric work.

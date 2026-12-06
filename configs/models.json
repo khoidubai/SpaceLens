@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "moge2",
+      "name": "MoGe-2 ViT-S Normal",
+      "family": "moge2",
+      "repository": "https://github.com/microsoft/MoGe.git",
+      "source_dir": ".cache/vendor/MoGe",
+      "source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+      "checkpoint_repository": "Ruicheng/moge-2-vits-normal",
+      "checkpoint_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+      "checkpoint_path": "models/moge-2-vits-normal/model.pt",
+      "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+      "checkpoint_size": 140550416,
+      "code_license": "MIT",
+      "checkpoint_license": "MIT",
+      "environment": ".venv-moge2",
+      "input_modes": [
+        "single"
+      ],
+      "min_views": 1,
+      "max_views": 1,
+      "outputs": [
+        "depth",
+        "points",
+        "mesh",
+        "room"
+      ],
+      "resolutions": [
+        280,
+        518,
+        768
+      ],
+      "precisions": [
+        "fp16",
+        "fp32"
+      ],
+      "scale": "learned_metric_uncalibrated",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "limitations": [
+        "Learned uncalibrated scale; observed partial surfaces.",
+        "Independent single-image model; no multi-view pose estimation."
+      ]
+    },
+    {
+      "id": "mapanything",
+      "name": "MapAnything Apache V1",
+      "family": "mapanything",
+      "repository": "https://github.com/facebookresearch/map-anything.git",
+      "source_dir": ".cache/vendor/map-anything",
+      "source_revision": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+      "checkpoint_repository": "facebook/map-anything-apache-v1",
+      "checkpoint_revision": "59bcb2c461d5439939f91e5608877db5c58363eb",
+      "checkpoint_path": "models/map-anything-apache-v1/model.safetensors",
+      "checkpoint_sha256": "c77ba70391067e4a8e525117a2cafdfe34605130d04edd213ed429630ab82283",
+      "checkpoint_size": 2253444224,
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "Apache-2.0",
+      "environment": ".venv-mapanything",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh",
+        "room"
+      ],
+      "resolutions": [
+        280,
+        518
+      ],
+      "precisions": [
+        "bf16",
+        "fp32"
+      ],
+      "scale": "learned_metric_uncalibrated",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "limitations": [
+        "Learned uncalibrated scale; observed partial surfaces.",
+        "Only 2 views measured on this 8 GB GPU."
+      ]
+    },
+    {
+      "id": "da3-small",
+      "name": "DA3-SMALL",
+      "family": "da3",
+      "repository": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "source_dir": ".cache/vendor/da3",
+      "source_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "checkpoint_repository": "depth-anything/DA3-SMALL",
+      "checkpoint_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+      "checkpoint_path": "models/da3-small/model.safetensors",
+      "checkpoint_sha256": "364492e38a3a06d221ac75da7f6621ada3f2361cd24fde11ba79091e9f40efcf",
+      "checkpoint_size": 137248940,
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "apache-2.0",
+      "environment": ".venv-da3",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        280,
+        504
+      ],
+      "precisions": [
+        "bf16",
+        "fp32"
+      ],
+      "scale": "relative_arbitrary",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "access_blocker": null,
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "No metric units for plain DA3 checkpoints."
+      ]
+    },
+    {
+      "id": "da3-base",
+      "name": "DA3-BASE",
+      "family": "da3",
+      "repository": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "source_dir": ".cache/vendor/da3",
+      "source_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "checkpoint_repository": "depth-anything/DA3-BASE",
+      "checkpoint_revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+      "checkpoint_path": "models/da3-base/model.safetensors",
+      "checkpoint_sha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5",
+      "checkpoint_size": 541518028,
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "apache-2.0",
+      "environment": ".venv-da3",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        280,
+        504
+      ],
+      "precisions": [
+        "bf16",
+        "fp32"
+      ],
+      "scale": "relative_arbitrary",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "access_blocker": null,
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "No metric units for plain DA3 checkpoints."
+      ]
+    },
+    {
+      "id": "da3-large",
+      "name": "DA3-LARGE",
+      "family": "da3",
+      "repository": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "source_dir": ".cache/vendor/da3",
+      "source_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "checkpoint_repository": "depth-anything/DA3-LARGE",
+      "checkpoint_revision": "c54c26b16ec04d218e8d584ecf4bce082a9fcc20",
+      "checkpoint_path": "models/da3-large/model.safetensors",
+      "checkpoint_sha256": "eaf2ae06df55889ad23eb245c82e2dd2a30c0cbf7e3d873a118fa5ed27a3e421",
+      "checkpoint_size": 1643843860,
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "cc-by-nc-4.0",
+      "environment": ".venv-da3",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        280,
+        504
+      ],
+      "precisions": [
+        "bf16",
+        "fp32"
+      ],
+      "scale": "relative_arbitrary",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "access_blocker": null,
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "No metric units for plain DA3 checkpoints."
+      ]
+    },
+    {
+      "id": "pi3x",
+      "name": "Pi3X",
+      "family": "pi3x",
+      "repository": "https://github.com/yyfz/Pi3",
+      "source_dir": ".cache/vendor/pi3x",
+      "source_revision": "a65e87ee9fb84ee4fd7a15ff8d8a26d16119da99",
+      "checkpoint_repository": "yyfz233/Pi3X",
+      "checkpoint_revision": "bb1deea4d7423de5b30691739cb451a3f57dc1d5",
+      "checkpoint_path": "models/pi3x/model.safetensors",
+      "checkpoint_sha256": "69972d6e1c4492cb4d737a84fe940e357087d81c52f5c9b7c160b49c1f41669a",
+      "checkpoint_size": 5440325620,
+      "code_license": "CC-BY-NC-4.0",
+      "checkpoint_license": "cc-by-nc-4.0",
+      "environment": ".venv-pi3x",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        280,
+        518
+      ],
+      "precisions": [
+        "fp16"
+      ],
+      "scale": "learned_metric_uncalibrated",
+      "parameter_count": null,
+      "adapter": "implemented",
+      "access_blocker": null,
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "8 GB feasibility must be measured.",
+        "bf16 smoke failed: native FlashAttention-only kernel unavailable in this Windows PyTorch wheel. fp16 is an explicit separate supported profile."
+      ]
+    },
+    {
+      "id": "omega-416",
+      "name": "VGGT-Omega 416 Reproduction",
+      "family": "omega",
+      "repository": "https://github.com/facebookresearch/vggt-omega",
+      "source_dir": ".cache/vendor/omega",
+      "source_revision": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+      "checkpoint_repository": "facebook/VGGT-Omega",
+      "checkpoint_revision": "1041e80fc0e911235d3426b0a3d9a81075111a53",
+      "checkpoint_path": "models/omega-416/vggt_omega_1b_416_reproduce.pt",
+      "checkpoint_sha256": "e900833330eb0e570e10543e6108d0dd704fa7c8dbc32738a645987875298896",
+      "checkpoint_size": 4576703488,
+      "code_license": "VGGT-Omega License; see official LICENSE",
+      "checkpoint_license": "other",
+      "environment": ".venv-omega",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        416
+      ],
+      "precisions": [
+        "bf16"
+      ],
+      "scale": "relative_arbitrary",
+      "parameter_count": null,
+      "adapter": "blocked",
+      "access_blocker": "HTTP 401 Unauthorized / GatedRepo; official access approval required",
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "8 GB feasibility must be measured."
+      ]
+    },
+    {
+      "id": "omega-512",
+      "name": "VGGT-Omega 512",
+      "family": "omega",
+      "repository": "https://github.com/facebookresearch/vggt-omega",
+      "source_dir": ".cache/vendor/omega",
+      "source_revision": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+      "checkpoint_repository": "facebook/VGGT-Omega",
+      "checkpoint_revision": "1041e80fc0e911235d3426b0a3d9a81075111a53",
+      "checkpoint_path": "models/omega-512/vggt_omega_1b_512.pt",
+      "checkpoint_sha256": "c02da418b18bb01d0392598d3f6147366bcde1bb70fd08a5e3bf7925b0667934",
+      "checkpoint_size": 4576706117,
+      "code_license": "VGGT-Omega License; see official LICENSE",
+      "checkpoint_license": "other",
+      "environment": ".venv-omega",
+      "input_modes": [
+        "single",
+        "multi"
+      ],
+      "min_views": 1,
+      "max_views": 32,
+      "outputs": [
+        "depth",
+        "confidence",
+        "poses",
+        "points",
+        "mesh"
+      ],
+      "resolutions": [
+        512
+      ],
+      "precisions": [
+        "bf16"
+      ],
+      "scale": "relative_arbitrary",
+      "parameter_count": null,
+      "adapter": "blocked",
+      "access_blocker": "HTTP 401 Unauthorized / GatedRepo; official access approval required",
+      "limitations": [
+        "No ground-truth accuracy established.",
+        "8 GB feasibility must be measured."
+      ]
+    }
+  ],
+  "optimizations": [
+    {
+      "id": "loop-map-v1",
+      "name": "LoopVGGT MapAnything pair [2,3], K=2",
+      "models": [
+        "mapanything"
+      ],
+      "repository": "https://github.com/Visionary-Laboratory/LoopVGGT",
+      "revision": "6d23a27341ff3c8313f9cf477a07ed3d7730d589",
+      "license": "MIT",
+      "type": "inference_optimization",
+      "limitations": [
+        "Not an independent model.",
+        "DA3 wrapper validates Giant 40-block layout, not the Small/Base/Large models in this catalogue; Pi3 wrapper is not Pi3X."
+      ],
+      "status": "blocked_current_checkpoints",
+      "enabled": false,
+      "error": "Actual official wrapper rejected MapAnything Apache V1: expected released 16-block fusion with taps [7,11]. DA3 wrapper validates Giant 40-block, not Small/Base/Large; Pi3 wrapper is not Pi3X."
+    }
+  ]
+}

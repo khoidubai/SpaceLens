@@ -48,6 +48,14 @@ MapAnything dependencies. Use genuine same-scene views, never duplicate/crop a
 single image and label it multi-view. Owner photographs will be supplied later;
 official demo samples may be used now with explicit provenance and limitations.
 
+The owner explicitly authorizes LAB-001 advanced reconstruction/benchmark tooling,
+DA3 Small/Base/Large, Pi3X, VGGT-Omega and optional official LoopVGGT configurations.
+Preserve baseline environments and raw predictions. Benchmarks must not silently
+change resolution, precision, subsets or geometry settings on OOM: record a failed
+run and schedule a distinct explicit configuration. LoopVGGT is an optimization,
+not another model. Save actual metrics, unsupported capabilities and failures;
+accuracy requires a documented reference/alignment protocol. GPU work is sequential.
+
 ## Shared working rules
 
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.

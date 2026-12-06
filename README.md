@@ -20,6 +20,19 @@ MoGe-2 và MapAnything dùng hai môi trường riêng; giữ nguyên baseline �
 xem [số liệu và giới hạn](research/experiments/PHASE1_MULTIVIEW_001.md) và
 [bàn giao Windows → macOS](docs/handoffs/MULTIVIEW-001-windows-02.md).
 
+## Reconstruction Laboratory
+
+Mở [SpaceLens Laboratory](http://127.0.0.1:8765/lab): Model Manager, Dataset Manager,
+Playground, benchmark tuần tự và lịch sử thí nghiệm. MoGe-2 / MapAnything được giữ
+nguyên; DA3 Small/Base/Large và Pi3X đã chạy inference thật trên RTX 4060 Laptop.
+VGGT-Omega bị chặn quyền tải checkpoint; LoopVGGT chưa tương thích checkpoint hiện có.
+
+Xem [setup và hướng dẫn benchmark](docs/LABORATORY.md),
+[survey/model registry](research/survey/LAB_MODELS.md),
+[hướng dẫn chụp và reference](docs/DATASET_CAPTURE.md) và
+[bàn giao LAB-001](docs/handoffs/LAB-001-windows-01.md).
+Accuracy và kích thước phòng còn thiếu luôn N/A/null khi chưa có reference phù hợp.
+
 ## Cấu trúc
 
 ```text

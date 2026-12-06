@@ -104,10 +104,12 @@ def main():
     started = time.perf_counter()
     try:
         job = Store(ROOT).job(args.job_id)
-        if job.get("mode") == "multi":
-            execute_multi(ROOT, args.job_id)
-        else:
-            execute(ROOT, args.job_id)
+        from services.api.lab.common import gpu_lease
+        with gpu_lease(ROOT):
+            if job.get("mode") == "multi":
+                execute_multi(ROOT, args.job_id)
+            else:
+                execute(ROOT, args.job_id)
     except Exception as error:
         traceback.print_exc()
         failure = {"status": "failed", "type": type(error).__name__, "message": str(error),

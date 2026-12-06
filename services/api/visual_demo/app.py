@@ -47,10 +47,11 @@ class JobRunner:
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="spacelens-gpu")
         self.lock = threading.Lock()
         self.active = False
+        self.gpu_lock = threading.Lock()
 
     def submit(self, image, assume_upright, mode="quick", images=None, case_id=None):
         with self.lock:
-            if self.active:
+            if self.active or not self.gpu_lock.acquire(blocking=False):
                 raise HTTPException(409, "GPU đang xử lý một ảnh. Hãy chờ lượt chạy hiện tại hoàn tất.")
             job = self.store.create_job(image, assume_upright, mode, images, case_id)
             self.active = True
@@ -75,6 +76,7 @@ class JobRunner:
         finally:
             with self.lock:
                 self.active = False
+                self.gpu_lock.release()
 
 
 @lru_cache(maxsize=1)
@@ -92,11 +94,15 @@ def create_app(root=None):
     root = Path(root or ROOT)
     store = Store(root)
     runner = JobRunner(store)
+    from services.api.lab.manager import Laboratory
+    lab = Laboratory(root, runner.gpu_lock)
 
     @asynccontextmanager
     async def lifespan(app):
         store.recover()
+        lab.recover()
         yield
+        lab.close()
         runner.pool.shutdown(wait=True, cancel_futures=True)
 
     app = FastAPI(title="SpaceLens Phase 1 Visual Demo", lifespan=lifespan)
@@ -108,7 +114,8 @@ def create_app(root=None):
         origin = request.headers.get("origin")
         if origin and origin != str(request.base_url).rstrip("/"):
             return JSONResponse({"detail": "Only same-origin local requests are accepted"}, 403)
-        if request.method == "POST" and int(request.headers.get("content-length", "0")) > MAX_UPLOAD + 1024 * 1024:
+        upload_limit = 129 * 1024 * 1024 if request.url.path == '/api/lab/references' else MAX_UPLOAD + 1024 * 1024
+        if request.method == "POST" and int(request.headers.get("content-length", "0")) > upload_limit:
             return JSONResponse({"detail": "Upload tối đa 20 MiB"}, 413)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -125,7 +132,7 @@ def create_app(root=None):
         return {**gpu_info(), "checkpoint_available": (root / config["checkpoint_local"]).is_file(),
                 "source_available": (root / ".cache/vendor/MoGe/moge/model/v2.py").is_file(),
                 "viewer_assets_available": (root / ".cache/visual-demo/three/build/three.module.js").is_file(),
-                "busy": runner.active, "local_only": True}
+                "busy": runner.active or runner.gpu_lock.locked(), "local_only": True}
 
     @app.get("/api/multiview/health")
     def multiview_health():
@@ -290,4 +297,6 @@ def create_app(root=None):
     vendor = root / ".cache/visual-demo/three"
     if vendor.is_dir():
         app.mount("/vendor/three", StaticFiles(directory=vendor), name="three")
+    from services.api.lab.routes import mount
+    mount(app, lab, root)
     return app
