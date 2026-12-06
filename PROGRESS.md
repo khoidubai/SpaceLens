@@ -9,6 +9,13 @@ and checksummed; no remote CI, mobile deployment or metric-accuracy result is cl
 
 ## Updates
 
+- VISUAL-001 in progress on feat/windows/phase1-visual-demo (base b7d8826).
+  FastAPI loopback service, isolated real GPU jobs, original-photo upload,
+  locally cached Three.js viewer, partial room display and actual exports are
+  implemented. 33 CPU/API tests PASS outside the sandbox; JS syntax check PASS.
+  Sandbox asyncio socketpair initialization was diagnosed as the reason for the
+  initial TestClient hang. Live CUDA/API and Windows browser E2E remain pending.
+
 - Changes: official-source review of all five requested models; isolated pinned
   Windows runtime; strict local-weight MoGe-2 adapter; finite/outlier filtering,
   discontinuity-safe colored point cloud/mesh, optional quadric simplification,

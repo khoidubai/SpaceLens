@@ -36,7 +36,10 @@ backend or mobile implementations by assumption. Complete the relevant survey
 with evidence and obtain owner acceptance, or follow a subsequent explicit
 owner instruction. The five-model review does not authorize executing every model.
 Unity is the owner's future viewer; mobile deployment and Phase 2-5 are outside
-this task. No training from scratch. Do not claim
+this task. No training from scratch.
+The owner additionally authorized the local Phase 1 Visual Demo (FastAPI and
+Three.js), real upload/inference/view/export and Windows browser E2E on 2026-12-06.
+This does not authorize mobile/Unity deployment or Phase 2-5 features. Do not claim
 reconstruction quality, runtime performance, or device support without evidence.
 
 ## Shared working rules

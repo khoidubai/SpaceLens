@@ -76,3 +76,18 @@ decisions require evidence from the technical survey and owner acceptance.
   comparisons. Binary outputs remain outside Git; transfer a checksummed ZIP.
 - Revisit: verified floor/gravity/reference scale, additional views, quantitative
   accuracy evidence, cross-hardware tests or a later approved model adapter.
+
+## ADR-0006 — Owner-authorized local Phase 1 visual demo
+
+- Date: 2026-12-06 (Asia/Taipei).
+- Status: accepted within the owner's explicit Visual Demo request.
+- Decision: local FastAPI on loopback, static Three.js modules pinned/cached with
+  npm integrity checks, one isolated MoGe-2 worker process at a time. Generate
+  both full/LOD exports from one prediction using the existing pipeline and room
+  schema. Keep original photo, actual measured metrics and unknown dimensions.
+- Consequences: no public deployment/auth service, external inference or CDN
+  runtime; GPU work does not block the HTTP process. Uploads/jobs/outputs stay in
+  ignored local storage. The running localhost service is intentionally retained
+  for user access; source/context stay in the existing monorepo.
+- Revisit: measured UI/browser evidence, later multi-user deployment or a separate
+  explicitly requested mobile/backend integration scope.

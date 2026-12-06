@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SpaceLens · Phase 1 Visual Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%236b55df'/%3E%3Cpath d='m20 8 12 7v13l-12 7-12-7V15Zm0 0v13m-12-6 12 6 12-6m-12 6v14' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="SpaceLens home"><span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 4 12 7v14l-12 7-12-7V11Zm0 0v14m-12-7 12 7 12-7m-12 7v14"/></svg></span><span>SpaceLens</span><span class="brand-divider"></span><span class="brand-caption">Reconstruction lab</span></a>
+    <span class="local-badge">Local workspace</span>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div><div class="eyebrow">PHASE 1 · VISUAL DEMO</div><h1>Quan sát căn phòng trong 3D.</h1><p class="subtitle">Từ ảnh RGB đến geometry ước lượng. Xem, đối chiếu và đánh giá kết quả thực tế.</p></div>
+      <div class="heading-actions"><span id="gpu-status" class="gpu-badge">Đang kiểm tra GPU…</span><details id="exports" class="export-menu"><summary>Export kết quả <span>⌄</span></summary><div id="export-links"></div></details></div>
+    </div>
+    <div id="error" class="error-banner" role="alert" hidden></div>
+    <div class="workspace">
+      <aside class="source-panel">
+        <section class="card input-card">
+          <div class="section-title"><h2>Ảnh đầu vào</h2><span class="muted">JPEG / PNG</span></div>
+          <label for="upload" class="upload-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><strong>Chọn ảnh căn phòng</strong><span>Ảnh RGB · tối đa 20 MiB</span></label>
+          <input type="file" id="upload" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Upload ảnh căn phòng">
+          <button id="sample" class="sample-button" hidden>Dùng ảnh indoor mẫu chính thức</button>
+          <div id="input-name" class="input-name">Chưa chọn ảnh</div>
+          <label class="assumption"><input type="checkbox" id="upright"><span>Giả định camera upright<small>Tùy chọn chưa được xác minh bằng IMU</small></span></label>
+          <button id="generate" class="generate-button" disabled><span class="generate-symbol">◇</span> Generate 3D Room</button>
+          <div id="job-status" class="job-status" role="status" aria-live="polite">Chọn ảnh để chạy MoGe-2 thực tế.</div>
+        </section>
+        <section class="card image-card"><div class="section-title"><h2>Ảnh RGB gốc</h2><span id="rgb-size" class="muted"></span></div><div class="image-frame"><img id="rgb" alt="Ảnh RGB căn phòng được chọn" hidden><span id="rgb-empty">Chưa có ảnh</span></div></section>
+        <section class="card image-card"><div class="section-title"><h2>Depth map</h2><span class="muted">Gần sáng · xa tối</span></div><div class="image-frame"><img id="depth" alt="Depth map thực tế từ MoGe-2" hidden><span id="depth-empty">Hiển thị sau inference</span></div></section>
+        <p class="privacy-note">Ảnh upload và kết quả được lưu trên máy này. Viewer dùng tài nguyên local.</p>
+      </aside>
+      <div class="results-panel">
+        <section class="card viewer-card">
+          <div class="viewer-toolbar"><div class="view-switch" role="group" aria-label="Chế độ 3D"><button data-view="full" class="active" aria-pressed="true">Full mesh</button><button data-view="simplified" aria-pressed="false">Simplified</button><button data-view="pointcloud" aria-pressed="false">Point cloud</button></div><div class="viewer-actions"><label><input type="checkbox" id="wireframe"> Wireframe</label><button id="reset-camera" class="quiet-button">Reset camera</button></div></div>
+          <div id="viewer" class="viewer" data-state="initializing"><div id="viewer-message" class="viewer-message">Đang khởi tạo interactive viewer…</div><div class="viewer-note"><span class="viewer-dot"></span><span id="view-label">Visible surface</span></div><div class="axes-caption"><b>X</b> right <b>Y</b> up <b>Z</b> backward</div></div>
+          <div class="viewer-footer"><span>Kéo chuột: xoay <span class="dot-separator">·</span> Cuộn: zoom <span class="dot-separator">·</span> Chuột phải: pan</span><span id="result-kind">Chưa có reconstruction</span></div>
+        </section>
+        <section class="metrics-grid" aria-label="Kết quả đo thực tế">
+          <article class="metric"><span>Inference</span><strong id="metric-inference">—</strong><small>MoGe-2 thực tế</small></article>
+          <article class="metric"><span>Total processing</span><strong id="metric-total">—</strong><small id="total-scope">Lượt xử lý hiện tại</small></article>
+          <article class="metric"><span>GPU memory</span><strong id="metric-memory">—</strong><small>Peak allocated · PyTorch</small></article>
+          <article class="metric"><span>Point count</span><strong id="metric-points">—</strong><small>Điểm sau lọc</small></article>
+          <article class="metric"><span>Triangle count</span><strong id="metric-triangles">—</strong><small id="triangle-scope">Mesh đang xem</small></article>
+          <article class="metric"><span>File size</span><strong id="metric-file">—</strong><small id="file-scope">Geometry đang xem</small></article>
+        </section>
+        <section class="card room-card"><div class="section-title"><div><h2>Room structure</h2><p>Ứng viên mặt phẳng từ geometry nhìn thấy; nhãn bề mặt chưa được xác minh.</p></div><span id="room-status" class="partial-badge">Chưa có kết quả</span></div><div class="room-dimensions"><div><span>Width</span><strong id="dimension-width">Chưa xác định</strong></div><div><span>Depth</span><strong id="dimension-depth">Chưa xác định</strong></div><div><span>Height</span><strong id="dimension-height">Chưa xác định</strong></div></div><div id="surface-counts" class="surface-counts"></div><p id="room-note" class="room-note">Không tự suy đoán các kích thước còn thiếu.</p><details class="json-details"><summary>Xem room.json</summary><pre id="room-json">Chưa có kết quả.</pre></details></section>
+        <section class="history-row"><label for="history">Kết quả đã chạy</label><select id="history"><option value="">Chọn reconstruction…</option></select><span>Saved artifacts · không chạy lại inference</span></section>
+      </div>
+    </div>
+    <footer class="page-footer">MoGe-2 ViT-S Normal <span>Single-view visible surfaces · metric scale chưa calibration · không phải mô hình phòng hoàn chỉnh</span></footer>
+  </main>
+</body>
+</html>
