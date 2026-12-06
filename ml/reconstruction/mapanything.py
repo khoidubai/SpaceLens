@@ -21,7 +21,7 @@ class MapAnythingAdapter:
             raise FileNotFoundError("Local MapAnything weights missing; run prepare_mapanything.py")
         sys.path.insert(0, str(source))
         import torch
-        from safetensors.torch import load_file
+        from safetensors.torch import load_model
         from mapanything.models import MapAnything
         self.torch = torch
         if not torch.cuda.is_available():
@@ -44,7 +44,9 @@ class MapAnythingAdapter:
 
         with patch.object(torch.hub, "load", local_encoder):
             self.model = MapAnything(**model_config)
-        self.model.load_state_dict(load_file(str(weights / "model.safetensors")), strict=True)
+        # Same loader as official HF mixin: restores shared parameter aliases
+        # omitted by safetensors serialization while strictly checking all tensors.
+        load_model(self.model, str(weights / "model.safetensors"), strict=True)
         self.model = self.model.eval().to("cuda")
         torch.cuda.synchronize()
         self.load_seconds = time.perf_counter() - start
