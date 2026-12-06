@@ -19,8 +19,12 @@ of `.venv-moge2`. Execution evidence belongs in the experiment report and handof
   bf16 AMP, 2–4 genuine same-scene RGB images, long edge 518. CUDA OOM retries
   the same images at long edge 280 and records both attempts. No image is silently
   dropped. This bounded app profile does not claim all larger sets fit in 8 GB.
-- Local loading uses the official offline DINOv2 path and strict safetensors state
-  keys. It never fetches redundant DINO encoder weights during inference.
+- Local loading uses pinned official DINOv2 code at revision
+  `7764ea0f912e53c92e82eb78a2a1631e92725fc8` and strict safetensors state keys.
+  UniCeption calls torch.hub even with pretrained=False; the adapter temporarily
+  redirects only its exact DINOv2 constructor to torch.hub's local source mode.
+  This changes code lookup, not architecture or checkpoint tensors. Unexpected
+  model/network requests fail. No redundant DINO weights are fetched at inference.
 - Dependencies: CPython 3.12 / torch 2.7.1 CUDA 12.8, isolated NumPy 2.1.3 because
   official rerun-sdk 0.24.1 requires NumPy >=2. MoGe keeps its NumPy 1.x runtime.
   Install the complete Windows lock after validated preparation; no lock is
@@ -34,6 +38,8 @@ py -3.12 -m venv .venv-mapanything
 .\.venv-mapanything\Scripts\python.exe -m pip install -r environments/windows/mapanything/requirements.lock
 git clone https://github.com/facebookresearch/map-anything.git .cache/vendor/map-anything
 git -C .cache/vendor/map-anything checkout --detach 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+git clone https://github.com/facebookresearch/dinov2.git .cache/vendor/dinov2
+git -C .cache/vendor/dinov2 checkout --detach 7764ea0f912e53c92e82eb78a2a1631e92725fc8
 python scripts/prepare_mapanything.py
 .\.venv-mapanything\Scripts\python.exe -m pip check
 .\.venv-moge2\Scripts\python.exe scripts/serve_visual_demo.py

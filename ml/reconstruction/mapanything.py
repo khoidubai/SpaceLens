@@ -4,6 +4,7 @@ import json
 import sys
 import time
 import subprocess
+from unittest.mock import patch
 
 import numpy as np
 
@@ -27,10 +28,22 @@ class MapAnythingAdapter:
             raise RuntimeError("CUDA required for the measured MapAnything profile")
         start = time.perf_counter()
         model_config = json.loads((weights / "config.json").read_text())
-        # Supported offline DINOv2 implementation; full checkpoint supplies weights.
-        model_config["encoder_config"]["uses_torch_hub"] = False
+        # UniCeption still calls torch.hub for code when pretrained=False. Route
+        # that exact constructor to pinned official local code, never new weights.
         model_config["encoder_config"]["torch_hub_pretrained"] = False
-        self.model = MapAnything(**model_config)
+        encoder_source = self.root / ".cache/vendor/dinov2"
+        encoder_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=encoder_source, text=True).strip()
+        if encoder_revision != config["encoder_source_revision"]:
+            raise ValueError("DINOv2 constructor source differs from pinned revision")
+        original_load = torch.hub.load
+
+        def local_encoder(repo, name, *args, **kwargs):
+            if repo != "facebookresearch/dinov2" or name != "dinov2_vitl14" or kwargs.get("pretrained") is not False:
+                raise ValueError("Unexpected network/model request during local MapAnything initialization")
+            return original_load(str(encoder_source), name, *args, source="local", **kwargs)
+
+        with patch.object(torch.hub, "load", local_encoder):
+            self.model = MapAnything(**model_config)
         self.model.load_state_dict(load_file(str(weights / "model.safetensors")), strict=True)
         self.model = self.model.eval().to("cuda")
         torch.cuda.synchronize()
