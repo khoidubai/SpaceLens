@@ -40,6 +40,13 @@ class LaboratoryBoundaryTests(unittest.TestCase):
                 self.assertFalse(root.findall('.//{*}f'))
                 self.assertIn('1.25', archive.read('xl/worksheets/sheet1.xml').decode())
 
+    def test_statistics_never_pool_different_input_identities(self):
+        fixture = {'model_id': 'fixture', 'configuration_id': 'same', 'scene_id': 'room', 'views': 1, 'start_type': 'warm', 'status': 'completed'}
+        groups = aggregate([{**fixture, 'comparison_group': 'photo-a', 'inference_seconds': 2.},
+                            {**fixture, 'comparison_group': 'photo-b', 'inference_seconds': 10.}])
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(sorted(g['metrics']['inference_seconds']['mean'] for g in groups), [2., 10.])
+
     def test_unsupported_settings_do_not_silently_fallback(self):
         model = {'adapter': 'implemented', 'min_views': 1, 'max_views': 2, 'resolutions': [280], 'precisions': ['fp16'], 'outputs': ['depth'], 'id': 'fixture'}
         with self.assertRaises(ValueError): validate_config(model, {'resolution': 518, 'precision': 'fp16'}, 1)
@@ -78,6 +85,7 @@ class LaboratoryBoundaryTests(unittest.TestCase):
             np.save(Path(directory) / 'depth.npy', np.ones((3, 4)))
             result = evaluate(np.ones((3, 3)), [{'depth': np.ones((3, 4)) * 2}], {'depth_path': 'depth.npy', 'depth_alignment_verified': True, 'depth_scale_to_m': .5}, directory)
             self.assertTrue(result['evaluated']); self.assertEqual(result['depth_rmse_m'], 0)
+            with self.assertRaises(ValueError): evaluate(np.ones((3, 3)), [{'depth': np.ones((3, 4))}], {'depth_path': 'depth.npy', 'depth_alignment_verified': True, 'depth_scale_to_m': -1}, directory)
             with self.assertRaises(ValueError): evaluate(np.ones((3, 3)), [{'depth': np.ones((2, 4))}], {'depth_path': 'depth.npy', 'depth_alignment_verified': True}, directory)
 
 

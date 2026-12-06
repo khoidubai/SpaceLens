@@ -57,7 +57,7 @@ experiment snapshots the manifest and rejects changed input contents. Supported
 subsets are the first 1/2/4/8/16/32 ordered images when available. MoGe runs every
 selected image independently, explicitly `per_image_unfused`.
 
-The form edits one selected scene and preserves other scenes in its dataset.
+Choose a scene or Add scene to edit its name, images and metadata; save before switching scenes. Other scenes are preserved.
 Camera information, measurements and references are JSON metadata. Attaching a
 file alone does not enable accuracy. See [capture/evaluation guide](DATASET_CAPTURE.md).
 
@@ -104,7 +104,7 @@ Retention all keeps raw artifacts; models drops NPZ/PNG/PLY but retains GLB and
 metadata; metrics drops those plus GLB after diagnostics/export measurements are
 saved. Output bytes describe generated run artifacts before retention, including
 raw numeric arrays; they are not GLB-only size or ZIP size. Individual file sizes
-are in geometry.json. Exporting historical inputs requires separately transferring
+are in geometry.json (the file-size snapshot precedes writing geometry.json itself). Exporting historical inputs requires separately transferring
 the referenced private dataset: experiment ZIPs do not duplicate input photographs.
 
 ## Measurement protocol and interpretation

@@ -115,3 +115,11 @@ PyTorch memory after unload. GPU board power includes desktop/background use.
 Model binaries and dataset images are local, not published to Git. The Mac agent
 must transfer checksummed artifacts through ARTIFACT-001 before importing them;
 Windows CUDA locks have not been validated for macOS.
+
+Final LAB-001 validation: second 52-run pilot from clean published source 2be8323
+passed all39 measured 3D/export checks. Additional actual browser DA3 runs,
+12charts, history/reload, dataset revisions and baseline Quick/Multi live
+regressions passed. 43 CPU/API tests PASS. Evidence: research/experiments/LAB_001.md
+and lab-001/*.json. Task complete within owner acceptance allowing verified
+model blockers; optional LAB-002 remains blocked. Fetch latest task branch tip
+for final UI fixes and handoff; never use an earlier local conversation as state.

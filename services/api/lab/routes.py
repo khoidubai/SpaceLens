@@ -9,7 +9,7 @@ import sys
 import uuid
 import zipfile
 
-from fastapi import Body, File, HTTPException, UploadFile
+from fastapi import Body, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from .common import ID, allowed_path, now, read, write
 from .registry import catalogue, status
@@ -31,6 +31,24 @@ def mount(app, lab, root):
 
     @app.get('/lab')
     def page(): return FileResponse(static / 'lab.html')
+
+    @app.post('/api/lab/screenshots', status_code=201)
+    async def save_screenshot(request: Request):
+        payload = await request.body()
+        if len(payload) > 16 * 1024 * 1024: raise HTTPException(413, 'Screenshot maximum 16 MiB')
+        if not payload.startswith(b'\x89PNG\r\n\x1a\n'): raise HTTPException(415, 'Actual canvas PNG required')
+        key = uuid.uuid4().hex
+        directory = allowed_path(root, 'artifacts/lab-exports/screenshots', ['artifacts/lab-exports'])
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / (key + '.png')).write_bytes(payload)
+        return {'url': '/api/lab/screenshots/' + key, 'file': 'artifacts/lab-exports/screenshots/' + key + '.png'}
+
+    @app.get('/api/lab/screenshots/{key}')
+    @safe
+    def screenshot(key: str):
+        if not ID.fullmatch(key): raise ValueError('Invalid screenshot ID')
+        path = allowed_path(root, 'artifacts/lab-exports/screenshots/' + key + '.png', ['artifacts/lab-exports'], True)
+        return FileResponse(path, filename='spacelens-actual-view.png')
 
     @app.get('/api/lab/models')
     @safe

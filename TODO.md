@@ -18,7 +18,8 @@ task/branch; split independent work into separate IDs.
 | VISUAL-001 | done | windows/codex | feat/windows/phase1-multiview (includes cb2da93) | Real FastAPI/Three.js upload/inference/view/export; live GPU/API and browser QA passed; localhost 8765 retained. See MULTIVIEW-001-windows-02.md. |
 | MULTIVIEW-001 | done | windows/codex | feat/windows/phase1-multiview | Official Apache V1 in isolated env; 3 real two-view runs, cases/upload E2E, actual comparisons, pose/depth/GLB/PLY, browser QA and handoff. MoGe baseline preserved. |
 | MULTIVIEW-002 | todo | unassigned | TBD | Owner capture with better overlapping views/reference/gravity; broader multi-view scenes, 3–4-view VRAM evidence and plane-support/parametric constraints survey before new implementation. |
-| LAB-001 | in_progress | windows/codex | feat/windows/reconstruction-lab | Owner-authorized advanced reconstruction laboratory: preserve baselines, verify/download/test DA3/Pi3X/VGGT-Omega/optional LoopVGGT, registry, dataset manager, conservative refinement/TSDF, sequential durable benchmarks, exports/history and real E2E. |
+| LAB-001 | done | windows/codex | feat/windows/reconstruction-lab | Six models actually executed; two 52-run pilots (one clean published source), real OOM/retry/cancel/unload, raw/refined/TSDF, registry/datasets/dashboard/history/exports/browser QA, baseline regressions and 43 tests pass. Omega access and Loop incompatibility explicitly recorded; see LAB-001-windows-01.md. |
+| LAB-002 | blocked | project-owner / unassigned | TBD | Optional Omega access requires official grant; Loop needs an actually compatible approved backbone. Current wrappers/checkpoints are disabled with verified errors. Do not infer permission to accept license/access terms or replace baselines. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external

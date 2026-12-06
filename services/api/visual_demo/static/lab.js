@@ -1,4 +1,4 @@
-import {Viewer} from './lab-viewer.js';
+import {Viewer} from './lab-viewer.js?v=20261207b';
 const $=id=>document.getElementById(id);
 const state={models:[],datasets:[],history:[],experiment:null,rows:[],selected:new Set(),editing:null,sceneImages:[],viewers:{},poll:null};
 const fields=['status','model_id','scene_id','views','resolution','precision','optimization','start_type','inference_seconds','total_seconds','gpu_peak_allocated_bytes','refined_points','triangles','boundary_edges','components','output_bytes','accuracy','checkpoint','configuration_id','comparison_group','repeat','warmup','gpu_peak_reserved_bytes','cpu_peak_rss_bytes','degenerate_faces','raw_points','checkpoint_bytes','dataset_id','preprocessing_seconds','geometry_processing_seconds','export_seconds','model_loading_seconds','vertices'];
@@ -94,7 +94,7 @@ $('play-generate').onclick=run(async()=>{const config={name:'Playground '+new Da
 $('run-benchmark').onclick=run(async()=>{const exp=await api('/experiments',makeBenchmark());await openExperiment(exp.id);});
 for(const id of ['play-cancel','cancel-benchmark'])$(id).onclick=run(async()=>{if(state.experiment)await api(`/experiments/${state.experiment.id}/cancel`,{});});
 $('play-run').onchange=run(()=>showRun(state.playRows[Number($('play-run').value)]));for(const id of ['view-mode','view-image'])$(id).onchange=run(showOutput);
-$('reset-view').onclick=()=>state.viewers.main.reset();$('fullscreen-view').onclick=run(()=>$('lab-viewer').requestFullscreen());$('screenshot-view').onclick=()=>state.viewers.main.screenshot();
+$('reset-view').onclick=()=>state.viewers.main.reset();$('fullscreen-view').onclick=run(()=>$('lab-viewer').requestFullscreen());$('screenshot-view').onclick=run(()=>state.viewers.main.screenshot());
 $('save-experiment').onclick=run(async()=>{if(state.experiment)await api(`/experiments/${state.experiment.id}/save`,{});});
 $('retry-failed').onclick=run(async()=>{if(state.experiment){const e=await api(`/experiments/${state.experiment.id}/retry`,{});await openExperiment(e.id);}});
 $('save-selected').onclick=run(async()=>{const r=await api(`/experiments/${state.experiment.id}/selected`,{run_ids:[...state.selected]});link($('report-exports'),'Selected results ZIP',r.url);});

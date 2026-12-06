@@ -2,16 +2,30 @@
 
 ## Current state — 2026-12-07 (Asia/Taipei)
 
-LAB-001 is in final validation on feat/windows/reconstruction-lab, base 9539ced.
-The new `/lab` page has six executed models, model/dataset managers, geometry
-refinement and TSDF, durable sequential benchmarks, actual metrics/exports,
-history and interactive viewers. Initial six-model pilot: 52 successful GPU runs
-including 13 warmups / 39 measured reconstructions. 42 regression tests PASS;
-real bounded OOM, exact retry, cancel, post-cancel inference, memory cleanup and
-atomic ZIP/retention control E2E PASS. Remaining: final browser and baseline live
-regression, source checkpoint publication and final report/handoff validation.
-Omega 401 access and Loop compatibility guard are verified blockers. No owner
-photos/ground truth or complete room dimensions. See LABORATORY.md and LAB handoff.
+LAB-001 is implemented and executed on feat/windows/reconstruction-lab. Published
+source checkpoint 2be8323 includes the shared memory and isolated runtime locks;
+final UI/evidence commits follow on the same branch. `/lab` provides six executed
+models, registry/model controls, versioned datasets, raw/refined/TSDF inspection,
+sequential durable benchmarks, actual metrics/exports/history and dual 3D viewers.
+
+Two full six-model pilots each passed 52 GPU runs (13 warmups + 39 measured),
+including one clean-source execution from 2be8323 with recorded source hashes.
+39 actual raw/refined/TSDF output sets and CSV/XLSX/JSON/Markdown/12charts/ZIP
+verified per pilot. Real controls passed: bounded OOM/continuation, exact retry,
+cancel, later inference, resident unload allocated/reserved0, atomic ZIP and
+metrics-only retention. Browser DA3 generation, history/reload, dataset reorder,
+filter/sort/charts/dual viewer, fullscreen/reset/PNG and models retention passed.
+Baseline Quick/Multi real upload-to-export regression passed; both original
+runtime pip checks pass. Final CPU/API suite: 43 tests PASS, source guards and JS
+syntax PASS. Details and exact commands are in LAB-001-windows-01 handoff.
+
+Verified blockers: Omega HTTP401 GatedRepo; Loop upstream compatibility guard
+rejects MapApacheV1; Pi3X BF16 no kernel, explicit FP16 succeeds. Source-checkpoint
+pilot has clean provenance; earlier development run is explicitly labeled. No
+owner photos/ground truth, accuracy, calibrated complete room dimensions, 4–32
+view feasibility, Mac/mobile result or observed GitHub CI is claimed. Next:
+owner captures/reference evidence and private artifact transfer/Mac import; gated
+models require a separate access/compatibility task. Local server remains on8765.
 
 ## Previous completed Phase 1 state — 2026-12-06 (Asia/Taipei)
 

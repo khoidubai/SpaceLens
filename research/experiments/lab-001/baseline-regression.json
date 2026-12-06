@@ -1,0 +1,56 @@
+{
+  "quick": {
+    "status": "pass",
+    "url": "http://127.0.0.1:8765",
+    "input_sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+    "job_id": "b7972369bb1444b69c5e764cdacf16f7",
+    "real_cuda_inference": true,
+    "inference_seconds": 0.8315707000438124,
+    "total_processing_seconds": 6.080850000027567,
+    "full_geometry": {
+      "valid_points": 390952,
+      "rejected_points": 2264,
+      "mesh_vertices": 97334,
+      "mesh_triangles": 189916,
+      "pointcloud_bytes": 6255475,
+      "glb_bytes": 3837344
+    },
+    "simplified_geometry": {
+      "mesh_vertices": 10636,
+      "mesh_triangles": 19999,
+      "glb_bytes": 411180,
+      "valid_points": 390952,
+      "pointcloud_bytes": 6255475
+    },
+    "room_status": "partial",
+    "dimensions": {
+      "width": null,
+      "depth": null,
+      "height": null
+    },
+    "original_upload_preserved": true,
+    "actual_export_magic_verified": true,
+    "concurrent_gpu_job_rejected_409": true,
+    "downloaded_zip_sha256": "198b1d191ef2fb949ada135b4a5c0bb0e7b69b7e8049af5bc87496cb9ea74778",
+    "downloaded_zip_bytes": 16430207,
+    "downloaded_zip_file_hashes_verified": true
+  },
+  "matched_case_modes": [
+    {
+      "mode": "quick",
+      "job_id": "ca9c7ea3261f4f85872b721052c2d4de",
+      "status": "completed",
+      "exports_verified": true,
+      "export_bytes": 19451153,
+      "export_sha256": "c6b842caf796c29d8d959d57e4281cfbf25caa05fcc80101388de0de064510b4"
+    },
+    {
+      "mode": "multi",
+      "job_id": "95e1bb3a1df84b639a9383039de7d4cb",
+      "status": "completed",
+      "exports_verified": true,
+      "export_bytes": 27807310,
+      "export_sha256": "c8d2238065f7cbae6d075ffb7d2f52a472f46f09b75a5cc330630514421b054b"
+    }
+  ]
+}

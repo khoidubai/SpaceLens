@@ -171,7 +171,7 @@ class Laboratory:
                 if (directory / 'loaded.json').exists(): write(output / 'hardware.json', read(directory / 'loaded.json'))
                 self.update(key, completed_units=index + 1, progress_percent=round((index + 1) / experiment['total_units'] * 100, 2))
                 rows = self.rows(key); save_reports(output, rows, experiment)
-                successful = next((r for r in rows if r['model_id'] == unit['model']['id'] and r['status'] == 'completed'), None)
+                successful = next((r for r in rows if r['unit_id'] == unit['id'] and r['status'] == 'completed' and not r.get('warmup')), None)
                 if successful:
                     write(self.directory / 'smoke' / (unit['model']['id'] + '.json'), {'status': 'completed', 'experiment_id': key, 'parameter_count': successful.get('parameter_count'), 'configuration': unit['configuration'], 'views': len(unit['images']), 'measured_run': successful})
                 # Retention applied only after exports/statistics are persisted.

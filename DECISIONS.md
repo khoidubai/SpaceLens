@@ -114,7 +114,7 @@ decisions require evidence from the technical survey and owner acceptance.
 ## ADR-0008 — Owner-authorized reconstruction laboratory and explicit evidence
 
 - Date: 2026-12-07 (Asia/Taipei).
-- Status: accepted scope, implemented and undergoing final live/browser validation.
+- Status: accepted scope, implemented and validated with real GPU/API/browser execution.
 - Context: the owner requests actual additional model integrations, conservative
   refinement and repeatable sequential benchmark tooling while preserving baselines.
 - Decision: central pinned registry, separate DA3/Pi3X environments, model-native

@@ -1,12 +1,12 @@
 # LAB-001 — Advanced reconstruction laboratory
 
 - Date: 2026-12-07 Asia/Taipei. Experiment IDs use UTC.
-- Status: in_progress, final browser/regression/publication checks pending.
+- Status: done within acceptance permitting documented unavailable models.
 - Writer: windows/codex; branch feat/windows/reconstruction-lab.
 - Base: 9539cedfe42652ef29baa3e9ec451a0fa1bb13f2.
 - Resume reference: fetch final published branch tip; no conversation history needed.
-- Remote: origin https://github.com/khoidubai/SpaceLens.git; publication pending.
-- Ownership: Windows retains this branch through final checks; macOS uses a new
+- Remote: origin https://github.com/khoidubai/SpaceLens.git; source checkpoint 2be8323 pushed and remote SHA verified; final evidence/UI commits follow on the same branch.
+- Ownership: Windows task writer finished; macOS uses a new
   branch for CPU/viewer import after fetching, never installs Windows CUDA locks.
 
 ## Goal and changes
@@ -61,3 +61,44 @@ result, external artifact upload or observed GitHub CI is claimed.
    chosen GLB/ZIP + manifests privately and verify SHA before Unity/import work.
    Record CPU/import tests in a new MAC-001 handoff. Owner captures can be added
    later using docs/DATASET_CAPTURE.md. No hidden structure should be fabricated.
+
+## Final validation and exact evidence
+
+- Clean-source repeat: `.venv-moge2/Scripts/python.exe scripts/test_lab_e2e.py
+  --report artifacts/lab/e2e-laboratory-002.json`: PASS, experiment
+  EXP-20261206-165719-2f1ffc46, source2be8323 dirtyfalse,52runs/39measured,
+  39raw/refined/TSDF sets, real CSV/XLSX/JSON/Markdown/12SVG charts/ZIP.
+- `.venv-moge2/Scripts/python.exe scripts/test_lab_controls.py --report
+  artifacts/lab/controls-002.json`: PASS. See controls.json for exact IDs/errors.
+- `.venv-moge2/Scripts/python.exe scripts/test_visual_demo_e2e.py`: PASS;
+  `.venv-moge2/Scripts/python.exe scripts/test_multiview_e2e.py --report
+  artifacts/lab/baseline-multiview-regression.json`: PASS, Quick+Multi real CUDA.
+- `.venv-moge2/Scripts/python.exe scripts/setup_lab_runtime.py --models
+  da3-base pi3x`: PASS, exact upstream source pins, both pip checks.
+  Both original baseline interpreter `-m pip check` commands PASS.
+- `.venv-moge2/Scripts/python.exe -m unittest discover -s tests -v`:43 PASS.
+  `node --check services/api/visual_demo/static/lab.js` and lab-viewer.js PASS;
+  scripts/check_repo.py (working/staged) and git diff --check PASS.
+- Actual Windows browser QA: DA3Base2v Generate/TSDF,117600rawpoints,
+  depth/confidence280x210, camera frusta, raw/refined/TSDF, pan/reset/fullscreen
+  exit/actual PNG, history after restart, table filter/sort,12loadedcharts,
+  DA3/Pi dual viewer with cross-model sync disabled,8model cards6passed2gated,
+  VerifyCheckpoint action, dataset folder import/reorder/revision, configuration
+  reload and one-checkbox DA3Small benchmark EXP-20261206-170405-0c955acf.
+  Its chosen output directory/models retention/selected ZIP passed CRC/content.
+- Fixed hidden-page aspect0 -> invalid camera positions on reopen; fullscreen
+  exit is inside the viewer. Same-origin screenshot route stores actual canvas
+  PNG under ignored lab-exports/screenshots; Pillow and HTTP SHA checks passed.
+- Source-level adapter/geometry clean pilot remains2be8323. Final UI fixes do
+  not change its measured prediction/export semantics. Newer model smoke markers
+  select the exact successful unit and exclude warmups.
+- Sanitized evidence: research/experiments/lab-001/{initial-pilot,
+  clean-source-pilot,controls,browser-qa,baseline-regression}.json, plus LAB_001.md.
+  Local 210804653-byte clean pilot ZIP has SHA in clean-source-pilot.json;
+  no binary artifacts, scans, images, credentials or weights were committed.
+
+The server is intentionally retained at http://127.0.0.1:8765/lab (baseline `/`).
+No GPU job is intentionally left active. Server process identity is local-only in
+.cache/visual-demo/server.json. Use health/model runtime endpoints before restart.
+Remaining external work is LAB-002/ROOM-EVIDENCE-001/ARTIFACT-001/MAC-001, not
+unimplemented baseline inference. No remote artifact upload/CI/Mac claim.

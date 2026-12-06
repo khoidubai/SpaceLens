@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "browser_experiment": "EXP-20261206-170405-0c955acf",
+  "playground_experiment": "EXP-20261206-165515-b923d2a5",
+  "screenshot_sha256": "9e529109a4ec691c4b8dc4417fb80315b8bf4710a610899d21fc6a0094e4d7a9",
+  "screenshot_bytes": 126331,
+  "selected_models_retention_zip_bytes": 842054,
+  "checked": [
+    "DA3-Base real two-view Generate 3D",
+    "117600 raw points rendered",
+    "actual depth/confidence 280x210 and camera poses",
+    "raw/refined/TSDF GLB",
+    "keyboard pan and reset",
+    "fullscreen enter and explicit Exit fullscreen",
+    "canvas PNG saved and HTTP download SHA match",
+    "history reopen after server restart",
+    "filter/sort DA3-Base eight rows",
+    "12 loaded SVG charts",
+    "DA3/Pi3X side-by-side ready with sync disabled",
+    "8 model cards 6 successful 2 gated",
+    "actual DA3-Base Verify Checkpoint action",
+    "import official Desk folder without image copy",
+    "reverse image order and save revision",
+    "reload six-model experiment config",
+    "single DA3-Small checkbox benchmark from dashboard",
+    "models retention and selected-result ZIP CRC"
+  ],
+  "limitations": [
+    "IAB data-URI/download-event detection did not work; actual screenshot export moved to local HTTP file route and verified byte-for-byte",
+    "cross-model synchronized cameras disabled without verified alignment"
+  ]
+}
