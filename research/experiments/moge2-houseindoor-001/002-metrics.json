@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "status": "measured_single_run",
+  "timings_seconds": {
+    "preprocessing": 0.0986581000033766,
+    "model_loading": 0.486388299963437,
+    "inference": 0.6156434000004083,
+    "geometry_and_exports": 0.7839106000028551,
+    "total_reconstruction": 2.550314199994318
+  },
+  "gpu_peak_allocated_bytes": 1191056384,
+  "gpu_peak_reserved_bytes": 1283457024,
+  "gpu_memory_scope": "PyTorch allocator for this process, includes model load; excludes desktop/driver allocations",
+  "checkpoint_bytes": 140550416,
+  "geometry": {
+    "valid_points": 390952,
+    "rejected_points": 2264,
+    "mesh_vertices": 97334,
+    "mesh_triangles": 189916,
+    "pointcloud_bytes": 6255475,
+    "glb_bytes": 3837344
+  },
+  "depth": {
+    "min_m": 0.8939077258110046,
+    "max_m": 4.743813991546631,
+    "median_m": 2.3661727905273438,
+    "valid_fraction": 1.0
+  },
+  "accuracy": {
+    "ground_truth_available": false,
+    "metric_error": null
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_bytes": 8585216000,
+    "torch_cuda_runtime": "12.8"
+  },
+  "software": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "packages": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "pillow": "11.3.0",
+      "trimesh": "4.5.1",
+      "fast-simplification": "0.1.12",
+      "opencv-python-headless": "4.10.0.84",
+      "utils3d": "1.3"
+    }
+  }
+}

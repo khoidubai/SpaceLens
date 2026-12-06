@@ -9,11 +9,11 @@ task/branch; split independent work into separate IDs.
 | --- | --- | --- | --- | --- |
 | INFRA-001 | done | windows/codex | main (bootstrap only) | Scaffold, memory, config tooling and CI created; Windows checks and 11 tests pass. See docs/handoffs/INFRA-001-windows-01.md. |
 | REMOTE-001 | in_progress | project-owner | main | Initial main commit and remote are available; verify GitHub main protections and required CI checks. |
-| MAC-001 | todo | macos/codex | chore/macos/mac-001-bootstrap | Clone pushed repository; bootstrap, run doctor/checks/tests; record macOS/architecture/Xcode versions and results. |
-| ARTIFACT-001 | todo | unassigned | chore/shared/artifact-001-store | Agree private storage, access/retention/costs; perform upload/download SHA-256 round trip on both machines. No dataset acquisition yet. |
+| MAC-001 | todo | macos/codex | chore/macos/mac-001-bootstrap | Fetch Phase 1 branch; bootstrap/CPU geometry tests; verify transferred ZIP and Unity importer axes/units; record Mac results before deployment work. |
+| ARTIFACT-001 | todo | unassigned | chore/shared/artifact-001-store | Agree private storage/transfer, access/retention/costs; verify viewer ZIP upload/download SHA-256 on both machines. No private dataset acquired. |
 | SURVEY-001 | todo | unassigned | research/shared/survey-001 | Complete research/survey/README.md checklist, evidence matrix and proposal; obtain explicit owner acceptance; ADR for selected stack. |
-| ENV-001 | blocked | unassigned | chore/shared/env-001 | After survey acceptance, generate reviewed component/OS dependency locks and hardware compatibility evidence. |
-| PHASE1-001 | in_progress | windows/codex | feat/windows/phase1-moge2 | Owner-authorized official model survey; execute pinned pretrained MoGe-2; export/test observed geometry and partial room metadata; record actual evidence and macOS integration instructions. |
+| ENV-001 | blocked | unassigned | chore/shared/env-001 | Broader runtime locks await system survey; scoped Windows MoGe-2 and CPU geometry locks are complete under PHASE1-001. |
+| PHASE1-001 | done | windows/codex | feat/windows/phase1-moge2 | Three GPU runs, verified exports/LOD and partial room schema, 27 passing tests, actual measurements, local viewer ZIP and Mac handoff. |
 | ROOM-EVIDENCE-001 | todo | project-owner | TBD | Supply overlapping views, orientation evidence and measured reference before claiming complete room dimensions. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural

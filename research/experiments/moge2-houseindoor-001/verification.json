@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "status": "pass",
+  "code_commit": "af16df6907f0c20458a855da345414889c5483a7",
+  "reconstruction_source_clean": true,
+  "repeat_comparison": {
+    "depth.npy": {
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    "pointmap.npy": {
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    "validity_mask.npy": {
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    "geometry_mask.npy": {
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    "normals.npy": {
+      "equal": true,
+      "max_abs_difference": 0.0
+    }
+  },
+  "projection_max_abs_error_pixels": 0.00014249400089738629,
+  "loaded_ply_points": 390952,
+  "loaded_glb_vertices": 97334,
+  "loaded_glb_faces": 189916,
+  "glb_has_finite_vertices": true,
+  "gltf_bounds_m": [
+    [
+      -1.3044888973236084,
+      -1.2020759582519531,
+      -4.741246700286865
+    ],
+    [
+      2.9017317295074463,
+      1.421346664428711,
+      -0.8939077258110046
+    ]
+  ],
+  "room_schema_validated": true,
+  "scope": "same_GPU_same_software_repeat_only_not_cross_hardware_or_metric_accuracy"
+}

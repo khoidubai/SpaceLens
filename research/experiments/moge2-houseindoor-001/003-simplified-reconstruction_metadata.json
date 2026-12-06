@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "input_source_sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+  "input_rgb_sha256": "58fee88f9491d5a88e6583f7cfc7eaf470a14e04f0616f58c8563f51360575b9",
+  "input_jpg_is_lossy_preview": true,
+  "lossless_inference_input": "input_rgb.png",
+  "source_commit": "3a3e5fdfb17b0f9c9151d48556d9b07fac952d42",
+  "source_dirty": false,
+  "model_source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+  "checkpoint_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+  "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+  "environment_lock_sha256": "d2ef6f3d52a81e36b7baf95e169e7450dc965ae66ab3115f58e94b49323e6d65",
+  "prediction": {
+    "adapter": "moge2",
+    "attempts": [
+      {
+        "resolution_level": 2,
+        "status": "ok"
+      }
+    ],
+    "num_tokens_range": [
+      1200,
+      3600
+    ],
+    "effective_num_tokens": 1733,
+    "force_projection": true,
+    "precision": "mixed_fp16"
+  },
+  "configuration": {
+    "source_repository": "https://github.com/microsoft/MoGe.git",
+    "source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+    "model_repository": "Ruicheng/moge-2-vits-normal",
+    "model_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+    "checkpoint_file": "model.pt",
+    "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+    "checkpoint_local": "models/moge-2-vits-normal/model.pt",
+    "max_image_side": 768,
+    "resolution_level": 2,
+    "mesh_stride": 2,
+    "relative_depth_jump": 0.04,
+    "absolute_depth_jump_m": 0.02,
+    "outlier_mad_multiplier": 6.0,
+    "seed": 42
+  },
+  "geometry_configuration": {
+    "stride": 2,
+    "relative_depth_jump": 0.04,
+    "absolute_depth_jump_m": 0.02,
+    "outlier_mad_multiplier": 6.0,
+    "target_faces": 20000
+  },
+  "scope": "single_view_visible_surface_estimate_not_complete_room",
+  "units": "meter",
+  "scale_source": "learned_metric_prior_uncalibrated",
+  "original_metric_scale_preserved": true,
+  "geometry_completion": "none",
+  "camera": "camera.json"
+}

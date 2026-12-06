@@ -2,44 +2,39 @@
 
 ## Current state — 2026-12-06 (Asia/Taipei)
 
-Infrastructure bootstrap (INFRA-001) is complete locally on Windows. Initial
-commit and publication remain pending in REMOTE-001. No product implementation
-is present and no remote CI result has been claimed.
+PHASE1-001 is complete: the pretrained MoGe-2 baseline and experimental partial
+room pipeline were implemented, executed and tested on Windows. Source branch
+`feat/windows/phase1-moge2` is published. Binary artifacts remain local, ignored
+and checksummed; no remote CI, mobile deployment or metric-accuracy result is claimed.
 
 ## Updates
 
-- PHASE1-001 is in progress on `feat/windows/phase1-moge2`, based on `bc55a57`.
-  The owner explicitly authorized pretrained MoGe-2 implementation (ADR-0004).
-  Official-source review and hardware inventory are recorded under research/.
-  Pinned official weights/sample are downloaded and SHA-256 verified. Isolated
-  CUDA runtime is available (torch 2.7.1+cu128, capability 8.9); pip check and
-  27 tests PASS. Two clean-source GPU runs completed, with exact repeatability
-  for depth/points/masks/normals on this GPU. Run 001: 0.646 s inference, 4.097 s
-  total, 1.191 GB allocator peak, 390,952 points and a 3.837 MB observed mesh GLB.
-  Room estimation returns partial (two wall candidates, dimensions null).
-  Final clean estimator/simplification run and local bundle verification follow.
-  No existing user implementation was removed.
-- Remote facts refreshed: origin is `https://github.com/khoidubai/SpaceLens.git`;
-  main already has the initial infrastructure commit. Earlier publication blocker
-  below is historical; GitHub protection/CI settings still need verification.
-
-- Changes: separated mobile, API, contracts, ML and research areas; added agent
-  startup/completion rules, handoff templates, task branches/ownership policy,
-  ignored OS config, offline bootstrap/doctor, staged-content guard, checksum
-  tool and Windows/macOS/Linux infrastructure CI definition.
-- Validation: Python 3.12.10 / Git 2.56.1.windows.1 on Windows 11 AMD64.
-  Bootstrap and doctor PASS; repository policy and whitespace checks PASS;
-  11 infrastructure tests PASS. Ignore tests confirm local .env/config/venv,
-  payloads and mobile build state are excluded, while examples/README/locks remain
-  eligible. Staged checks and final index state are recorded in the handoff.
-- Resolved setup issue: Git ownership validation failed under the sandbox
-  identity. Re-running Git bootstrap outside that sandbox succeeded; no global
-  trust wildcard or global Git configuration was introduced. Temporary test
-  repositories use trust scoped only to their own generated checkout.
-- Open issues: no Git commit identity or private remote supplied; no initial
-  commit/push. CI on macOS/Linux, local Mac/Xcode/iPhone, GPU/Android checks and
-  real artifact storage/download tests are NOT RUN. No stack has been chosen.
-- Next action: project owner supplies commit identity and private repository URL;
-  publish reviewed bootstrap, then MAC-001 and SURVEY-001. Artifact storage can
-  be agreed independently before any dataset acquisition.
-- Detailed handoff: `docs/handoffs/INFRA-001-windows-01.md`.
+- Changes: official-source review of all five requested models; isolated pinned
+  Windows runtime; strict local-weight MoGe-2 adapter; finite/outlier filtering,
+  discontinuity-safe colored point cloud/mesh, optional quadric simplification,
+  PLY/GLB/maps/camera/provenance exports, measured timings and allocator peaks;
+  experimental RANSAC/room schema, validation/preview and viewer ZIP tooling.
+- Hardware: RTX 4060 Laptop 8,188 MiB, i9-14900HX, Windows 11, Python 3.12.10,
+  torch 2.7.1+cu128. Pinned official weights/sample pass SHA-256 verification.
+- Runs 001/002 (clean source af16df6): inference 0.646/0.616 s; total 4.097/2.550 s;
+  1,191,056,384-byte peak allocated GPU memory; exact equality of depth, pointmap,
+  masks and normals. 390,952 colored points and 189,916 mesh triangles.
+- Run 003 (clean source 3a3e5fd): requested 20,000-face simplification produced
+  19,999 triangles, 10,636 vertices and a 411,180-byte GLB; total 3.024 s including
+  checkpoint verification. Same raw geometry arrays as the first run.
+- Validation: 27 tests PASS in .venv-moge2; pip check PASS; actual PLY/GLB reload,
+  array repeat comparisons and room JSON Schema validation PASS. Maximum camera
+  reprojection error 0.000142494 px. Viewer ZIP CRC and file hash roundtrip PASS.
+- Room estimation: two unverified wall candidates; floor/ceiling and room bounds
+  are undetermined. All dimensions null, status partial; camera-up is an explicit
+  assumption. No calibration or unseen-surface completion was applied.
+- Publication: source checkpoint 3a3e5fd was pushed and verified on origin task
+  branch. Source/context result commits continue there; main was not modified.
+- Limitations: no ground-truth dimensions/accuracy, private capture test,
+  external artifact transfer, macOS/Unity/Xcode/iPhone/Android validation or
+  observed remote CI result. No real OOM occurred; OOM control flow is simulated.
+- Next: verify private ZIP transfer and Mac CPU/import conventions; collect
+  overlapping views, gravity evidence and a measured reference. Broader mobile/
+  system survey and new implementation need their own scope.
+- Detailed evidence: research/experiments/MOGE2_HOUSEINDOOR_001.md and
+  docs/handoffs/PHASE1-001-windows-02.md. INFRA-001 history remains in its handoff.

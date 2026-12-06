@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0.0",
+  "units": "meter",
+  "coordinate_system": {
+    "frame": "opencv_camera_right_handed",
+    "x": "right",
+    "y": "down",
+    "z": "forward",
+    "origin": "source_camera"
+  },
+  "estimated_room_dimensions_m": {
+    "width": null,
+    "depth": null,
+    "height": null
+  },
+  "surfaces": {
+    "floor": [],
+    "walls": [
+      {
+        "id": "plane-000",
+        "classification": "walls_geometric_candidate",
+        "plane_equation": [
+          0.9154283746817148,
+          0.14133058885117764,
+          -0.37685083983264983,
+          1.6952701533659862
+        ],
+        "support": "visible_model_predicted_points_not_sensor_measurements",
+        "sampled_inlier_count": 877,
+        "median_residual_m": 0.015420863608963886,
+        "support_bounds_m": [
+          [
+            -1.2472187280654907,
+            -1.4097540378570557,
+            1.2724781036376953
+          ],
+          [
+            0.2763902544975281,
+            0.7663649320602417,
+            4.736114501953125
+          ]
+        ],
+        "envelope_vertices_m": [
+          [
+            0.04902427694125098,
+            0.06215050846412165,
+            4.640913461308866
+          ],
+          [
+            0.1624944087044436,
+            -0.44594601282712587,
+            4.725998047459216
+          ],
+          [
+            0.193836612070392,
+            -0.6884604879023336,
+            4.711182712873365
+          ],
+          [
+            0.25095036100764634,
+            -1.165816810310677,
+            4.670897533243846
+          ],
+          [
+            0.2663520309850326,
+            -1.3246969527297296,
+            4.648725635275484
+          ],
+          [
+            0.21981585764142791,
+            -1.4084204554726045,
+            4.504283273158556
+          ],
+          [
+            0.019677672541306118,
+            -1.3913968620888346,
+            4.024501354400055
+          ],
+          [
+            -0.8501533682165803,
+            -1.2525891171676995,
+            1.9636057599872105
+          ],
+          [
+            -0.86874588909219,
+            -1.2455571475042264,
+            1.921078884472777
+          ],
+          [
+            -1.20977347243009,
+            -0.7833529255533522,
+            1.2660114005089493
+          ],
+          [
+            -1.2132514511782697,
+            -0.7682567736199136,
+            1.2632243763618076
+          ],
+          [
+            -1.2486878521364102,
+            -0.49703213728155127,
+            1.2788614667118892
+          ],
+          [
+            -1.2544303047684848,
+            -0.45283417903327966,
+            1.2814877561637603
+          ],
+          [
+            -1.2690098727287977,
+            -0.3269581624503209,
+            1.2932791093325964
+          ],
+          [
+            -1.2719826946609274,
+            -0.29875449095264894,
+            1.2966349090743325
+          ],
+          [
+            -1.2329887086715112,
+            -0.07247176428031621,
+            1.4762202119866397
+          ],
+          [
+            -1.202448033094114,
+            0.08273039045260447,
+            1.6086137418697881
+          ],
+          [
+            -1.1693018378758557,
+            0.17604151920705477,
+            1.724125450449497
+          ],
+          [
+            -1.1507370999814444,
+            0.21359855817237208,
+            1.7833070785956673
+          ],
+          [
+            -0.894583597728108,
+            0.5364303901899653,
+            2.5266149541470235
+          ],
+          [
+            -0.6739786046472509,
+            0.762236973552431,
+            3.147182624261868
+          ],
+          [
+            -0.3005610669501171,
+            0.5240047318930506,
+            3.96492660687188
+          ],
+          [
+            -0.2257157176847598,
+            0.4580606534682873,
+            4.122006370901963
+          ]
+        ],
+        "envelope_is_inferred": true,
+        "envelope_warning": "Convex envelope may span occlusion/holes; not measured surface fill",
+        "semantic_label_verified": false
+      },
+      {
+        "id": "plane-001",
+        "classification": "walls_geometric_candidate",
+        "plane_equation": [
+          0.9396597284284965,
+          0.018310602434526535,
+          -0.3416201349571907,
+          1.6336695873671372
+        ],
+        "support": "visible_model_predicted_points_not_sensor_measurements",
+        "sampled_inlier_count": 1319,
+        "median_residual_m": 0.012779974752867185,
+        "support_bounds_m": [
+          [
+            -1.288498878479004,
+            -1.3678792715072632,
+            1.2716050148010254
+          ],
+          [
+            0.01779589243233204,
+            0.8925088047981262,
+            4.690152645111084
+          ]
+        ],
+        "envelope_vertices_m": [
+          [
+            -1.2613165406717743,
+            0.31407104802034813,
+            1.3295822257389518
+          ],
+          [
+            -0.577478612360888,
+            0.8928770634930533,
+            3.2415692019269833
+          ],
+          [
+            -0.042025286444560356,
+            -0.37052655709732557,
+            4.646668598266286
+          ],
+          [
+            -0.0236021301749429,
+            -0.7161619693940768,
+            4.678817480230229
+          ],
+          [
+            -0.00869996582327348,
+            -1.170137746127824,
+            4.695474559725039
+          ],
+          [
+            -0.007944448818835636,
+            -1.2284057876081436,
+            4.694429556803837
+          ],
+          [
+            -0.008376050327489106,
+            -1.2981889251621914,
+            4.689502066669196
+          ],
+          [
+            -0.03519119020925232,
+            -1.3611865302981647,
+            4.612367763199805
+          ],
+          [
+            -0.19294549838832287,
+            -1.3682428769812174,
+            4.1780708317284905
+          ],
+          [
+            -0.282258146687457,
+            -1.3574536036807832,
+            3.9329859196154375
+          ],
+          [
+            -0.4834026765806095,
+            -1.3314127917640919,
+            3.3811139071422156
+          ],
+          [
+            -0.5094692379109462,
+            -1.3280235829386506,
+            3.3095969297005303
+          ],
+          [
+            -0.5808265671499302,
+            -1.3171816094639923,
+            3.113902710574471
+          ],
+          [
+            -1.0085513079302864,
+            -1.2415674982092377,
+            1.9414566722741113
+          ],
+          [
+            -1.0104283242165486,
+            -1.2397135289500048,
+            1.9363931261222134
+          ],
+          [
+            -1.0537600446314077,
+            -1.1745495330572964,
+            1.820697718939957
+          ],
+          [
+            -1.0839086496384729,
+            -1.124786856696959,
+            1.7404382652225678
+          ],
+          [
+            -1.2572744581085076,
+            -0.8231544876768009,
+            1.2797458703350453
+          ],
+          [
+            -1.2655420900812824,
+            -0.18416096667037346,
+            1.2912545465071779
+          ],
+          [
+            -1.265988566671132,
+            -0.041147348470334855,
+            1.2976918996060867
+          ],
+          [
+            -1.2660518401606304,
+            0.02130340363053007,
+            1.30086517668366
+          ],
+          [
+            -1.2653348254266514,
+            0.1785007646884187,
+            1.3112630657095596
+          ],
+          [
+            -1.2630664476878735,
+            0.3095326465277741,
+            1.3245256794754883
+          ]
+        ],
+        "envelope_is_inferred": true,
+        "envelope_warning": "Convex envelope may span occlusion/holes; not measured surface fill",
+        "semantic_label_verified": false
+      }
+    ],
+    "ceiling": [],
+    "unclassified": []
+  },
+  "corner_candidates": [],
+  "parallel_plane_separations": [
+    {
+      "planes": [
+        "plane-000",
+        "plane-001"
+      ],
+      "distance_m": 0.061600565998849,
+      "validity": "parallel_plane_separation_not_verified_room_dimension"
+    }
+  ],
+  "calibration": {
+    "method": "none",
+    "scale_source": "learned_metric_prior_uncalibrated",
+    "scale_factor_applied": 1.0,
+    "metric_accuracy_verified": false
+  },
+  "estimation": {
+    "status": "partial",
+    "complete_room_valid": false,
+    "room_dimensions_valid": false,
+    "ransac_threshold_m": 0.03,
+    "seed": 42,
+    "observed_surface_source": "geometry_mask.npy + pointmap.npy",
+    "manhattan_world_enforced": false,
+    "up_vector": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "up_source": "unverified_camera_upright_assumption",
+    "processing_seconds": 0.04495460004545748
+  },
+  "limitations": [
+    "Single view does not establish complete room extent or topology",
+    "Geometric plane labels can include furniture or other planar objects",
+    "Estimated up vector/camera roll or pitch affects floor/wall labels",
+    "No hidden surfaces are synthesized; support envelopes and intersections are inferred",
+    "No reference measurement, verified floor or metric ground truth supplied"
+  ],
+  "next_required_evidence": [
+    "Additional overlapping views covering occluded walls and corners",
+    "Gravity/camera orientation or confirmed upright pose",
+    "Measured reference distance or camera height with verified floor plane"
+  ],
+  "source": {
+    "pointmap_sha256": "07b3a4433035fd5aa0e203f4bad8ebbff7a36f8fa4bdfecdf16ff4d1e45f11be",
+    "geometry_mask_sha256": "9e3a73a6f80cc96020a44aae9cfe436050344194affb5d05d4ea18f4a850ec14",
+    "schema": "packages/contracts/room.schema.json",
+    "estimator_commit": "3a3e5fdfb17b0f9c9151d48556d9b07fac952d42",
+    "estimator_dirty": false
+  }
+}

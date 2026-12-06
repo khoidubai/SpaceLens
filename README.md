@@ -1,12 +1,14 @@
 # SpaceLens
 
-**Mobile-Based 3D Room Reconstruction and Interactive Interior Design**
+**Low-Cost Mobile-Based 3D Room Reconstruction and Interactive Interior Design**
 
-Repository giữ infrastructure/shared memory và hiện đang triển khai Phase 1 theo
+Repository giữ infrastructure/shared memory và đã chạy thành công baseline Phase 1 theo
 yêu cầu mới: pretrained MoGe-2 cho ảnh RGB indoor, xuất geometry quan sát được,
 metadata và số đo thực nghiệm. Xem [hướng dẫn Phase 1](docs/PHASE1.md) và
 [so sánh model chính thức](research/survey/PHASE1_MODELS.md). Unity là viewer dự
 kiến trên macOS; mobile deployment và Phase 2-5 chưa thuộc phạm vi task này.
+Kết quả thực nghiệm và giới hạn nằm trong
+[báo cáo baseline](research/experiments/MOGE2_HOUSEINDOOR_001.md).
 
 ## Cấu trúc
 

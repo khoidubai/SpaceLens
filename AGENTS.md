@@ -26,17 +26,17 @@ into task notes, prompts, commit messages, logs, or PRs.
 
 ## Scope gate
 
-The owner explicitly authorized Phase 1 MoGe-2 implementation on 2026-12-06.
-See ADR-0004. The following original gate continues to govern choices outside
-that authorization: do not select or install
-an ML architecture, training framework, mobile framework, backend framework,
-inference format, dataset, or product implementation by assumption. Complete
-`SURVEY-001`, record evidence and tradeoffs, and obtain the project owner's
-explicit acceptance of the survey and proposed stack before core implementation.
-Phase 1 permits pretrained MoGe-2 inference, modular observed-surface geometry,
-experimental partial room estimation, tests and reproducible measurements.
-Unity is the owner's target viewer; do not implement mobile deployment or
-Phase 2-5 features in this task. No training from scratch. Do not claim
+The owner explicitly authorized Phase 1 pretrained MoGe-2 on 2026-12-06;
+the baseline and experimental partial room module have now been executed.
+See ADR-0004/0005, docs/PHASE1.md and the latest PHASE1-001 handoff. This scoped
+authorization supersedes the earlier infrastructure-only gate. Maintain the
+interchangeable adapter/geometry contract and original metric-scale provenance.
+Do not select additional architectures, training/framework stacks, datasets,
+backend or mobile implementations by assumption. Complete the relevant survey
+with evidence and obtain owner acceptance, or follow a subsequent explicit
+owner instruction. The five-model review does not authorize executing every model.
+Unity is the owner's future viewer; mobile deployment and Phase 2-5 are outside
+this task. No training from scratch. Do not claim
 reconstruction quality, runtime performance, or device support without evidence.
 
 ## Shared working rules

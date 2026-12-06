@@ -87,12 +87,22 @@ segmentation. `room.json` remains partial with all room dimensions null. Plane
 envelopes/intersections are labeled inferred; no such envelopes are added to the
 observed mesh. Final estimator provenance and bundle hashes are in the handoff.
 
+The clean-source final room estimator commit is
+`3a3e5fdfb17b0f9c9151d48556d9b07fac952d42`; its measured stage took 0.044955 s.
+At that same commit run 003 used --target-faces 20000 and produced 19,999
+triangles / 10,636 vertices / a 411,180-byte GLB. Checkpoint verification took
+0.116973 s, preprocessing 0.100441 s, loading 0.713000 s, inference 0.651468 s,
+geometry/exports 0.894141 s, total 3.024352 s. Allocator peaks and raw predicted
+arrays match runs 001/002. Simplified boundaries differ and no geometric-error
+benchmark was measured for this LOD. All raw measurements are tracked in the
+adjacent moge2-houseindoor-001/ folder.
+
 ## Artifact locations and next step
 
 All binary artifacts remain local and ignored under
 `artifacts/moge2-houseindoor-001/` and `002/`. Small measured metrics, metadata,
 verification and transfer index may be versioned. They are not evidence of an
-external upload. The prepared viewer bundle will carry a SHA-256 index for
+external upload. The prepared local viewer bundle carries a SHA-256 index for
 explicit private transfer to macOS. Next: additional overlapping room views,
 orientation evidence and a measured reference; validate a Unity importer's
 axes/units on macOS before integration. No additional model or mobile deployment

@@ -56,3 +56,23 @@ decisions require evidence from the technical survey and owner acceptance.
   not surveyed measurements; insufficient evidence must produce partial output.
 - Revisit: real baseline measurements, calibration/multi-view evidence and
   subsequent explicit owner instructions.
+
+## ADR-0005 — Measured low-memory baseline and partial geometry contract
+
+- Date: 2026-12-06 (Asia/Taipei).
+- Status: implemented and experimentally verified for this sample.
+- Decision: pin official MoGe-2 source/ViT-S Normal weights in configs/moge2.json;
+  Windows CPython 3.12.10, torch 2.7.1+cu128 and a complete dependency lock.
+  Keep a model-neutral metric point/depth/mask/intrinsics contract. Use OpenCV
+  camera coordinates for raw maps/PLY and diag(1,-1,-1) for glTF GLB, meters,
+  without recentering or rescaling. Verify checkpoint hash and strict state keys.
+- Evidence: clean-source GPU runs af16df6/3a3e5fd succeeded on RTX 4060 Laptop
+  8 GB; arrays repeat exactly here, with a 1,191,056,384-byte allocator peak.
+  Detailed measurements are in research/experiments/MOGE2_HOUSEINDOOR_001.md.
+- Consequences: scale remains learned/uncalibrated. A single RGB view exports
+  visible geometry and a partial room schema with null dimensions. Plane
+  envelopes/corners are inferred candidates, never added as measured surfaces.
+  Quadric LOD changes approximation/boundaries; preserve original mesh for
+  comparisons. Binary outputs remain outside Git; transfer a checksummed ZIP.
+- Revisit: verified floor/gravity/reference scale, additional views, quantitative
+  accuracy evidence, cross-hardware tests or a later approved model adapter.

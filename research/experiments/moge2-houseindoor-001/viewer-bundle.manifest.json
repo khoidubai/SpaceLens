@@ -1,0 +1,46 @@
+{
+  "schema_version": "spacelens-viewer-bundle/1.0.0",
+  "storage_status": "local_only_not_uploaded",
+  "files": [
+    {
+      "name": "scene.glb",
+      "size_bytes": 411180,
+      "sha256": "9a2239cf012b9c4c74643085cc23a46137b7fb91aac5cb0abf839d615d9a8422"
+    },
+    {
+      "name": "camera.json",
+      "size_bytes": 2201,
+      "sha256": "b42c5b47ef6449499b4a2ba4da735d72c203d234fab99d6e8328bc973871df00"
+    },
+    {
+      "name": "room.json",
+      "size_bytes": 9730,
+      "sha256": "d80514321b8c56c37093fd8e2fc1d1a78bde52dbc73f22d75a01504f72f8fe89"
+    },
+    {
+      "name": "metrics.json",
+      "size_bytes": 1621,
+      "sha256": "7f87597069a865c1f790efad62343807b61c324f3858092f833cfd13cd8d4970"
+    },
+    {
+      "name": "reconstruction_metadata.json",
+      "size_bytes": 2100,
+      "sha256": "8210048234405e9157c959bd3f1e4960f29624dc863a51dcf184b4a4679fd828"
+    },
+    {
+      "name": "input_rgb.png",
+      "size_bytes": 615623,
+      "sha256": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce"
+    },
+    {
+      "name": "depth_preview.png",
+      "size_bytes": 60520,
+      "sha256": "c8367c3a9c73d79ba2ff9d8ddc8205c71131291b487a687a7e3353228bacce11"
+    }
+  ],
+  "archive": {
+    "name": "spacelens-phase1-viewer.zip",
+    "size_bytes": 917711,
+    "sha256": "2249e29523a7318be031baa688df61c83e48f63f70a673e2e09eea29eb5d6b07"
+  }
+}
