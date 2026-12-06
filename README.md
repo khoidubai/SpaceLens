@@ -2,10 +2,11 @@
 
 **Mobile-Based 3D Room Reconstruction and Interactive Interior Design**
 
-Repository này hiện chỉ chứa infrastructure, shared project memory và workflow
-Windows/macOS. Chưa chọn mobile/backend/ML framework, model architecture hoặc
-dataset; chưa triển khai tính năng chính. Technical survey và chấp thuận của chủ
-dự án là điều kiện để chuyển sang implementation.
+Repository giữ infrastructure/shared memory và hiện đang triển khai Phase 1 theo
+yêu cầu mới: pretrained MoGe-2 cho ảnh RGB indoor, xuất geometry quan sát được,
+metadata và số đo thực nghiệm. Xem [hướng dẫn Phase 1](docs/PHASE1.md) và
+[so sánh model chính thức](research/survey/PHASE1_MODELS.md). Unity là viewer dự
+kiến trên macOS; mobile deployment và Phase 2-5 chưa thuộc phạm vi task này.
 
 ## Cấu trúc
 
@@ -102,7 +103,8 @@ branch tại một thời điểm. Chi tiết và lệnh an toàn ở
 
 ## Kết nối private GitHub lần đầu
 
-Local Git đã được khởi tạo ở `main`. Chưa có remote vì chưa biết owner/URL.
+Remote hiện tại là `https://github.com/khoidubai/SpaceLens.git`; initial commit
+`bc55a57` đã tồn tại. Phần dưới dành cho một repository mới chưa publish.
 Tạo hoặc cung cấp **private repository rỗng** (không tạo README tự động), xác thực
 từng máy, kiểm tra toàn bộ diff và tạo initial commit nếu chưa có. Sau khi chọn
 rõ file cần commit:
@@ -125,7 +127,7 @@ git push -u origin main
 ```
 
 Thay name/email và `OWNER`/repo name bằng giá trị thực tế; có thể dùng GitHub
-noreply email. Hiện chưa cấu hình commit identity nên initial commit còn chờ.
+noreply email. Không thay đổi identity đã được người dùng cấu hình trên máy.
 Nếu remote đã có lịch sử, fetch/reconcile trước,
 không force-push. Nếu đã có initial commit, bỏ qua bước commit. Repo private cần
 cấu hình Actions, branch protection/rulesets và quyền truy cập riêng trên GitHub;

@@ -1,0 +1,10 @@
+# Minimal inference/geometry environment, no training/UI dependencies.
+# Install torch/torchvision separately from the official cu128 index.
+numpy==1.26.4
+scipy==1.14.1
+opencv-python-headless==4.10.0.84
+pillow==11.3.0
+trimesh==4.5.1
+fast-simplification==0.1.12
+huggingface-hub==0.34.4
+utils3d @ git+https://github.com/EasternJournalist/utils3d.git@3fab839f0be9931dac7c8488eb0e1600c236e183

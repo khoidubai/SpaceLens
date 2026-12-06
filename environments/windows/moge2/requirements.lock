@@ -1,0 +1,40 @@
+# Windows CPython 3.12.10; validated RTX 4060 Laptop; CUDA 12.8 wheels.
+--extra-index-url https://download.pytorch.org/whl/cu128
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+contourpy==1.3.3
+cycler==0.12.1
+fast_simplification==0.1.12
+filelock==4.2.4
+fonttools==4.69.1
+fsspec==2026.9.0
+glcontext==3.2.0
+huggingface-hub==0.34.4
+idna==3.21
+Jinja2==3.1.6
+kiwisolver==1.5.1
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+moderngl==5.13.0
+mpmath==1.3.0
+networkx==3.7
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+packaging==26.4
+pillow==11.3.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+PyYAML==6.0.4
+requests==2.34.2
+scipy==1.14.1
+setuptools==78.1.0
+sympy==1.14.0
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+tqdm==4.70.1
+trimesh==4.5.1
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+utils3d @ git+https://github.com/EasternJournalist/utils3d.git@3fab839f0be9931dac7c8488eb0e1600c236e183

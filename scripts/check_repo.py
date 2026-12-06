@@ -15,11 +15,12 @@ PAYLOAD_SUFFIXES = {
     ".pt", ".pth", ".ckpt", ".safetensors", ".onnx", ".tflite", ".mlmodel",
     ".npy", ".npz", ".pkl", ".h5", ".hdf5", ".parquet", ".ply", ".pcd",
     ".mp4", ".mov", ".zip", ".tar", ".gz", ".7z", ".apk", ".aab", ".ipa",
+    ".glb", ".gltf", ".obj", ".stl", ".fbx",
 }
 SECRET_SUFFIXES = {".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
                    ".mobileprovision"}
 TEXT_SUFFIXES = {".md", ".py", ".json", ".toml", ".yaml", ".yml", ".sh",
-                 ".lock", ".example"}
+                 ".lock", ".example", ".in"}
 SECRET_PATTERNS = [
     re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}"),

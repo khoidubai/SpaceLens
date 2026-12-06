@@ -71,6 +71,11 @@ artifacts/*
 *.parquet
 *.ply
 *.pcd
+*.glb
+*.gltf
+*.obj
+*.stl
+*.fbx
 *.las
 *.bag
 *.mp4

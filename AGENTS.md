@@ -26,12 +26,17 @@ into task notes, prompts, commit messages, logs, or PRs.
 
 ## Scope gate
 
-Current phase is infrastructure and technical survey. Do not select or install
+The owner explicitly authorized Phase 1 MoGe-2 implementation on 2026-12-06.
+See ADR-0004. The following original gate continues to govern choices outside
+that authorization: do not select or install
 an ML architecture, training framework, mobile framework, backend framework,
 inference format, dataset, or product implementation by assumption. Complete
 `SURVEY-001`, record evidence and tradeoffs, and obtain the project owner's
 explicit acceptance of the survey and proposed stack before core implementation.
-Research reading and infrastructure maintenance are permitted. Do not claim
+Phase 1 permits pretrained MoGe-2 inference, modular observed-surface geometry,
+experimental partial room estimation, tests and reproducible measurements.
+Unity is the owner's target viewer; do not implement mobile deployment or
+Phase 2-5 features in this task. No training from scratch. Do not claim
 reconstruction quality, runtime performance, or device support without evidence.
 
 ## Shared working rules

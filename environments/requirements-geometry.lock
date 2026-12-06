@@ -1,0 +1,6 @@
+# CPU-only geometry tests/viewer integration; does not run MoGe inference.
+numpy==1.26.4
+scipy==1.14.1
+pillow==11.3.0
+trimesh==4.5.1
+fast-simplification==0.1.12

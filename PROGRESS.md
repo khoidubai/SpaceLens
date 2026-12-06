@@ -8,6 +8,17 @@ is present and no remote CI result has been claimed.
 
 ## Updates
 
+- PHASE1-001 is in progress on `feat/windows/phase1-moge2`, based on `bc55a57`.
+  The owner explicitly authorized pretrained MoGe-2 implementation (ADR-0004).
+  Official-source review and hardware inventory are recorded under research/.
+  Pinned official weights/sample are downloaded and SHA-256 verified. Isolated
+  CUDA runtime is available (torch 2.7.1+cu128, capability 8.9); pip check and
+  23 tests PASS. No inference result is claimed until execution finishes.
+  No existing user implementation was removed.
+- Remote facts refreshed: origin is `https://github.com/khoidubai/SpaceLens.git`;
+  main already has the initial infrastructure commit. Earlier publication blocker
+  below is historical; GitHub protection/CI settings still need verification.
+
 - Changes: separated mobile, API, contracts, ML and research areas; added agent
   startup/completion rules, handoff templates, task branches/ownership policy,
   ignored OS config, offline bootstrap/doctor, staged-content guard, checksum

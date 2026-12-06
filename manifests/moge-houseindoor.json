@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "version": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+  "source_commit": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+  "license": "MIT",
+  "artifact_id": "moge-houseindoor-official",
+  "kind": "dataset",
+  "uri": "https://raw.githubusercontent.com/microsoft/MoGe/07444410f1e33f402353b99d6ccd26bd31e469e8/example_images/01_HouseIndoor.jpg",
+  "sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+  "size_bytes": 322353,
+  "license_note": "Official repository sample distributed with MIT LICENSE; no image-specific attribution supplied. Do not assert independent photo rights or redistribute as a dataset."
+}

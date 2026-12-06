@@ -1,0 +1,15 @@
+{
+  "source_repository": "https://github.com/microsoft/MoGe.git",
+  "source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+  "model_repository": "Ruicheng/moge-2-vits-normal",
+  "model_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+  "checkpoint_file": "model.pt",
+  "checkpoint_local": "models/moge-2-vits-normal/model.pt",
+  "max_image_side": 768,
+  "resolution_level": 2,
+  "mesh_stride": 2,
+  "relative_depth_jump": 0.04,
+  "absolute_depth_jump_m": 0.02,
+  "outlier_mad_multiplier": 6.0,
+  "seed": 42
+}
