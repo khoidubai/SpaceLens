@@ -4,6 +4,7 @@
   "model_repository": "Ruicheng/moge-2-vits-normal",
   "model_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
   "checkpoint_file": "model.pt",
+  "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
   "checkpoint_local": "models/moge-2-vits-normal/model.pt",
   "max_image_side": 768,
   "resolution_level": 2,

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacelens.invalid/contracts/room/1.0.0",
+  "title": "SpaceLens experimental partial room 1.0.0",
+  "type": "object",
+  "required": ["schema_version", "units", "coordinate_system", "estimated_room_dimensions_m", "surfaces", "calibration", "estimation", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "units": {"const": "meter"},
+    "coordinate_system": {"type": "object", "required": ["frame", "x", "y", "z", "origin"]},
+    "estimated_room_dimensions_m": {
+      "type": "object",
+      "required": ["width", "depth", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "depth": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "height": {"type": ["number", "null"], "exclusiveMinimum": 0}
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "required": ["floor", "walls", "ceiling", "unclassified"],
+      "additionalProperties": false,
+      "properties": {
+        "floor": {"type": "array", "items": {"$ref": "#/$defs/surface"}},
+        "walls": {"type": "array", "items": {"$ref": "#/$defs/surface"}},
+        "ceiling": {"type": "array", "items": {"$ref": "#/$defs/surface"}},
+        "unclassified": {"type": "array", "items": {"$ref": "#/$defs/surface"}}
+      }
+    },
+    "corner_candidates": {"type": "array"},
+    "parallel_plane_separations": {"type": "array"},
+    "calibration": {"type": "object", "required": ["method", "scale_source", "scale_factor_applied", "metric_accuracy_verified"]},
+    "estimation": {"type": "object", "required": ["status", "complete_room_valid", "room_dimensions_valid"], "properties": {"status": {"enum": ["partial", "invalid"]}, "complete_room_valid": {"const": false}, "room_dimensions_valid": {"const": false}}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "next_required_evidence": {"type": "array", "items": {"type": "string"}},
+    "source": {"type": "object"}
+  },
+  "$defs": {
+    "surface": {
+      "type": "object",
+      "required": ["id", "classification", "plane_equation", "support", "envelope_is_inferred", "semantic_label_verified"],
+      "properties": {
+        "id": {"type": "string"},
+        "plane_equation": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "support": {"const": "visible_model_predicted_points_not_sensor_measurements"},
+        "envelope_is_inferred": {"const": true},
+        "semantic_label_verified": {"const": false}
+      }
+    }
+  }
+}

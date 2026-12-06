@@ -13,7 +13,11 @@ is present and no remote CI result has been claimed.
   Official-source review and hardware inventory are recorded under research/.
   Pinned official weights/sample are downloaded and SHA-256 verified. Isolated
   CUDA runtime is available (torch 2.7.1+cu128, capability 8.9); pip check and
-  23 tests PASS. No inference result is claimed until execution finishes.
+  27 tests PASS. Two clean-source GPU runs completed, with exact repeatability
+  for depth/points/masks/normals on this GPU. Run 001: 0.646 s inference, 4.097 s
+  total, 1.191 GB allocator peak, 390,952 points and a 3.837 MB observed mesh GLB.
+  Room estimation returns partial (two wall candidates, dimensions null).
+  Final clean estimator/simplification run and local bundle verification follow.
   No existing user implementation was removed.
 - Remote facts refreshed: origin is `https://github.com/khoidubai/SpaceLens.git`;
   main already has the initial infrastructure commit. Earlier publication blocker

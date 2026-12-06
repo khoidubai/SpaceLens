@@ -7,4 +7,5 @@ pillow==11.3.0
 trimesh==4.5.1
 fast-simplification==0.1.12
 huggingface-hub==0.34.4
+jsonschema==4.25.1
 utils3d @ git+https://github.com/EasternJournalist/utils3d.git@3fab839f0be9931dac7c8488eb0e1600c236e183

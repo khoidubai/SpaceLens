@@ -1,5 +1,6 @@
 """Reconstruction orchestration with explicit provenance, timing and units."""
 from dataclasses import asdict
+from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
 import json
@@ -118,7 +119,13 @@ def reconstruct(image_path, checkpoint, source, output, config, device="cuda",
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Output directory is not empty; use a unique run ID")
     output.mkdir(parents=True, exist_ok=True)
+    started_utc = datetime.now(timezone.utc).isoformat()
     start = time.perf_counter()
+    t = time.perf_counter()
+    checkpoint_hash = hash_file(checkpoint)
+    if config.get("checkpoint_sha256") and checkpoint_hash != config["checkpoint_sha256"]:
+        raise ValueError("Checkpoint SHA-256 does not match the configured official weights")
+    checkpoint_verification_seconds = time.perf_counter() - t
     t = time.perf_counter()
     rgb, size = load_rgb(image_path, config["max_image_side"])
     source_hash = hash_file(image_path)
@@ -153,7 +160,9 @@ def reconstruct(image_path, checkpoint, source, output, config, device="cuda",
     peak = torch.cuda.max_memory_allocated(adapter.device) if adapter.device.type == "cuda" else None
     reserved = torch.cuda.max_memory_reserved(adapter.device) if adapter.device.type == "cuda" else None
     metrics = {"schema_version": "1.0.0", "status": "measured_single_run",
-               "timings_seconds": {"preprocessing": preprocess_seconds,
+               "started_utc": started_utc,
+               "timings_seconds": {"checkpoint_verification": checkpoint_verification_seconds,
+                                   "preprocessing": preprocess_seconds,
                                    "model_loading": adapter.load_seconds,
                                    "inference": infer_seconds,
                                    "geometry_and_exports": geometry_seconds,
@@ -176,7 +185,8 @@ def reconstruct(image_path, checkpoint, source, output, config, device="cuda",
                 "source_commit": code_commit, "source_dirty": dirty,
                 "model_source_revision": config["source_revision"],
                 "checkpoint_revision": config["model_revision"],
-                "checkpoint_sha256": hash_file(checkpoint),
+                "checkpoint_sha256": checkpoint_hash,
+                "environment_lock_sha256": hash_file(root / "environments/windows/moge2/requirements.lock"),
                 "prediction": prediction.metadata, "configuration": config,
                 "geometry_configuration": asdict(geometry_config),
                 "scope": "single_view_visible_surface_estimate_not_complete_room",

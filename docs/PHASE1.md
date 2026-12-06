@@ -34,6 +34,45 @@ No toolkit, driver, global Python packages, Gradio, Unity or Open3D installation
 is performed. The NVIDIA driver CUDA capability is distinct from the wheel's
 CUDA 12.8 runtime. Do not install MoGe-3 dependencies to run this adapter.
 
+## Experimental partial room structure
+
+After a baseline succeeds:
+
+```powershell
+.\.venv-moge2\Scripts\python.exe scripts/estimate_room.py --reconstruction artifacts/moge2-houseindoor-001 --assume-upright
+.\.venv-moge2\Scripts\python.exe scripts/verify_reconstruction.py --reconstruction artifacts/moge2-houseindoor-001 --repeat artifacts/moge2-houseindoor-002
+.\.venv-moge2\Scripts\python.exe scripts/preview_reconstruction.py --reconstruction artifacts/moge2-houseindoor-001
+```
+
+Without `--assume-upright` or a supplied `--up x y z`, planes remain unclassified.
+The example assumption is explicitly unverified, not IMU-derived gravity.
+Deterministic RANSAC samples at most 8,000 valid points and extracts up to six
+planes with a 0.03 m inlier threshold. PCA refines consensus planes. This method
+does not segment semantics; planar furniture can be a false wall/floor candidate.
+Normals within 15 degrees of up suggest horizontal candidates; normals near
+perpendicular suggest walls. Camera-relative elevation distinguishes floor vs
+ceiling candidates only under the stated up assumption. Manhattan orthogonality
+is inspected through plane orientations but never forced onto the measured map.
+
+`room.json` is validated against `packages/contracts/room.schema.json` version
+1.0.0. It contains units/axes, plane equations, support bounds, explicitly inferred
+convex envelopes/intersections, calibration state and limitations. Envelopes can
+span holes/occlusion; they are not extra measured mesh surfaces. Width/depth/height
+remain null because single-view coverage cannot establish complete room bounds.
+Candidate plane separations are not automatically promoted to room dimensions.
+
+Two scale diagnostic functions are provided and tested: reference distance
+`s = measured_distance / predicted_distance`, and verified floor/camera-height
+`s = measured_camera_height / distance(camera, floor_plane)`. No reference or
+verified floor is supplied for this photo, so neither is applied. Original
+model scale is preserved with factor 1.0. Future calibration must create a new
+derived run, scale point/depth/planes/camera transforms consistently and retain
+the original arrays; never silently replace the baseline scale.
+
+The executed sample found only two wall candidates and no accepted floor/ceiling
+planes at these parameters. It correctly returns partial geometry, requests more
+views/gravity/reference evidence and makes no complete room or dimension claim.
+
 ## Input and resource controls
 
 JPEG and PNG photographs are supported. EXIF orientation is applied and images
@@ -109,3 +148,15 @@ cross-platform CI jobs need an actual remote run before claiming macOS support.
 Obtain GLB/camera/room metadata from a verified artifact transfer or regenerate
 the official sample on Windows. Git deliberately does not contain binary outputs.
 Do not copy Windows virtualenvs, sign apps or implement the Unity viewer in this task.
+
+Prepare a compact local viewer bundle after verification:
+
+```powershell
+python scripts/package_viewer_handoff.py --reconstruction artifacts/moge2-houseindoor-001 --output artifacts/spacelens-phase1-viewer.zip
+```
+
+This includes the GLB and small input/metadata files, with internal SHA-256 index
+and CRC/hash roundtrip verification; no weights are included. It is a local ZIP,
+not an uploaded artifact. Transfer it using the agreed private channel, verify
+the archive SHA-256 against its manifest, then check the internal file hashes.
+An external artifact store remains a separate pending task.
