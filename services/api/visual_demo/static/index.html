@@ -24,14 +24,19 @@
     <div class="workspace">
       <aside class="source-panel">
         <section class="card input-card">
+          <div class="scan-switch" role="group" aria-label="Phương pháp reconstruction"><button data-scan="quick" class="active">Quick Scan<small>MoGe-2 · 1 ảnh</small></button><button data-scan="multi">Multi-View Scan<small>MapAnything · 2–4 ảnh</small></button></div>
+          <label class="case-label" for="case-select">Test case</label><select id="case-select"><option value="">Chọn bộ ảnh…</option></select>
           <div class="section-title"><h2>Ảnh đầu vào</h2><span class="muted">JPEG / PNG</span></div>
           <label for="upload" class="upload-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><strong>Chọn ảnh căn phòng</strong><span>Ảnh RGB · tối đa 20 MiB</span></label>
-          <input type="file" id="upload" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Upload ảnh căn phòng">
+          <input type="file" id="upload" multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Upload ảnh căn phòng">
+          <div id="view-gallery" class="view-gallery"></div>
           <button id="sample" class="sample-button" hidden>Dùng ảnh indoor mẫu chính thức</button>
           <div id="input-name" class="input-name">Chưa chọn ảnh</div>
+          <label id="same-scene-label" class="assumption" hidden><input type="checkbox" id="same-scene"><span>Các ảnh thuộc cùng một phòng<small>Không dùng ảnh trùng làm góc chụp mới</small></span></label>
+          <div class="save-case"><input id="case-name" type="text" maxlength="100" placeholder="Tên test case mới" aria-label="Tên test case mới"><button id="save-case" type="button">Lưu case</button></div>
           <label class="assumption"><input type="checkbox" id="upright"><span>Giả định camera upright<small>Tùy chọn chưa được xác minh bằng IMU</small></span></label>
           <button id="generate" class="generate-button" disabled><span class="generate-symbol">◇</span> Generate 3D Room</button>
-          <div id="job-status" class="job-status" role="status" aria-live="polite">Chọn ảnh để chạy MoGe-2 thực tế.</div>
+          <div id="job-status" class="job-status" role="status" aria-live="polite">Chọn ảnh để chạy reconstruction thực tế.</div>
         </section>
         <section class="card image-card"><div class="section-title"><h2>Ảnh RGB gốc</h2><span id="rgb-size" class="muted"></span></div><div class="image-frame"><img id="rgb" alt="Ảnh RGB căn phòng được chọn" hidden><span id="rgb-empty">Chưa có ảnh</span></div></section>
         <section class="card image-card"><div class="section-title"><h2>Depth map</h2><span class="muted">Gần sáng · xa tối</span></div><div class="image-frame"><img id="depth" alt="Depth map thực tế từ MoGe-2" hidden><span id="depth-empty">Hiển thị sau inference</span></div></section>
@@ -44,7 +49,7 @@
           <div class="viewer-footer"><span>Kéo chuột: xoay <span class="dot-separator">·</span> Cuộn: zoom <span class="dot-separator">·</span> Chuột phải: pan</span><span id="result-kind">Chưa có reconstruction</span></div>
         </section>
         <section class="metrics-grid" aria-label="Kết quả đo thực tế">
-          <article class="metric"><span>Inference</span><strong id="metric-inference">—</strong><small>MoGe-2 thực tế</small></article>
+          <article class="metric"><span>Inference</span><strong id="metric-inference">—</strong><small>Model inference thực tế</small></article>
           <article class="metric"><span>Total processing</span><strong id="metric-total">—</strong><small id="total-scope">Lượt xử lý hiện tại</small></article>
           <article class="metric"><span>GPU memory</span><strong id="metric-memory">—</strong><small>Peak allocated · PyTorch</small></article>
           <article class="metric"><span>Point count</span><strong id="metric-points">—</strong><small>Điểm sau lọc</small></article>
@@ -53,9 +58,10 @@
         </section>
         <section class="card room-card"><div class="section-title"><div><h2>Room structure</h2><p>Ứng viên mặt phẳng từ geometry nhìn thấy; nhãn bề mặt chưa được xác minh.</p></div><span id="room-status" class="partial-badge">Chưa có kết quả</span></div><div class="room-dimensions"><div><span>Width</span><strong id="dimension-width">Chưa xác định</strong></div><div><span>Depth</span><strong id="dimension-depth">Chưa xác định</strong></div><div><span>Height</span><strong id="dimension-height">Chưa xác định</strong></div></div><div id="surface-counts" class="surface-counts"></div><p id="room-note" class="room-note">Không tự suy đoán các kích thước còn thiếu.</p><details class="json-details"><summary>Xem room.json</summary><pre id="room-json">Chưa có kết quả.</pre></details></section>
         <section class="history-row"><label for="history">Kết quả đã chạy</label><select id="history"><option value="">Chọn reconstruction…</option></select><span>Saved artifacts · không chạy lại inference</span></section>
+        <section class="card experiment-card"><div class="section-title"><h2>Experimental comparison</h2><button id="refresh-experiments" class="quiet-button">Refresh</button></div><p>Chỉ số đo thực tế. Số điểm/voxel là support proxy, không phải accuracy hoặc tỷ lệ bao phủ phòng. Chưa đánh giá ground truth.</p><div class="table-scroll"><table><thead><tr><th>Case / method</th><th>Views</th><th>Inference</th><th>Total</th><th>VRAM</th><th>Points</th><th>GLB</th></tr></thead><tbody id="comparison-rows"></tbody></table></div><details class="json-details"><summary>Runs thành công / thất bại</summary><pre id="experiment-json">Chưa tải.</pre></details></section>
       </div>
     </div>
-    <footer class="page-footer">MoGe-2 ViT-S Normal <span>Single-view visible surfaces · metric scale chưa calibration · không phải mô hình phòng hoàn chỉnh</span></footer>
+    <footer class="page-footer">MoGe-2 / MapAnything Apache V1 <span>Visible surface estimates · metric scale chưa calibration · không phải mô hình phòng hoàn chỉnh</span></footer>
   </main>
 </body>
 </html>

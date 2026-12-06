@@ -1,5 +1,11 @@
 # Environments and dependency ownership
 
+Owner-authorized Phase 1 profiles now exist: `windows/moge2` preserves the
+executed baseline, `windows/visual-demo` extends that environment with local
+FastAPI, and `windows/mapanything` owns a separate `.venv-mapanything`. The latter
+uses NumPy 2.x and must never be installed into `.venv-moge2`. See docs/MULTIVIEW.md
+for source/checkpoint pins, actual execution evidence and setup commands.
+
 `python scripts/bootstrap.py` creates only `.venv-tools` (Python 3.12), copies
 the relevant OS config and `.env.example` if missing, and makes local artifact
 directories. It never installs an ML or mobile stack. Re-running preserves local

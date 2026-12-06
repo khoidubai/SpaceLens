@@ -6,7 +6,7 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 const $ = id => document.getElementById(id);
 const count = value => new Intl.NumberFormat('en-US').format(value);
 const bytes = value => value >= 1048576 ? `${(value / 1048576).toFixed(2)} MiB` : `${(value / 1024).toFixed(1)} KiB`;
-const state = {input: null, result: null, mode: 'full', busy: false, ready: false, serial: 0, cache: new Map()};
+const state = {input: null, inputs: [], cases: [], activeCase: null, scanMode: 'quick', multiReady: false, result: null, mode: 'full', busy: false, ready: false, serial: 0, cache: new Map()};
 const viewer = $('viewer');
 let renderer, camera, controls, currentObject, fitSaved = false, needsRender = true;
 
@@ -49,6 +49,7 @@ function initializeViewer() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.domElement.setAttribute('aria-label', 'Interactive reconstruction viewer');
+  renderer.domElement.tabIndex = 0;
   renderer.domElement.dataset.webgl = 'ready';
   viewer.prepend(renderer.domElement);
   camera = new THREE.PerspectiveCamera(48, 1, .01, 1000);
@@ -56,6 +57,7 @@ function initializeViewer() {
   controls.enableDamping = true;
   controls.dampingFactor = .09;
   controls.screenSpacePanning = true;
+  controls.listenToKeyEvents(renderer.domElement);
   controls.addEventListener('change', () => {
     needsRender = true;
     viewer.dataset.cameraPosition = camera.position.toArray().map(v => v.toFixed(5)).join(',');
@@ -143,7 +145,9 @@ async function showMode(mode) {
         object = (await new GLTFLoader().loadAsync(state.result.files[key])).scene;
         object.traverse(child => {
           if (child.isMesh) {
-            child.material.side = THREE.DoubleSide;
+            const original = child.material;
+            child.material = new THREE.MeshBasicMaterial({vertexColors: !!child.geometry.getAttribute('color'), map: original.map || null, color: original.color || 0xffffff, side: THREE.DoubleSide});
+            original.dispose();
             child.material.wireframe = $('wireframe').checked;
           }
         });
@@ -184,7 +188,7 @@ function showRoom(room) {
 }
 function exportsFor(result) {
   $('export-links').replaceChildren();
-  const names = {export: 'Tất cả kết quả · ZIP', full_mesh: 'Full mesh · GLB', simplified_mesh: 'Simplified mesh · GLB', pointcloud: 'Point cloud · PLY', depth: 'Metric depth · NPY', room: 'room.json', camera: 'camera.json', metrics: 'Measured metrics · JSON'};
+  const names = {export: 'Tất cả kết quả · ZIP', full_mesh: 'Full mesh · GLB', simplified_mesh: 'Simplified mesh · GLB', pointcloud: 'Point cloud · PLY', depth: 'Metric depth · NPY', room: 'room.json', camera: 'camera.json', camera_poses: 'Camera poses · JSON', metrics: 'Measured metrics · JSON'};
   for (const [key, label] of Object.entries(names)) if (result.files[key]) {
     const link = document.createElement('a');
     link.textContent = label;
@@ -196,6 +200,22 @@ function exportsFor(result) {
 async function loadResult(id) {
   error('');
   const result = await request(`/api/runs/${encodeURIComponent(id)}`);
+  state.scanMode = result.mode || 'quick';
+  if (result.views?.length) {
+    state.inputs = result.views.map(view => ({id: view.input_id, name: view.name, url: view.rgb, depth: view.depth}));
+    state.input = state.inputs[0];
+    state.activeCase = state.cases.find(item => item.id === result.case_id) || null;
+    state.scanMode = result.mode || 'quick';
+    updateScanControls();
+    renderGallery();
+  } else if (result.kind === 'saved_baseline') {
+    state.activeCase = state.cases.find(item => item.id === 'official-houseindoor') || null;
+    state.inputs = [{id: 'official-houseindoor', name: result.name, url: '/api/inputs/official-houseindoor/image'}];
+    state.input = state.inputs[0];
+    renderGallery();
+  }
+  $('same-scene').checked = !!state.activeCase?.same_scene;
+  updateScanControls();
   clearViewer();
   state.result = result;
   const metrics = result.metrics;
@@ -211,7 +231,7 @@ async function loadResult(id) {
   $('total-scope').textContent = result.kind === 'saved_baseline' ? 'Saved baseline · full pipeline' : 'Pipeline + LOD + room + export';
   $('metric-memory').textContent = (metrics.gpu_peak_allocated_bytes / 1073741824).toFixed(2) + ' GiB';
   $('metric-points').textContent = count(metrics.geometry.valid_points);
-  $('result-kind').textContent = result.kind === 'saved_baseline' ? 'Saved baseline · measured result' : 'New run · measured result';
+  $('result-kind').textContent = result.kind === 'saved_baseline' ? 'Saved MoGe-2 baseline' : result.mode === 'multi' ? 'MapAnything · measured multi-view' : 'MoGe-2 · measured Quick Scan';
   $('history').value = result.id;
   showRoom(result.room);
   exportsFor(result);
@@ -230,7 +250,7 @@ function selectInput(image) {
   $('depth-empty').hidden = false;
   $('input-name').textContent = image.name;
   $('input-name').title = image.name;
-  $('generate').disabled = !state.ready || state.busy;
+  $('generate').disabled = !canGenerate() || state.busy;
   for (const id of ['metric-inference', 'metric-total', 'metric-memory', 'metric-points', 'metric-triangles', 'metric-file']) $(id).textContent = '—';
   $('room-status').textContent = 'Chưa có kết quả';
   $('room-note').textContent = 'Không tự suy đoán các kích thước còn thiếu.';
@@ -240,29 +260,114 @@ function selectInput(image) {
   $('history').value = '';
   $('export-links').replaceChildren();
   $('result-kind').textContent = 'Chưa có reconstruction cho ảnh mới';
-  $('job-status').textContent = 'Sẵn sàng chạy MoGe-2 thực tế.';
+  $('job-status').textContent = state.scanMode === 'multi' ? 'Multi-View cần 2–4 góc thật cùng phòng.' : 'Sẵn sàng chạy MoGe-2 thực tế.';
+}
+
+function canGenerate() {
+  return state.scanMode === 'quick' ? state.ready && state.inputs.length > 0 : state.ready && state.multiReady && state.inputs.length >= 2 && state.inputs.length <= 4 && $('same-scene').checked;
+}
+function updateScanControls() {
+  for (const button of document.querySelectorAll('[data-scan]')) button.classList.toggle('active', button.dataset.scan === state.scanMode);
+  $('same-scene-label').hidden = state.scanMode !== 'multi';
+  $('generate').disabled = state.busy || !canGenerate();
+  $('case-select').value = state.activeCase?.id || '';
+}
+function renderGallery() {
+  $('view-gallery').replaceChildren();
+  state.inputs.forEach((image, index) => {
+    const button = document.createElement('button');
+    button.classList.toggle('active', index === 0);
+    button.title = image.name;
+    button.setAttribute('aria-label', `View ${index + 1}`);
+    const thumbnail = document.createElement('img');
+    thumbnail.src = image.url;
+    thumbnail.alt = image.name;
+    button.append(thumbnail, document.createTextNode(`View ${index + 1}`));
+    button.addEventListener('click', () => {
+      $('rgb').src = image.url;
+      if (image.depth && state.result) $('depth').src = image.depth;
+      for (const item of $('view-gallery').children) item.classList.remove('active');
+      button.classList.add('active');
+    });
+    $('view-gallery').append(button);
+  });
+}
+function selectImages(images, testCase = null) {
+  state.inputs = images;
+  state.activeCase = testCase;
+  $('same-scene').checked = !!testCase?.same_scene;
+  selectInput(images[0]);
+  renderGallery();
+  updateScanControls();
+  $('input-name').textContent = testCase ? `${testCase.name} · ${images.length} ảnh` : images.map(item => item.name).join(', ');
+}
+function selectCase(testCase) {
+  const images = testCase.input_ids.map((id, index) => ({id, name: `${testCase.name} · ${index + 1}`, url: `/api/inputs/${id}/image`}));
+  selectImages(images, testCase);
+}
+async function refreshCases() {
+  state.cases = await request('/api/cases');
+  $('case-select').replaceChildren(new Option('Chọn bộ ảnh…', ''));
+  for (const item of state.cases) $('case-select').add(new Option(`${item.name} (${item.image_count} ảnh)`, item.id));
+}
+async function refreshExperiments() {
+  const [data, runs] = await Promise.all([request('/api/comparisons'), request('/api/experiments')]);
+  $('comparison-rows').replaceChildren();
+  for (const row of data.rows) {
+    const tr = document.createElement('tr');
+    const values = [(`${row.case_id || row.name} · ${row.mode === 'multi' ? 'MapAnything' : 'MoGe-2'}`), row.views, row.inference_seconds.toFixed(3) + ' s', row.total_processing_seconds.toFixed(2) + ' s', (row.gpu_peak_allocated_bytes / 1073741824).toFixed(2) + ' GiB', count(row.geometry.valid_points), bytes(row.geometry.glb_bytes)];
+    for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; tr.append(cell); }
+    $('comparison-rows').append(tr);
+  }
+  $('experiment-json').textContent = JSON.stringify(runs.map(run => ({id: run.id, case: run.case_id, mode: run.mode || 'quick', status: run.status, error: run.error, created_utc: run.created_utc})), null, 2);
 }
 async function refreshHistory() {
   const selected = $('history').value;
   const runs = await request('/api/runs');
   $('history').replaceChildren(new Option('Chọn reconstruction…', ''));
-  for (const run of runs) $('history').add(new Option(`${run.kind === 'saved_baseline' ? 'Baseline' : 'Generated'} · ${run.name} · ${run.id.slice(0, 8)}`, run.id));
+  for (const run of runs) $('history').add(new Option(`${run.kind === 'saved_baseline' ? 'Baseline' : run.mode === 'multi' ? 'Multi-View' : 'Quick Scan'} · ${run.name} · ${run.id.slice(0, 8)}`, run.id));
   $('history').value = selected;
   return runs;
 }
 
 $('upload').addEventListener('change', async event => {
-  const file = event.target.files[0];
-  if (!file) return;
+  const files = [...event.target.files];
+  if (!files.length) return;
   error('');
-  if (file.size > 20 * 1024 * 1024) { error('Ảnh tối đa 20 MiB.'); return; }
-  const form = new FormData();
-  form.append('file', file);
+  if (files.length > 4 || files.some(file => file.size > 20 * 1024 * 1024)) { error('Chọn tối đa 4 ảnh; mỗi ảnh tối đa 20 MiB.'); return; }
   $('job-status').textContent = 'Đang upload ảnh vào máy local…';
-  try { selectInput(await request('/api/uploads', {method: 'POST', body: form})); }
+  try {
+    const images = [];
+    for (const file of files) { const form = new FormData(); form.append('file', file); images.push(await request('/api/uploads', {method: 'POST', body: form})); }
+    selectImages(images);
+  }
   catch (failure) { error(failure.message); $('job-status').textContent = 'Upload không thành công.'; }
 });
-$('sample').addEventListener('click', () => selectInput({id: 'official-houseindoor', name: 'Official indoor sample', url: '/api/inputs/official-houseindoor/image'}));
+$('sample').addEventListener('click', () => { const found = state.cases.find(item => state.scanMode === 'multi' ? item.image_count > 1 : item.id === 'official-houseindoor'); if (found) selectCase(found); });
+$('case-select').addEventListener('change', event => { if (state.busy) return; const found = state.cases.find(item => item.id === event.target.value); if (found) selectCase(found); });
+$('same-scene').addEventListener('change', updateScanControls);
+for (const button of document.querySelectorAll('[data-scan]')) button.addEventListener('click', () => {
+  if (state.busy) return;
+  state.scanMode = button.dataset.scan;
+  if (state.scanMode === 'multi' && state.inputs.length < 2) {
+    const found = state.cases.find(item => item.image_count > 1);
+    if (found) selectCase(found);
+    else if (state.input) selectInput(state.input);
+  } else if (state.input) selectInput(state.input);
+  updateScanControls();
+});
+$('save-case').addEventListener('click', async () => {
+  if (state.busy) return;
+  try {
+    const saved = await request('/api/cases', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name: $('case-name').value, input_ids: state.inputs.map(item => item.id), same_scene: $('same-scene').checked})});
+    await refreshCases();
+    state.activeCase = saved;
+    updateScanControls();
+    $('case-name').value = '';
+    $('job-status').textContent = 'Đã lưu test case; inputs và runs được quản lý riêng.';
+  } catch (failure) { error(failure.message); }
+});
+$('refresh-experiments').addEventListener('click', () => refreshExperiments().catch(failure => error(failure.message)));
 $('generate').addEventListener('click', async () => {
   if (!state.input || state.busy) return;
   state.busy = true;
@@ -273,11 +378,11 @@ $('generate').addEventListener('click', async () => {
   $('history').disabled = true;
   error('');
   clearViewer();
-  message('Đang chạy pipeline MoGe-2 trên GPU…');
+  message(state.scanMode === 'multi' ? 'Đang chạy MapAnything multi-view trên GPU…' : 'Đang chạy pipeline MoGe-2 trên GPU…');
   $('job-status').classList.add('processing');
   let timer;
   try {
-    const job = await request('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({input_id: state.input.id, assume_upright: $('upright').checked})});
+    const job = await request('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({input_ids: (state.scanMode === 'quick' ? state.inputs.slice(0, 1) : state.inputs).map(item => item.id), mode: state.scanMode, case_id: state.activeCase?.id || null, same_scene: $('same-scene').checked, assume_upright: $('upright').checked})});
     viewer.dataset.jobId = job.id;
     const start = Date.now();
     let stage = job.stage;
@@ -292,6 +397,7 @@ $('generate').addEventListener('click', async () => {
     clearInterval(timer);
     await refreshHistory();
     await loadResult(job.id);
+    await refreshExperiments();
     $('job-status').textContent = 'Hoàn tất · kết quả inference thực tế đã được lưu.';
   } catch (failure) {
     message('Lượt chạy chưa hoàn tất. Xem thông báo lỗi và thử lại.');
@@ -300,7 +406,7 @@ $('generate').addEventListener('click', async () => {
   } finally {
     clearInterval(timer);
     state.busy = false;
-    $('generate').disabled = !state.ready;
+    $('generate').disabled = !canGenerate();
     $('upload').disabled = false;
     $('sample').disabled = false;
     $('history').disabled = false;
@@ -323,11 +429,12 @@ $('history').addEventListener('change', async event => {
 async function boot() {
   try { initializeViewer(); } catch (failure) { message('WebGL không khả dụng trong trình duyệt này.'); error(failure.message); }
   try {
-    const [health, inputs, runs] = await Promise.all([request('/api/health'), request('/api/inputs'), refreshHistory()]);
+    const [health, inputs, runs, multi] = await Promise.all([request('/api/health'), request('/api/inputs'), refreshHistory(), request('/api/multiview/health'), refreshCases(), refreshExperiments()]);
     state.ready = health.cuda_available && health.checkpoint_available && health.source_available;
+    state.multiReady = multi.environment_available && multi.checkpoint_available;
     $('gpu-status').textContent = health.cuda_available ? health.gpu.replace('NVIDIA GeForce ', '') : 'CUDA chưa sẵn sàng';
     $('gpu-status').title = `${health.gpu || 'No GPU'} · ${health.torch}`;
-    if (inputs.length) { selectInput(inputs[0]); $('sample').hidden = false; }
+    if (inputs.length) { selectImages([inputs[0]]); $('sample').hidden = false; }
     if (runs.length) await loadResult(runs[0].id);
     if (!state.ready) error('Chưa đủ CUDA/checkpoint/source để Generate. Bạn vẫn có thể xem kết quả đã chạy.');
   } catch (failure) { error(failure.message); }

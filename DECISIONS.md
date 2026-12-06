@@ -91,3 +91,22 @@ decisions require evidence from the technical survey and owner acceptance.
   for user access; source/context stay in the existing monorepo.
 - Revisit: measured UI/browser evidence, later multi-user deployment or a separate
   explicitly requested mobile/backend integration scope.
+
+## ADR-0007 — Owner-authorized isolated MapAnything multi-view research
+
+- Date: 2026-12-06 (Asia/Taipei).
+- Status: accepted scope; actual execution results are recorded separately.
+- Decision: preserve the executed MoGe-2 baseline and add the official Apache V1
+  MapAnything checkpoint/source at immutable revisions in configs/mapanything.json.
+  Use a separate Windows environment, supported memory-efficient inference and a
+  bounded 2–4 view profile, with recorded lower-resolution retry on real CUDA OOM.
+- Consequences: NumPy 2.x in MapAnything does not alter the MoGe NumPy 1.x runtime.
+  V1 is the smaller official release, not the latest giant checkpoint. All new
+  generation uses real inference. Cases record input identity; every job records
+  terminal success/failure, metrics and its own outputs. Ground-truth accuracy and
+  complete room coverage remain unknown; raw counts are only support proxies.
+- Geometry: retain original camera poses plus a rigid first-camera gauge, learned
+  uncalibrated metric scale, per-view observed mesh concatenation and partial room
+  schema. No watertight completion, inferred hidden walls or invented dimensions.
+- Revisit: actual Windows VRAM/quality evidence, owner capture with sufficient
+  overlap, gravity/reference measurements, then parametric constraints research.

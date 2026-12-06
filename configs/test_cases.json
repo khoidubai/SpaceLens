@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {"id": "official-houseindoor", "name": "House indoor · MoGe official", "same_scene": true, "ground_truth": null, "input_ids": ["official-houseindoor"], "source": "microsoft/MoGe example_images/01_HouseIndoor.jpg"},
+    {"id": "official-office", "name": "Office · MoGe official", "same_scene": true, "ground_truth": null, "input_ids": ["official-office"], "source": "microsoft/MoGe example_images/02_Office.jpg"},
+    {"id": "official-restaurant", "name": "Restaurant · MoGe official", "same_scene": true, "ground_truth": null, "input_ids": ["official-restaurant"], "source": "microsoft/MoGe example_images/09_Restaurant.jpg"},
+    {"id": "official-desk", "name": "Desk · official paired indoor views", "same_scene": true, "ground_truth": null, "input_ids": ["desk-view-00", "desk-view-01"], "source": "facebook/map-anything official HF demo examples/Desk"}
+  ],
+  "inputs": {
+    "official-houseindoor": {"path": "data/samples/01_HouseIndoor.jpg", "name": "House indoor"},
+    "official-office": {"path": ".cache/vendor/MoGe/example_images/02_Office.jpg", "name": "Office"},
+    "official-restaurant": {"path": ".cache/vendor/MoGe/example_images/09_Restaurant.jpg", "name": "Restaurant"},
+    "desk-view-00": {"path": "data/test-cases/official-desk/inputs/view-00.jpg", "name": "Desk · view 1"},
+    "desk-view-01": {"path": "data/test-cases/official-desk/inputs/view-01.jpg", "name": "Desk · view 2"}
+  }
+}

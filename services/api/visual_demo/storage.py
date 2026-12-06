@@ -17,6 +17,7 @@ FILES = {
     "room": "full/room.json", "metrics": "demo_metrics.json",
     "pipeline_metrics": "full/metrics.json", "metadata": "full/reconstruction_metadata.json",
     "export": "results.zip",
+    "camera_poses": "full/camera_poses.json",
 }
 
 
@@ -43,6 +44,8 @@ class Store:
         self.uploads = self.root / "data/visual-demo/uploads"
         self.jobs.mkdir(parents=True, exist_ok=True)
         self.uploads.mkdir(parents=True, exist_ok=True)
+        self.case_directory = self.root / "data/visual-demo/cases"
+        self.case_directory.mkdir(parents=True, exist_ok=True)
 
     def job_dir(self, job_id):
         if not ID.fullmatch(job_id):
@@ -60,6 +63,14 @@ class Store:
         return record
 
     def input(self, input_id):
+        presets = self.root / "configs/test_cases.json"
+        if presets.is_file():
+            preset = read_json(presets).get("inputs", {}).get(input_id)
+            if preset:
+                path = (self.root / preset["path"]).resolve()
+                if not path.is_relative_to(self.root.resolve()) or not path.is_file():
+                    raise FileNotFoundError("Preset image is not available locally")
+                return {"id": input_id, "name": preset["name"], "path": path}
         if input_id == SAMPLE_ID:
             path = self.root / "data/samples/01_HouseIndoor.jpg"
             if not path.is_file():
@@ -73,7 +84,32 @@ class Store:
             raise ValueError("Unsupported stored input")
         return {**record, "path": self.uploads / (input_id + suffix)}
 
-    def create_job(self, image, assume_upright=False):
+    def cases(self):
+        cases = []
+        presets = self.root / "configs/test_cases.json"
+        if presets.is_file():
+            cases += read_json(presets)["cases"]
+        cases += [read_json(path) for path in self.case_directory.glob("*.json")]
+        available = []
+        for case in cases:
+            try:
+                for input_id in case["input_ids"]:
+                    self.input(input_id)
+                available.append({**case, "image_count": len(case["input_ids"])})
+            except (OSError, ValueError):
+                continue
+        return available
+
+    def create_case(self, name, input_ids, same_scene):
+        for input_id in input_ids:
+            self.input(input_id)
+        case = {"id": uuid.uuid4().hex, "name": name, "input_ids": input_ids,
+                "same_scene": same_scene, "scene_assertion_source": "user_provided",
+                "ground_truth": None, "created_utc": now()}
+        write_json(self.case_directory / (case["id"] + ".json"), case)
+        return case
+
+    def create_job(self, image, assume_upright=False, mode="quick", images=None, case_id=None):
         job_id = uuid.uuid4().hex
         directory = self.job_dir(job_id)
         directory.mkdir()
@@ -81,6 +117,8 @@ class Store:
                   "input_suffix": image["path"].suffix.lower(), "status": "queued",
                   "stage": "Queued for GPU", "created_utc": now(),
                   "assume_upright": assume_upright, "error": None}
+        record.update(mode=mode, input_ids=[item["id"] for item in (images or [image])],
+                      case_id=case_id, input_suffixes=[item["path"].suffix.lower() for item in (images or [image])])
         write_json(directory / "job.json", record)
         return record
 
@@ -90,6 +128,16 @@ class Store:
             if record["status"] in {"running", "queued"}:
                 self.update(record["id"], status="failed", stage="Interrupted",
                             error="Server stopped during this run. Generate a new run to retry.")
+
+    def experiments(self):
+        records = []
+        for path in self.jobs.glob("*/job.json"):
+            record = read_json(path)
+            failure = path.parent / "failure_metrics.json"
+            if failure.is_file():
+                record["failure_metrics"] = read_json(failure)
+            records.append(record)
+        return sorted(records, key=lambda row: row["created_utc"], reverse=True)
 
     def baseline(self):
         full = self.root / "artifacts/moge2-houseindoor-001"
@@ -104,6 +152,14 @@ class Store:
         return full, simplified
 
     def asset(self, run_id, key):
+        view = re.fullmatch(r"view-(\d{2})-(rgb|depth)", key)
+        if view:
+            job = self.job(run_id)
+            index = int(view[1])
+            if job["status"] != "completed" or index >= len(job.get("input_ids", [])) or job.get("mode") != "multi":
+                raise ValueError("Unknown completed view")
+            name = "depth_preview.png" if view[2] == "depth" else "input_original" + job["input_suffixes"][index]
+            return self.job_dir(run_id) / "full/views" / f"{index:02d}" / name
         if key not in FILES:
             raise ValueError("Unknown artifact")
         if run_id == BASELINE_ID:
@@ -149,6 +205,14 @@ class Store:
                       "metrics": read_json(directory / "full/metrics.json"),
                       "simplified_geometry": demo["simplified_geometry"],
                       "room": read_json(directory / "full/room.json")}
+            result["mode"] = job.get("mode", "quick")
+            result["case_id"] = job.get("case_id")
+            result["views"] = [{"index": index, "input_id": input_id, "name": self.input(input_id)["name"],
+                                "rgb": f"/api/inputs/{input_id}/image",
+                                "depth": f"/api/runs/{run_id}/files/view-{index:02d}-depth" if job.get("mode") == "multi" else f"/api/runs/{run_id}/files/depth_preview"}
+                               for index, input_id in enumerate(job.get("input_ids", [job["input_id"]]))]
         result["files"] = {key: f"/api/runs/{run_id}/files/{key}" for key in FILES
-                           if not (run_id == BASELINE_ID and key == "export")}
+                           if not (run_id == BASELINE_ID and key in {"export", "camera_poses"})}
+        if result.get("mode") != "multi":
+            result["files"].pop("camera_poses", None)
         return result

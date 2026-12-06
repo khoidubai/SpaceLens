@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "artifact_id": "mapanything-apache-v1-official",
+  "kind": "model",
+  "version": "59bcb2c461d5439939f91e5608877db5c58363eb",
+  "uri": "https://huggingface.co/facebook/map-anything-apache-v1/resolve/59bcb2c461d5439939f91e5608877db5c58363eb/model.safetensors",
+  "source_commit": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+  "license": "Apache-2.0",
+  "size_bytes": 2253444224,
+  "sha256": "c77ba70391067e4a8e525117a2cafdfe34605130d04edd213ed429630ab82283"
+}

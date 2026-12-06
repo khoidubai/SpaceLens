@@ -20,11 +20,22 @@
 Monorepo with isolated mobile/API/ML/research areas. Python 3.12 is only the
 standard-library infrastructure baseline, not a commitment for future ML
 runtimes. Infrastructure checks use only standard library; geometry/room tests
-use their own pinned CPU dependencies. No backend framework or storage vendor
-has been chosen. Phase 1 uses pretrained MoGe-2 with an isolated Windows PyTorch
+use their own pinned CPU dependencies. The owner authorized a local FastAPI and
+Three.js research demo; no production storage vendor has been chosen.
+Phase 1 uses pretrained MoGe-2 with an isolated Windows PyTorch
 runtime, PLY/GLB exports and room.schema.json 1.0.0; the owner names
 Unity as the future viewer. See configs/moge2.json for immutable source/weight
 references and research/survey/PHASE1_MODELS.md for the scoped comparison.
+
+The owner additionally authorized real MapAnything multi-view inference, isolated
+dependencies, case/run management and measured comparisons. Current task branch
+is `feat/windows/phase1-multiview`, based on visual-demo checkpoint `cb2da93`.
+MoGe baseline source/weights/locks remain preserved. MapAnything Apache V1 is the
+smaller official checkpoint selected for the 8 GB feasibility profile; it is not
+the latest giant checkpoint. See configs/mapanything.json for exact revisions.
+Multi-view execution is pending until checkpoint/dependencies and real GPU
+validation succeed. Official paired Desk photographs are available locally;
+owner photographs will be provided later. Mobile/Unity deployment stays deferred.
 
 Config precedence: committed base TOML -> committed OS example -> ignored
 `configs/local/<profile>.toml` -> supported `SPACELENS_*` environment overrides.

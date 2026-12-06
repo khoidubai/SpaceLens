@@ -1,0 +1,24 @@
+{
+  "schema_version": "spacelens-test-case/1.0.0",
+  "id": "official-desk",
+  "name": "Official MapAnything Desk \u00b7 paired indoor views",
+  "same_scene": true,
+  "source": "official facebook/map-anything demo",
+  "source_revision": "f6518e41a09882228e94436c60a87df7711ce155",
+  "image_license": "Not separately stated for demo photographs; local research use, no redistribution claim",
+  "ground_truth": null,
+  "files": [
+    {
+      "path": "data/test-cases/official-desk/inputs/view-00.jpg",
+      "source": "https://huggingface.co/spaces/facebook/map-anything/resolve/f6518e41a09882228e94436c60a87df7711ce155/examples/Desk/530554609_3367433673396747_2161028887770608277_n.jpg",
+      "sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215",
+      "size_bytes": 2457571
+    },
+    {
+      "path": "data/test-cases/official-desk/inputs/view-01.jpg",
+      "source": "https://huggingface.co/spaces/facebook/map-anything/resolve/f6518e41a09882228e94436c60a87df7711ce155/examples/Desk/532328457_1311198870420578_2167456836351167380_n.jpg",
+      "sha256": "a186834d16c2ac2b4ea2340024b5bc19e4b3316f814e73ccd17bfbc271789b20",
+      "size_bytes": 2573673
+    }
+  ]
+}

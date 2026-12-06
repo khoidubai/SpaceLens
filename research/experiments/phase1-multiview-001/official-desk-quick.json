@@ -1,0 +1,124 @@
+{
+  "case_id": "official-desk",
+  "job_id": "3272975c0a464bd8a30585b9dccb63bc",
+  "mode": "quick",
+  "metrics": {
+    "schema_version": "1.0.0",
+    "status": "measured_single_run",
+    "started_utc": "2026-12-06T13:43:35.371440+00:00",
+    "timings_seconds": {
+      "checkpoint_verification": 0.11595480004325509,
+      "preprocessing": 0.15506869996897876,
+      "model_loading": 0.49454400001559407,
+      "inference": 1.0433307000203058,
+      "geometry_and_exports": 2.0574769999366254,
+      "total_reconstruction": 4.388067099964246
+    },
+    "gpu_peak_allocated_bytes": 1188314112,
+    "gpu_peak_reserved_bytes": 1499463680,
+    "gpu_memory_scope": "PyTorch allocator for this process, includes model load; excludes desktop/driver allocations",
+    "checkpoint_bytes": 140550416,
+    "geometry": {
+      "valid_points": 437300,
+      "rejected_points": 5068,
+      "mesh_vertices": 108071,
+      "mesh_triangles": 209168,
+      "pointcloud_bytes": 6997043,
+      "glb_bytes": 4240164
+    },
+    "depth": {
+      "min_m": 0.7912405133247375,
+      "max_m": 5.828588485717773,
+      "median_m": 2.937840223312378,
+      "valid_fraction": 1.0
+    },
+    "accuracy": {
+      "ground_truth_available": false,
+      "metric_error": null
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_total_bytes": 8585216000,
+      "torch_cuda_runtime": "12.8"
+    },
+    "software": {
+      "python": "3.12.10",
+      "os": "Windows-11-10.0.26300-SP0",
+      "architecture": "AMD64",
+      "packages": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
+        "pillow": "11.3.0",
+        "trimesh": "4.5.1",
+        "fast-simplification": "0.1.12",
+        "opencv-python-headless": "4.10.0.84",
+        "utils3d": "1.3"
+      }
+    }
+  },
+  "total_processing_seconds": 8.53401980001945,
+  "export_bytes": 19451150,
+  "export_sha256": "f8446b00445fff901c86136d77efd8c3945897b8f1c3ce5bcfe93d509f570fb0",
+  "exports_verified": true,
+  "provenance": {
+    "schema_version": "1.0.0",
+    "input_source_sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215",
+    "input_rgb_sha256": "5b83c95209b8471fbadb5c2b21648345183d86416c77589cd07e83355536c1bc",
+    "input_jpg_is_lossy_preview": true,
+    "lossless_inference_input": "input_rgb.png",
+    "source_commit": "cb2da9370c8ba0efa92087ee746c7608dd38eb1c",
+    "source_dirty": true,
+    "model_source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+    "checkpoint_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+    "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+    "environment_lock_sha256": "d2ef6f3d52a81e36b7baf95e169e7450dc965ae66ab3115f58e94b49323e6d65",
+    "prediction": {
+      "adapter": "moge2",
+      "attempts": [
+        {
+          "resolution_level": 2,
+          "status": "ok"
+        }
+      ],
+      "num_tokens_range": [
+        1200,
+        3600
+      ],
+      "effective_num_tokens": 1733,
+      "force_projection": true,
+      "precision": "mixed_fp16"
+    },
+    "configuration": {
+      "source_repository": "https://github.com/microsoft/MoGe.git",
+      "source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+      "model_repository": "Ruicheng/moge-2-vits-normal",
+      "model_revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+      "checkpoint_file": "model.pt",
+      "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+      "checkpoint_local": "models/moge-2-vits-normal/model.pt",
+      "max_image_side": 768,
+      "resolution_level": 2,
+      "mesh_stride": 2,
+      "relative_depth_jump": 0.04,
+      "absolute_depth_jump_m": 0.02,
+      "outlier_mad_multiplier": 6.0,
+      "seed": 42
+    },
+    "geometry_configuration": {
+      "stride": 2,
+      "relative_depth_jump": 0.04,
+      "absolute_depth_jump_m": 0.02,
+      "outlier_mad_multiplier": 6.0,
+      "target_faces": null
+    },
+    "scope": "single_view_visible_surface_estimate_not_complete_room",
+    "units": "meter",
+    "scale_source": "learned_metric_prior_uncalibrated",
+    "original_metric_scale_preserved": true,
+    "geometry_completion": "none",
+    "camera": "camera.json",
+    "visual_demo_environment_lock_sha256": "8e2ba51ea7080e6b89d93e7903d38262cb14c01e76369618542970b27701234b"
+  }
+}

@@ -21,6 +21,7 @@ class VisualDemoTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "configs").mkdir()
         shutil.copyfile(ROOT / "configs/moge2.json", self.root / "configs/moge2.json")
+        shutil.copyfile(ROOT / "configs/mapanything.json", self.root / "configs/mapanything.json")
         self.app = create_app(self.root)
         self.client_context = TestClient(self.app)
         self.client = self.client_context.__enter__()
@@ -67,6 +68,23 @@ class VisualDemoTests(unittest.TestCase):
         self.assertEqual(store.job(record["id"])["status"], "failed")
         with self.assertRaises(ValueError):
             store.asset(record["id"], "full_mesh")
+
+    def test_multiview_rejects_invalid_counts_and_unconfirmed_scene(self):
+        for ids in ([], ["a"], ["a", "a"], ["a", "b", "c", "d", "e"]):
+            self.assertEqual(self.client.post("/api/jobs", json={"mode": "multi", "input_ids": ids}).status_code, 422)
+        self.assertEqual(self.client.post("/api/jobs", json={"mode": "multi", "input_ids": ["a", "b"]}).status_code, 422)
+        self.assertEqual(self.client.post("/api/jobs", json={"mode": "multi", "input_ids": ["a", "b"], "same_scene": True}).status_code, 503)
+
+    def test_case_registry_persists_and_does_not_accept_missing_inputs(self):
+        from PIL import Image
+        directory = self.root / "data/samples"
+        directory.mkdir(parents=True)
+        Image.new("RGB", (32, 32)).save(directory / "01_HouseIndoor.jpg")
+        response = self.client.post("/api/cases", json={"name": "Boundary fixture", "input_ids": ["official-houseindoor"]})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(self.client.get("/api/cases").json()[0]["id"], response.json()["id"])
+        self.assertEqual(self.client.post("/api/cases", json={"name": "Missing", "input_ids": ["not-an-id"]}).status_code, 404)
+        self.assertEqual(self.client.get("/api/comparisons").json()["rows"], [])
 
 
 if __name__ == "__main__":

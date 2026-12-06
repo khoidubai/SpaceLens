@@ -9,6 +9,16 @@ and checksummed; no remote CI, mobile deployment or metric-accuracy result is cl
 
 ## Updates
 
+- MULTIVIEW-001 in progress on feat/windows/phase1-multiview, base cb2da93.
+  Official source/Apache V1 checkpoint pinned, separate environment preparation
+  in progress; real MapAnything execution still pending. Two genuine official
+  Desk photos are local and checksummed. Open3D Redwood livingroom sample was
+  rejected as synthetic, not counted as real-world evidence. Owner photos later.
+  Cases, dual web modes, pose exports and measured comparison routes implemented.
+  Four actual Quick Scan cases pass live artifact/ZIP integrity checks; 35 CPU/API
+  tests and JS syntax pass. Browser Quick Scan generation, full/LOD/pointcloud,
+  keyboard pan and reset verified; MapAnything GPU/browser checks remain pending.
+
 - VISUAL-001 in progress on feat/windows/phase1-visual-demo (base b7d8826).
   FastAPI loopback service, isolated real GPU jobs, original-photo upload,
   locally cached Three.js viewer, partial room display and actual exports are

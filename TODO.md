@@ -16,6 +16,7 @@ task/branch; split independent work into separate IDs.
 | PHASE1-001 | done | windows/codex | feat/windows/phase1-moge2 | Three GPU runs, verified exports/LOD and partial room schema, 27 passing tests, actual measurements, local viewer ZIP and Mac handoff. |
 | ROOM-EVIDENCE-001 | todo | project-owner | TBD | Supply overlapping views, orientation evidence and measured reference before claiming complete room dimensions. |
 | VISUAL-001 | in_progress | windows/codex | feat/windows/phase1-visual-demo | Integrate real MoGe-2 with local FastAPI/Three.js upload/view/export, test API and browser E2E, keep a Windows localhost service running and record handoff. |
+| MULTIVIEW-001 | in_progress | windows/codex | feat/windows/phase1-multiview | Execute official MapAnything on genuine paired indoor views in isolated environment; add cases, comparisons, two web modes and shared evidence. Preserve MoGe baseline. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external

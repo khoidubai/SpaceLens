@@ -42,6 +42,12 @@ Three.js), real upload/inference/view/export and Windows browser E2E on 2026-12-
 This does not authorize mobile/Unity deployment or Phase 2-5 features. Do not claim
 reconstruction quality, runtime performance, or device support without evidence.
 
+The owner now authorizes Phase 1 multi-view MapAnything integration, case
+management and Quick Scan/Multi-View web modes. Keep MoGe-2 unchanged and isolate
+MapAnything dependencies. Use genuine same-scene views, never duplicate/crop a
+single image and label it multi-view. Owner photographs will be supplied later;
+official demo samples may be used now with explicit provenance and limitations.
+
 ## Shared working rules
 
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.

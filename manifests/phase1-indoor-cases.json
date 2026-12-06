@@ -1,0 +1,26 @@
+{
+  "id": "phase1-indoor-cases",
+  "source_revision": "07444410f1e33f402353b99d6ccd26bd31e469e8",
+  "ground_truth_evaluated": false,
+  "image_license": "Individual photograph rights not separately asserted; local testing only, no redistribution",
+  "files": [
+    {
+      "name": "01_HouseIndoor.jpg",
+      "source": "https://github.com/microsoft/MoGe/blob/07444410f1e33f402353b99d6ccd26bd31e469e8/example_images/01_HouseIndoor.jpg",
+      "sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+      "size_bytes": 322353
+    },
+    {
+      "name": "02_Office.jpg",
+      "source": "https://github.com/microsoft/MoGe/blob/07444410f1e33f402353b99d6ccd26bd31e469e8/example_images/02_Office.jpg",
+      "sha256": "28767640002f93b703b24a34a6d75ca24b1ef093a19f52ef0f9d3b074ef68c61",
+      "size_bytes": 197508
+    },
+    {
+      "name": "09_Restaurant.jpg",
+      "source": "https://github.com/microsoft/MoGe/blob/07444410f1e33f402353b99d6ccd26bd31e469e8/example_images/09_Restaurant.jpg",
+      "sha256": "b2bb7b5a1e91a174101109b0976b8ae2a4d6bb7d6eadad6569106ed102d0d5a6",
+      "size_bytes": 794391
+    }
+  ]
+}

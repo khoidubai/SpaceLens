@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 import uuid
+from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
@@ -25,8 +26,19 @@ MAX_UPLOAD = 20 * 1024 * 1024
 
 class GenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    input_id: str
+    input_id: str | None = None
+    input_ids: list[str] | None = None
+    mode: Literal["quick", "multi"] = "quick"
+    case_id: str | None = None
+    same_scene: bool = False
     assume_upright: bool = False
+
+
+class CaseRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str
+    input_ids: list[str]
+    same_scene: bool = False
 
 
 class JobRunner:
@@ -36,11 +48,11 @@ class JobRunner:
         self.lock = threading.Lock()
         self.active = False
 
-    def submit(self, image, assume_upright):
+    def submit(self, image, assume_upright, mode="quick", images=None, case_id=None):
         with self.lock:
             if self.active:
                 raise HTTPException(409, "GPU đang xử lý một ảnh. Hãy chờ lượt chạy hiện tại hoàn tất.")
-            job = self.store.create_job(image, assume_upright)
+            job = self.store.create_job(image, assume_upright, mode, images, case_id)
             self.active = True
             self.pool.submit(self.execute, job["id"])
         return job
@@ -48,10 +60,14 @@ class JobRunner:
     def execute(self, job_id):
         try:
             directory = self.store.job_dir(job_id)
+            job = self.store.job(job_id)
+            interpreter = sys.executable
+            if job.get("mode") == "multi":
+                interpreter = str(self.store.root / (".venv-mapanything/Scripts/python.exe" if os.name == "nt" else ".venv-mapanything/bin/python"))
             with (directory / "worker.log").open("w", encoding="utf-8") as log:
-                result = subprocess.run([sys.executable, "-m", "services.api.visual_demo.worker", "--job-id", job_id],
+                result = subprocess.run([interpreter, "-m", "services.api.visual_demo.worker", "--job-id", job_id],
                                         cwd=self.store.root, stdout=log, stderr=subprocess.STDOUT,
-                                        timeout=300, env={**os.environ, "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
+                                        timeout=600, env={**os.environ, "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
             if result.returncode and self.store.job(job_id)["status"] != "failed":
                 self.store.update(job_id, status="failed", stage="Failed", error="GPU worker exited; see local worker.log")
         except Exception as error:
@@ -110,6 +126,25 @@ def create_app(root=None):
                 "source_available": (root / ".cache/vendor/MoGe/moge/model/v2.py").is_file(),
                 "viewer_assets_available": (root / ".cache/visual-demo/three/build/three.module.js").is_file(),
                 "busy": runner.active, "local_only": True}
+
+    @app.get("/api/multiview/health")
+    def multiview_health():
+        return {"environment_available": (root / (".venv-mapanything/Scripts/python.exe" if os.name == "nt" else ".venv-mapanything/bin/python")).is_file(),
+                "checkpoint_available": (root / "models/map-anything-apache-v1/model.safetensors").is_file(),
+                "model": "MapAnything Apache V1", "max_views": 4}
+
+    @app.get("/api/cases")
+    def cases():
+        return store.cases()
+
+    @app.post("/api/cases", status_code=201)
+    def create_case(body: CaseRequest):
+        if not body.name.strip() or len(body.name) > 100 or not 1 <= len(body.input_ids) <= 4 or len(set(body.input_ids)) != len(body.input_ids):
+            raise HTTPException(422, "Test case cần tên và 1–4 ảnh riêng biệt.")
+        try:
+            return store.create_case(body.name.strip(), body.input_ids, body.same_scene)
+        except (ValueError, OSError):
+            raise HTTPException(404, "Test case chứa input không có sẵn")
 
     @app.get("/api/inputs")
     def inputs():
@@ -170,14 +205,27 @@ def create_app(root=None):
 
     @app.post("/api/jobs", status_code=202)
     def generate(body: GenerateRequest):
-        config = read_json(root / "configs/moge2.json")
-        if not (root / config["checkpoint_local"]).is_file():
-            raise HTTPException(503, "Thiếu checkpoint local; chạy scripts/prepare_moge2.py trước.")
+        ids = body.input_ids or ([body.input_id] if body.input_id else [])
+        if len(set(ids)) != len(ids) or (body.mode == "quick" and len(ids) != 1) or (body.mode == "multi" and not 2 <= len(ids) <= 4):
+            raise HTTPException(422, "Quick Scan cần 1 ảnh; Multi-View cần 2–4 ảnh riêng biệt.")
+        config = read_json(root / ("configs/mapanything.json" if body.mode == "multi" else "configs/moge2.json"))
+        checkpoint = root / config["checkpoint_local"]
+        if body.mode == "multi":
+            checkpoint /= "model.safetensors"
+            if not body.same_scene:
+                raise HTTPException(422, "Xác nhận các ảnh Multi-View thuộc cùng một phòng.")
+        if not checkpoint.is_file():
+            script = "prepare_mapanything.py" if body.mode == "multi" else "prepare_moge2.py"
+            raise HTTPException(503, f"Thiếu checkpoint local; chạy scripts/{script} trước.")
         try:
-            image = store.input(body.input_id)
+            images = [store.input(input_id) for input_id in ids]
         except (ValueError, OSError):
             raise HTTPException(404, "Hãy chọn hoặc upload ảnh hợp lệ trước.")
-        return runner.submit(image, body.assume_upright)
+        if body.case_id:
+            case = next((case for case in store.cases() if case["id"] == body.case_id), None)
+            if not case or any(input_id not in case["input_ids"] for input_id in ids):
+                raise HTTPException(422, "Input không thuộc test case đã chọn.")
+        return runner.submit(images[0], body.assume_upright, body.mode, images, body.case_id)
 
     @app.get("/api/jobs/{job_id}")
     def job_status(job_id: str):
@@ -194,8 +242,31 @@ def create_app(root=None):
         for path in sorted(store.jobs.glob("*/job.json"), reverse=True):
             record = read_json(path)
             if record["status"] == "completed":
-                records.append({"id": record["id"], "name": record["name"], "kind": "generated", "created_utc": record["created_utc"]})
+                records.append({"id": record["id"], "name": record["name"], "kind": "generated", "created_utc": record["created_utc"],
+                                "mode": record.get("mode", "quick"), "case_id": record.get("case_id")})
         return records
+
+    @app.get("/api/experiments")
+    def experiments():
+        return store.experiments()
+
+    @app.get("/api/comparisons")
+    def comparisons():
+        rows = []
+        for path in store.jobs.glob("*/job.json"):
+            job = read_json(path)
+            if job["status"] != "completed":
+                continue
+            result = store.result(job["id"])
+            metrics = result["metrics"]
+            rows.append({"id": job["id"], "case_id": job.get("case_id"), "name": job["name"],
+                         "mode": job.get("mode", "quick"), "views": len(job.get("input_ids", [job["input_id"]])),
+                         "inference_seconds": metrics["timings_seconds"]["inference"],
+                         "total_processing_seconds": result["total_processing_seconds"],
+                         "gpu_peak_allocated_bytes": metrics["gpu_peak_allocated_bytes"],
+                         "geometry": metrics["geometry"], "coverage_proxies": metrics.get("coverage_proxies"),
+                         "accuracy": None, "ground_truth_evaluated": False})
+        return {"rows": rows, "limitation": "Measured compute/support only; point counts are not room coverage or accuracy. Compare matched cases/settings."}
 
     @app.get("/api/runs/{run_id}")
     def result(run_id: str):

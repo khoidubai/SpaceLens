@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import traceback
 import zipfile
@@ -100,14 +101,61 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
     args = parser.parse_args()
+    started = time.perf_counter()
     try:
-        execute(ROOT, args.job_id)
+        job = Store(ROOT).job(args.job_id)
+        if job.get("mode") == "multi":
+            execute_multi(ROOT, args.job_id)
+        else:
+            execute(ROOT, args.job_id)
     except Exception as error:
         traceback.print_exc()
+        failure = {"status": "failed", "type": type(error).__name__, "message": str(error),
+                   "elapsed_seconds_until_failure": time.perf_counter() - started,
+                   "gpu_peak_allocated_bytes": None, "gpu_peak_reserved_bytes": None}
+        torch = sys.modules.get("torch")
+        if torch is not None and torch.cuda.is_initialized():
+            failure.update(gpu_peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                           gpu_peak_reserved_bytes=torch.cuda.max_memory_reserved())
+        write_json(Store(ROOT).job_dir(args.job_id) / "failure_metrics.json", failure)
         Store(ROOT).update(args.job_id, status="failed", stage="Failed",
                            error=f"{type(error).__name__}: {error}")
         return 1
     return 0
+
+
+def execute_multi(root, job_id):
+    from scripts.reconstruct_multiview import reconstruct
+    store = Store(root)
+    job = store.job(job_id)
+    directory = store.job_dir(job_id)
+    images = [store.input(value)["path"] for value in job["input_ids"]]
+    store.update(job_id, status="running", stage="Running MapAnything multi-view on GPU")
+    start = time.perf_counter()
+    metrics = reconstruct(images, directory / "full", assume_upright=job["assume_upright"])
+    store.update(job_id, stage="Preparing multi-view export")
+    (directory / "simplified").mkdir()
+    import shutil
+    shutil.copyfile(directory / "full/scene_simplified.glb", directory / "simplified/scene.glb")
+    from ml.reconstruction.pipeline import hash_file
+    index = []
+    with zipfile.ZipFile(directory / "results.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=1) as archive:
+        for path in sorted((directory / "full").rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(directory).as_posix())
+                index.append({"file": path.relative_to(directory).as_posix(), "sha256": hash_file(path), "size_bytes": path.stat().st_size})
+        archive.write(directory / "simplified/scene.glb", "simplified/scene.glb")
+        index.append({"file": "simplified/scene.glb", "sha256": hash_file(directory / "simplified/scene.glb")})
+        archive.writestr("SHA256.json", json.dumps(index, indent=2) + "\n")
+    write_json(directory / "demo_metrics.json", {"schema_version": "1.0.0",
+               "total_processing_seconds": time.perf_counter() - start,
+               "total_processing_scope": "Real MapAnything, per-view geometry, pose exports, partial room and ZIP; excludes upload/queue",
+               "simplified_geometry": metrics["simplified_geometry"], "pipeline_metrics": "full/metrics.json"})
+    with zipfile.ZipFile(directory / "results.zip", "a", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(directory / "demo_metrics.json", "demo_metrics.json")
+        if archive.testzip():
+            raise ValueError("Multi-view ZIP failed CRC")
+    store.update(job_id, status="completed", stage="Completed", error=None)
 
 
 if __name__ == "__main__":

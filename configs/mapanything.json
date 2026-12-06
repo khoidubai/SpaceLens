@@ -1,0 +1,18 @@
+{
+  "source_repository": "https://github.com/facebookresearch/map-anything.git",
+  "source_revision": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+  "model_repository": "facebook/map-anything-apache-v1",
+  "model_revision": "59bcb2c461d5439939f91e5608877db5c58363eb",
+  "checkpoint_sha256": "c77ba70391067e4a8e525117a2cafdfe34605130d04edd213ed429630ab82283",
+  "checkpoint_local": "models/map-anything-apache-v1",
+  "license": "Apache-2.0",
+  "checkpoint_selection": "Official smaller V1 Apache release for 8 GB feasibility; not the latest giant release",
+  "resize_long_edge": 518,
+  "fallback_long_edge": 280,
+  "max_views": 4,
+  "memory_efficient_inference": true,
+  "minibatch_size": 1,
+  "amp_dtype": "bf16",
+  "mesh_stride": 2,
+  "seed": 42
+}

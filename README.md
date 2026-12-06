@@ -10,6 +10,13 @@ kiến trên macOS; mobile deployment và Phase 2-5 chưa thuộc phạm vi task
 Kết quả thực nghiệm và giới hạn nằm trong
 [báo cáo baseline](research/experiments/MOGE2_HOUSEINDOOR_001.md).
 
+Web demo local: [mở SpaceLens](http://127.0.0.1:8765/) sau khi chạy
+`.\.venv-moge2\Scripts\python.exe scripts/serve_visual_demo.py`.
+Xem [setup/view/export](docs/VISUAL_DEMO.md) và
+[multi-view MapAnything, test cases và so sánh](docs/MULTIVIEW.md).
+MoGe-2 và MapAnything dùng hai môi trường riêng; giữ nguyên baseline để đối chiếu.
+Ảnh phòng cá nhân có thể bổ sung sau qua upload, không cần cài lại project.
+
 ## Cấu trúc
 
 ```text
@@ -19,7 +26,7 @@ PROGRESS.md               Thay đổi, kiểm thử, blockers, bước tiếp th
 TODO.md                   Task ID, owner, branch và acceptance criteria
 DECISIONS.md              ADR và các quyết định còn chờ
 apps/mobile/              Mobile client; framework chờ survey
-services/api/             AI backend; framework chờ survey
+services/api/             Local FastAPI research demo; production backend chờ survey
 packages/contracts/       Hợp đồng API/scene trong tương lai
 ml/                       Source data adapters/training/evaluation/reconstruction
 research/survey/          Technical survey và evidence matrix
