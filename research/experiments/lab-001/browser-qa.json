@@ -23,10 +23,15 @@
     "reverse image order and save revision",
     "reload six-model experiment config",
     "single DA3-Small checkbox benchmark from dashboard",
-    "models retention and selected-result ZIP CRC"
+    "models retention and selected-result ZIP CRC",
+    "rapid raw/TSDF/refined switching keeps only latest loaded object (19999 triangles, no 51576+19999 overlay)",
+    "final server restart six verified runtimes GPU idle and 52-row history",
+    "Download Model HTTP action reverified pinned existing source/runtime/weights"
   ],
   "limitations": [
     "IAB data-URI/download-event detection did not work; actual screenshot export moved to local HTTP file route and verified byte-for-byte",
     "cross-model synchronized cameras disabled without verified alignment"
-  ]
+  ],
+  "final_refined_screenshot_sha256": "1da0e9ef554ff57466bc5fd5e055b470c7295989a645dd9132b49460b7a40e08",
+  "final_refined_screenshot_bytes": 198388
 }

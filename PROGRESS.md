@@ -99,3 +99,11 @@ complete room dimensions, remote CI or mobile result is claimed.
   system survey and new implementation need their own scope.
 - Detailed evidence: research/experiments/MOGE2_HOUSEINDOOR_001.md and
   docs/handoffs/PHASE1-001-windows-02.md. INFRA-001 history remains in its handoff.
+
+Final viewer race regression: selecting an output while the previous GLB was
+still downloading could render both objects. Latest-load generation checks now
+dispose stale arrivals; actual rapid raw/TSDF/refined switching stays at exactly
+19,999 refined triangles instead of 51,576 + 19,999. Browser recheck PASS. This
+UI correction does not alter raw predictions or clean-source benchmark values.
+Final restart retained all52 historical rows, six verified runtimes and idle GPU.
+Download Model HTTP action also passed using existing pinned source/runtime/weights.

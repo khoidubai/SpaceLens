@@ -40,6 +40,7 @@ export class Viewer {
     this.object = null;
   }
   async load(url, kind) {
+    const revision = this.revision = (this.revision || 0) + 1;
     this.clear(); this.label.textContent = 'Đang đọc artifact thực tế…'; this.element.dataset.state = 'loading';
     try {
       let object;
@@ -59,13 +60,14 @@ export class Viewer {
         object = (await new GLTFLoader().loadAsync(url)).scene;
         object.traverse(item => {if (item.isMesh) {const original=item.material;item.material=new THREE.MeshBasicMaterial({vertexColors:!!item.geometry.getAttribute('color'),map:original.map || null,color:original.color,side:THREE.DoubleSide});original.dispose();}});
       }
+      if(revision!==this.revision){object.traverse(item=>{item.geometry?.dispose();for(const material of Array.isArray(item.material)?item.material:[item.material])material?.dispose();});return;}
       this.object = object; this.scene.add(object);
       const box = new THREE.Box3().setFromObject(object), center=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3());
       const aspect=Number.isFinite(this.camera.aspect)&&this.camera.aspect>0?this.camera.aspect:1;
       const max=Math.max(size.x,size.y,size.z,.1),distance=max/(2*Math.tan(this.camera.fov*Math.PI/360))*1.4/Math.max(.1,Math.min(aspect,1));
       this.camera.position.copy(center).add(new THREE.Vector3(.08*max,.04*max,distance));this.controls.target.copy(center);this.camera.near=max/10000;this.camera.far=max*1000;this.camera.updateProjectionMatrix();this.controls.update();this.controls.saveState();
       this.element.dataset.state='ready';this.element.dataset.asset=kind;this.label.textContent=kind+' · actual artifact';this.draw();
-    } catch(error) {this.element.dataset.state='unavailable';this.label.textContent=error.message+' · không tạo dữ liệu thay thế';this.draw();}
+    } catch(error) {if(revision!==this.revision)return;this.element.dataset.state='unavailable';this.label.textContent=error.message+' · không tạo dữ liệu thay thế';this.draw();}
   }
   reset(){this.controls.reset();this.draw();}
   sync(other){this.camera.position.copy(other.camera.position);this.controls.target.copy(other.controls.target);this.camera.near=other.camera.near;this.camera.far=other.camera.far;this.camera.updateProjectionMatrix();this.controls.update();this.draw();}

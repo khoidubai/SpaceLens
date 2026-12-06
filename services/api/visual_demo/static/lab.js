@@ -1,4 +1,4 @@
-import {Viewer} from './lab-viewer.js?v=20261207b';
+import {Viewer} from './lab-viewer.js?v=20261207c';
 const $=id=>document.getElementById(id);
 const state={models:[],datasets:[],history:[],experiment:null,rows:[],selected:new Set(),editing:null,sceneImages:[],viewers:{},poll:null};
 const fields=['status','model_id','scene_id','views','resolution','precision','optimization','start_type','inference_seconds','total_seconds','gpu_peak_allocated_bytes','refined_points','triangles','boundary_edges','components','output_bytes','accuracy','checkpoint','configuration_id','comparison_group','repeat','warmup','gpu_peak_reserved_bytes','cpu_peak_rss_bytes','degenerate_faces','raw_points','checkpoint_bytes','dataset_id','preprocessing_seconds','geometry_processing_seconds','export_seconds','model_loading_seconds','vertices'];

@@ -102,3 +102,11 @@ No GPU job is intentionally left active. Server process identity is local-only i
 .cache/visual-demo/server.json. Use health/model runtime endpoints before restart.
 Remaining external work is LAB-002/ROOM-EVIDENCE-001/ARTIFACT-001/MAC-001, not
 unimplemented baseline inference. No remote artifact upload/CI/Mac claim.
+
+Final viewer race regression: selecting an output while the previous GLB was
+still downloading could render both objects. Latest-load generation checks now
+dispose stale arrivals; actual rapid raw/TSDF/refined switching stays at exactly
+19,999 refined triangles instead of 51,576 + 19,999. Browser recheck PASS. This
+UI correction does not alter raw predictions or clean-source benchmark values.
+Final restart retained all52 historical rows, six verified runtimes and idle GPU.
+Download Model HTTP action also passed using existing pinned source/runtime/weights.
