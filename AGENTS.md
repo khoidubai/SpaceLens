@@ -1,0 +1,87 @@
+# SpaceLens agent contract
+
+Applies to every AI agent and contributor in this repository on both machines.
+Repository files and Git history are the shared memory; local chat history is
+never a prerequisite. Documentation is in English for agent portability; user
+communication may be in Vietnamese. Do not copy secrets or private room captures
+into task notes, prompts, commit messages, logs, or PRs.
+
+## Required session start
+
+1. Read this file, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `TODO.md`, and
+   `DECISIONS.md` before editing or executing project work. Read the relevant
+   documents under `docs/` and the latest relevant `docs/handoffs/` records.
+2. Inspect `git status --short --branch`, `git branch --show-current`,
+   `git log -5 --oneline` (an initial empty repository has no log), and remotes.
+   Preserve work already present. Never discard, reset, or stash another agent's
+   changes automatically.
+3. If a remote exists, fetch and check the intended base/handoff commit. Offline
+   work is allowed, but record that remote freshness is unverified. Never merge
+   over a dirty tree or switch branches with someone else's uncommitted work.
+4. Identify the task ID, acceptance criteria, owning machine/branch, and touched
+   areas in `TODO.md`. Read any referenced handoff and artifact manifests.
+5. Run `python scripts/doctor.py` using Python 3.12, or the explicit environment
+   interpreter. On macOS `python3.12` may be needed. Investigate failures before
+   dependent work. Report what can and cannot be validated on this machine.
+
+## Scope gate
+
+Current phase is infrastructure and technical survey. Do not select or install
+an ML architecture, training framework, mobile framework, backend framework,
+inference format, dataset, or product implementation by assumption. Complete
+`SURVEY-001`, record evidence and tradeoffs, and obtain the project owner's
+explicit acceptance of the survey and proposed stack before core implementation.
+Research reading and infrastructure maintenance are permitted. Do not claim
+reconstruction quality, runtime performance, or device support without evidence.
+
+## Shared working rules
+
+- Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
+  Machine labels describe execution capability, not separate long-lived forks.
+- Never work directly on `main` after bootstrap. Do not force-push a branch
+  used by the other machine. Handoff transfers write ownership explicitly.
+- Update dependency declarations and matching platform/component lockfiles
+  together, on one owning branch. Do not regenerate another OS's lock blindly.
+- Keep paths relative and case-consistent; use `pathlib` in Python. Do not
+  introduce drive letters, usernames, symlinks, or case-only filenames into
+  shared configuration. Honor `.gitattributes` and `.editorconfig`.
+- Windows owns CUDA/GPU measurements and Android Emulator verification.
+  macOS owns Xcode, iOS signing, and physical iPhone 16 Pro Max verification.
+  CPU tooling checks on either machine do not prove GPU or phone compatibility.
+- Store binaries outside Git; commit immutable manifests, small summaries, and
+  reproducibility metadata. Follow `docs/ARTIFACTS.md`. Never fabricate uploads,
+  checksums, tests, hardware measurements, or remote configuration.
+- Use OS credential storage/environment injection; never commit credentials,
+  room datasets, checkpoints, native signing material, or generated build state.
+  `.gitignore` does not protect files already tracked or old Git history.
+- Keep PRs small. Agree task boundaries first if editing the same files as the
+  other agent. Shared memory conflicts require semantic reconciliation; never
+  use `ours`, `theirs`, or a union merge driver to discard context silently.
+- Run relevant checks and capture exact commands and results. Failed checks and
+  checks not run must stay visible. Infrastructure CI is not a product build.
+
+## Required task completion or handoff
+
+Before calling a task complete, or stopping with partial work:
+
+1. Update `TODO.md`: owner, status, remaining acceptance criteria and next task.
+2. Update `PROGRESS.md`: current state, changes, tests and results, unresolved
+   issues and immediate next action. Keep historical details in handoff records.
+3. Create `docs/handoffs/<task-id>-<machine>-<sequence>.md` from
+   `docs/templates/HANDOFF.md`. Include branch, base commit, changed files,
+   exact test commands/results, environment, blockers, artifact references and
+   the exact resume steps. Use unique names so concurrent work does not collide.
+4. Update `PROJECT_CONTEXT.md` if facts/scope/interfaces changed. Add an ADR in
+   `DECISIONS.md` if a durable decision changed. Do not rewrite old decisions as
+   if the new conclusion had always applied.
+5. Run `python scripts/check_repo.py`,
+   `python -m unittest discover -s tests -v`, and `git diff --check`.
+   After staging explicit task paths run `python scripts/check_repo.py --staged`.
+6. Commit code and memory updates together. Push when a configured remote and
+   authorization are available; record the actual remote/branch state. A local
+   commit is not a cross-machine handoff. The recipient must be able to fetch
+   the branch. Refer to its final commit in the PR/handoff message, not inside
+   the same commit (which would be self-referential).
+
+Never mark `done` solely because time ended or because another OS is needed.
+Use `in_progress`, `blocked`, or `ready_for_handoff` with a concrete next step.

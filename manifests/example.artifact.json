@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "template_only": true,
+  "artifact_id": "replace-with-immutable-id",
+  "kind": "dataset",
+  "version": "replace-with-version",
+  "uri": "https://storage.example.invalid/replace-with-immutable-object",
+  "size_bytes": 0,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_commit": "0000000000000000000000000000000000000000",
+  "license": "pending-review",
+  "parents": [],
+  "notes": "Template only. No artifact has been uploaded. Remove template_only only for real verified metadata."
+}

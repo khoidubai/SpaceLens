@@ -1,0 +1,150 @@
+# SpaceLens
+
+**Mobile-Based 3D Room Reconstruction and Interactive Interior Design**
+
+Repository này hiện chỉ chứa infrastructure, shared project memory và workflow
+Windows/macOS. Chưa chọn mobile/backend/ML framework, model architecture hoặc
+dataset; chưa triển khai tính năng chính. Technical survey và chấp thuận của chủ
+dự án là điều kiện để chuyển sang implementation.
+
+## Cấu trúc
+
+```text
+AGENTS.md                 Quy tắc bắt buộc cho mọi agent
+PROJECT_CONTEXT.md        Mục tiêu, phạm vi, trạng thái tích hợp
+PROGRESS.md               Thay đổi, kiểm thử, blockers, bước tiếp theo
+TODO.md                   Task ID, owner, branch và acceptance criteria
+DECISIONS.md              ADR và các quyết định còn chờ
+apps/mobile/              Mobile client; framework chờ survey
+services/api/             AI backend; framework chờ survey
+packages/contracts/       Hợp đồng API/scene trong tương lai
+ml/                       Source data adapters/training/evaluation/reconstruction
+research/survey/          Technical survey và evidence matrix
+research/experiments/     Tóm tắt thí nghiệm nhỏ, có thể tái lập
+environments/             Quy tắc dependencies và môi trường theo OS/component
+configs/                  Base + OS examples + local overrides bị ignore
+scripts/                  Bootstrap, doctor, Git guard, checksum
+tests/                    Kiểm thử infrastructure bằng standard library
+manifests/                Metadata/checksum, không chứa binary payloads
+data/ models/ artifacts/  Cache cục bộ; payloads bị ignore
+docs/                     Git workflow, artifact policy, templates, handoffs
+.github/                  CI matrix và PR template
+```
+
+## Setup Windows — PowerShell
+
+Cần Git và Python 3.12 cho infrastructure. Với clone mới, thay URL mẫu bằng
+private repository thực tế; không đưa token vào URL:
+
+```powershell
+git clone git@github.com:OWNER/SpaceLens.git
+Set-Location SpaceLens
+python scripts/bootstrap.py --configure-git
+.\.venv-tools\Scripts\python.exe scripts/doctor.py
+.\.venv-tools\Scripts\python.exe scripts/check_repo.py
+.\.venv-tools\Scripts\python.exe -m unittest discover -s tests -v
+git diff --check
+```
+
+Không cần activate virtualenv hay thay ExecutionPolicy. Nếu `python` chưa trỏ
+đúng Python 3.12, dùng đường dẫn interpreter đã cài. Bootstrap không dùng Python
+Launcher `py`, không truy cập mạng và không cài pip/framework/SDK/GPU drivers.
+
+## Setup macOS — Terminal
+
+Cài Git và Python 3.12 theo môi trường của máy. Dùng clone riêng:
+
+```sh
+git clone git@github.com:OWNER/SpaceLens.git
+cd SpaceLens
+python3.12 scripts/bootstrap.py --configure-git
+.venv-tools/bin/python scripts/doctor.py
+.venv-tools/bin/python scripts/check_repo.py
+.venv-tools/bin/python -m unittest discover -s tests -v
+git diff --check
+```
+
+Các lệnh `python ...` trong tài liệu còn lại có thể thay bằng interpreter trong
+`.venv-tools` của OS. Xcode/iOS signing/device deployment và Android/GPU toolchains
+chưa được setup; chỉ chốt phiên bản sau survey. Chạy `MAC-001` và lưu kết quả thực
+tế thay vì suy ra macOS đã hoạt động từ kiểm thử Windows.
+
+## Config và dependencies
+
+Bootstrap tạo `.venv-tools`, `.env` và `configs/local/<os>.toml` nếu chưa có;
+chạy lại giữ nguyên file cục bộ. Không copy những file này giữa hai máy.
+Infrastructure config dùng thứ tự base -> OS example -> local override ->
+`SPACELENS_*` environment variables. `SPACELENS_PROFILE` chọn `windows`, `macos`
+hoặc `shared`; `SPACELENS_DATA_DIR`, `SPACELENS_MODEL_DIR`,
+`SPACELENS_ARTIFACT_DIR` ghi đè các cache paths. `.env` không tự động được load.
+Nếu cần biến môi trường, export/set trong shell hoặc credential injection của
+runtime đã được duyệt; không đưa API keys vào config được commit.
+
+Dependencies runtime và lockfiles sẽ được tách theo component/OS sau survey.
+Xem [environments](environments/README.md). Infrastructure dùng standard library,
+không có third-party packages cần tải. Guard chặn file trên 5 MiB và các dạng
+payload/credential phổ biến; đây là kiểm tra tránh commit nhầm, không thay thế
+secret scanning. Nếu secret đã vào Git history, phải thu hồi/rotate credential
+và xử lý lịch sử theo quy trình riêng.
+
+## Mở session và bàn giao giữa hai máy
+
+Agent phải đọc `AGENTS.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `TODO.md`,
+`DECISIONS.md`, rồi handoff liên quan **trước khi làm việc**. Kiểm tra branch,
+working tree và remote; claim task; làm trên branch riêng. Không cần lịch sử chat.
+
+Khi hoàn thành hoặc dừng giữa task: cập nhật PROGRESS/TODO, context/ADR nếu đổi,
+tạo handoff từ template, ghi lệnh và kết quả kiểm thử, blockers và next steps;
+commit cùng thay đổi và push branch. Máy nhận fetch đúng commit/branch, đọc
+handoff, bootstrap môi trường OS của mình rồi tiếp tục. Chỉ một máy được ghi vào
+branch tại một thời điểm. Chi tiết và lệnh an toàn ở
+[Git workflow](docs/GIT_WORKFLOW.md).
+
+## Kết nối private GitHub lần đầu
+
+Local Git đã được khởi tạo ở `main`. Chưa có remote vì chưa biết owner/URL.
+Tạo hoặc cung cấp **private repository rỗng** (không tạo README tự động), xác thực
+từng máy, kiểm tra toàn bộ diff và tạo initial commit nếu chưa có. Sau khi chọn
+rõ file cần commit:
+
+```sh
+git config --local user.name "YOUR_NAME"
+git config --local user.email "YOUR_GITHUB_EMAIL"
+git status --short
+git add AGENTS.md PROJECT_CONTEXT.md PROGRESS.md TODO.md DECISIONS.md README.md
+git add .gitattributes .editorconfig .gitignore .env.example .python-version
+git add .github .githooks apps services packages ml research environments configs
+git add scripts tests manifests docs data/README.md models/README.md artifacts/README.md
+git update-index --chmod=+x .githooks/pre-commit
+python scripts/check_repo.py --staged
+git diff --cached --check
+git diff --cached --stat
+git commit -m "chore(infra): bootstrap SpaceLens workflow"
+git remote add origin git@github.com:OWNER/SpaceLens.git
+git push -u origin main
+```
+
+Thay name/email và `OWNER`/repo name bằng giá trị thực tế; có thể dùng GitHub
+noreply email. Hiện chưa cấu hình commit identity nên initial commit còn chờ.
+Nếu remote đã có lịch sử, fetch/reconcile trước,
+không force-push. Nếu đã có initial commit, bỏ qua bước commit. Repo private cần
+cấu hình Actions, branch protection/rulesets và quyền truy cập riêng trên GitHub;
+file workflow không tự bật các thiết lập đó. Sau run CI đầu tiên, chọn required
+checks `infrastructure (windows-latest)`, `infrastructure (macos-latest)` và
+`infrastructure (ubuntu-latest)` nếu gói/quyền cho phép. Giữ main qua PR, chặn
+force push và yêu cầu review phù hợp. Chưa có run CI remote nào được xác nhận.
+
+CI dùng [checkout](https://github.com/actions/checkout) và
+[setup-python](https://github.com/actions/setup-python), chạy các kiểm tra
+infrastructure trên ba OS; không kiểm tra app build, GPU, emulator hay iPhone.
+
+## Datasets, weights và kết quả nghiên cứu
+
+Đề xuất private object storage/lab server cho payloads bất biến; Git lưu manifest
+có version, URI không chứa credential, size, SHA-256 và provenance. DVC và tracker
+là lựa chọn cần đánh giá sau, chưa được cài hoặc kết nối. Xem
+[artifact workflow](docs/ARTIFACTS.md), [manifest template](manifests/example.artifact.json)
+và [experiment template](docs/templates/EXPERIMENT.md).
+
+Bước kế tiếp: nối remote (`REMOTE-001`), kiểm tra máy Mac (`MAC-001`), thống nhất
+artifact store (`ARTIFACT-001`) và thực hiện [technical survey](research/survey/README.md).

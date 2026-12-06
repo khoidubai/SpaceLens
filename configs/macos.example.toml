@@ -1,0 +1,5 @@
+[runtime]
+profile = "macos"
+compute = "undecided"
+
+# Xcode/signing/team IDs and paths belong in ignored local config.

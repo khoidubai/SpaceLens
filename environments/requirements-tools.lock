@@ -1,0 +1,2 @@
+# Python 3.12 infrastructure uses only the standard library.
+# Intentionally no third-party packages; no network install is needed.

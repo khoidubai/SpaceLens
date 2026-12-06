@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+if [ -x .venv-tools/bin/python ]; then
+  exec .venv-tools/bin/python scripts/check_repo.py --staged
+elif [ -x .venv-tools/Scripts/python.exe ]; then
+  exec .venv-tools/Scripts/python.exe scripts/check_repo.py --staged
+elif command -v python3.12 >/dev/null 2>&1; then
+  exec python3.12 scripts/check_repo.py --staged
+else
+  exec python scripts/check_repo.py --staged
+fi

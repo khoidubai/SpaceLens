@@ -1,0 +1,9 @@
+# Infrastructure only; future runtime settings require survey/ADR review.
+[paths]
+data_dir = "data"
+model_dir = "models"
+artifact_dir = "artifacts"
+
+[runtime]
+profile = "shared"
+compute = "undecided"

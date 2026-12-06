@@ -1,0 +1,5 @@
+[runtime]
+profile = "windows"
+compute = "undecided"
+
+# CUDA/framework versions are intentionally absent until surveyed.

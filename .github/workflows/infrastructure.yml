@@ -1,0 +1,40 @@
+name: Infrastructure
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infrastructure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  infrastructure:
+    name: infrastructure (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: Bootstrap without network dependencies
+        run: python scripts/bootstrap.py
+      - name: Check environment
+        run: python scripts/doctor.py
+      - name: Check repository policy
+        run: python scripts/check_repo.py
+      - name: Infrastructure tests
+        run: python -m unittest discover -s tests -v
+      - name: Whitespace check
+        run: git diff --check
