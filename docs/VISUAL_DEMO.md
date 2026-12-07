@@ -99,7 +99,47 @@ baseline total retains its historical scope, clearly labeled. GPU numbers are
 the PyTorch process allocator peak and exclude driver/desktop memory. No metric
 accuracy or complete room dimensions are established by these timing checks.
 
-## Verification
+## Main-page model and language controls (DEMO-002)
+
+On `/`, choose Quick Scan (one input) or Multi-View Scan (2–4 distinct views),
+then use **Model** above Test case. The registry supplies compatible choices;
+verified installed models with a successful smoke record are enabled. Quick
+offers MoGe-2, MapAnything, DA3 Small/Base/Large and Pi3X; Multi excludes MoGe-2.
+Omega remains disabled with its existing access blocker. These are pretrained
+adapters already integrated under LAB-001, with no new architecture/dependency.
+
+MoGe-2 Quick and MapAnything Multi retain their original pipeline/profile and
+`/api/jobs` contract. Other choices use `POST /api/demo/jobs`: inputs become a
+versioned Lab dataset; the existing sequential worker runs the selected model
+at long edge280, its registry precision, confidence0 and target20k faces. No OOM
+fallback or model substitution. The Lab accepts an explicit subset of3 as well
+as existing sizes, preserving the 2–4-view main-page contract. Three-view main
+inference has not been measured. Use `/lab` for advanced settings/benchmarks.
+
+`/api/demo/runs` merges baseline history with completed main-page Lab experiments,
+newest first; `/api/demo/runs/{id}` adapts real raw/refined GLB/PLY, per-view RGB/
+depth PNG, metrics, poses, numeric NPZ and ZIP into the main viewer. Lab totals
+exclude queue/import/ZIP and are labeled separately from baseline totals. These
+profiles/timing scopes must not be presented as a controlled model ranking.
+DA3 keeps relative scale; room dimensions remain null. Missing surface detection
+is shown as N/A. Raw room.json is never translated or filled with guessed data.
+
+The **English / Tiếng Việt** button in the top-right header switches the main
+page labels, hints and dynamic status without rerunning inference or changing
+camera/model/input selection. Its preference survives reload in localStorage.
+Source filenames, scientific model identifiers and raw JSON remain source data;
+the separate advanced `/lab` page retains its existing localization.
+
+Actual GPU/export checks (fresh report path required):
+
+```powershell
+.\.venv-moge2\Scripts\python.exe scripts/test_demo_models_e2e.py --model pi3x --mode quick --report artifacts/demo-model-language/new-e2e.json
+```
+
+Evidence: research/experiments/demo-002/validation.json and
+docs/handoffs/DEMO-002-windows-01.md.
+
+## Original baseline verification
 
 ```powershell
 .\.venv-moge2\Scripts\python.exe -m unittest discover -s tests -v

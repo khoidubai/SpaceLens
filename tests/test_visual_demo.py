@@ -48,6 +48,16 @@ class VisualDemoTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(self.client.get("/api/runs").json(), [])
 
+    def test_main_model_scan_rejects_unsupported_input_and_missing_runtime(self):
+        shutil.copyfile(ROOT / 'configs/models.json', self.root / 'configs/models.json')
+        body = {'model_id': 'da3-base', 'input_ids': ['first', 'second'], 'mode': 'multi', 'same_scene': True}
+        self.assertEqual(self.client.post('/api/demo/jobs', json=body).status_code, 422)
+        for change in [{'input_ids': ['first', 'first']}, {'same_scene': False}, {'model_id': 'moge2'}, {'model_id': 'unknown'}]:
+            with self.subTest(change=change):
+                self.assertEqual(self.client.post('/api/demo/jobs', json={**body, **change}).status_code, 422)
+        self.assertEqual(self.client.get('/api/demo/runs').json(), [])
+        self.assertEqual(self.client.get('/api/demo/runs/EXP-unknown').status_code, 404)
+
     def test_artifact_and_input_paths_cannot_escape_allowlist(self):
         for path in ("/api/jobs/not-a-job", "/api/inputs/not-an-id/image",
                      "/api/runs/unknown/files/metadata", "/api/runs/unknown/files/README.md"):

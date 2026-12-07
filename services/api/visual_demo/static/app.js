@@ -1,3 +1,4 @@
+import {initLanguage} from './language.js?v=1';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -7,6 +8,7 @@ const $ = id => document.getElementById(id);
 const count = value => new Intl.NumberFormat('en-US').format(value);
 const bytes = value => value >= 1048576 ? `${(value / 1048576).toFixed(2)} MiB` : `${(value / 1024).toFixed(1)} KiB`;
 const state = {input: null, inputs: [], cases: [], activeCase: null, scanMode: 'quick', multiReady: false, result: null, mode: 'full', busy: false, ready: false, serial: 0, cache: new Map()};
+state.models=[];
 const viewer = $('viewer');
 let renderer, camera, controls, currentObject, fitSaved = false, needsRender = true;
 
@@ -172,7 +174,7 @@ async function showMode(mode) {
   }
 }
 function showRoom(room) {
-  $('room-status').textContent = `${room.estimation.status} · chưa calibration`;
+  $('room-status').textContent = `${room.estimation?.status || room.status} · ${state.result?.scale === 'relative_arbitrary' ? 'relative scale' : 'chưa calibration'}`;
   for (const key of ['width', 'depth', 'height']) {
     const value = room.estimated_room_dimensions_m[key];
     $('dimension-' + key).textContent = value === null ? 'Chưa xác định' : `${value.toFixed(2)} m`;
@@ -180,15 +182,15 @@ function showRoom(room) {
   $('surface-counts').replaceChildren();
   for (const [key, label] of Object.entries({walls: 'Wall candidates', floor: 'Floor candidates', ceiling: 'Ceiling candidates', unclassified: 'Chưa phân loại'})) {
     const item = document.createElement('span');
-    item.textContent = `${label}: ${room.surfaces[key].length}`;
+    item.textContent = `${label}: ${room.surfaces?.[key]?.length ?? 'N/A'}`;
     $('surface-counts').append(item);
   }
-  $('room-note').textContent = room.estimation.up_vector ? 'Camera upright là giả định chưa xác minh. Cần thêm góc chụp và reference đo để xác định kích thước.' : 'Chưa có gravity/orientation: các mặt phẳng giữ nguyên trạng thái chưa phân loại. Cần thêm góc chụp và reference đo.';
+  $('room-note').textContent = room.reason || (room.estimation?.up_vector ? 'Camera upright là giả định chưa xác minh. Cần thêm góc chụp và reference đo để xác định kích thước.' : 'Chưa có gravity/orientation: các mặt phẳng giữ nguyên trạng thái chưa phân loại. Cần thêm góc chụp và reference đo.');
   $('room-json').textContent = JSON.stringify(room, null, 2);
 }
 function exportsFor(result) {
   $('export-links').replaceChildren();
-  const names = {export: 'Tất cả kết quả · ZIP', full_mesh: 'Full mesh · GLB', simplified_mesh: 'Simplified mesh · GLB', pointcloud: 'Point cloud · PLY', depth: 'Metric depth · NPY', room: 'room.json', camera: 'camera.json', camera_poses: 'Camera poses · JSON', metrics: 'Measured metrics · JSON'};
+  const names = {numeric_maps:'Numeric predictions · NPZ',export: 'Tất cả kết quả · ZIP', full_mesh: 'Full mesh · GLB', simplified_mesh: 'Simplified mesh · GLB', pointcloud: 'Point cloud · PLY', depth: 'Metric depth · NPY', room: 'room.json', camera: 'camera.json', camera_poses: 'Camera poses · JSON', metrics: 'Measured metrics · JSON'};
   for (const [key, label] of Object.entries(names)) if (result.files[key]) {
     const link = document.createElement('a');
     link.textContent = label;
@@ -199,8 +201,9 @@ function exportsFor(result) {
 }
 async function loadResult(id) {
   error('');
-  const result = await request(`/api/runs/${encodeURIComponent(id)}`);
+  const result = await request(`/api/demo/runs/${encodeURIComponent(id)}`);
   state.scanMode = result.mode || 'quick';
+  state.selectedModel=result.model_id || (state.scanMode==='multi'?'mapanything':'moge2');
   if (result.views?.length) {
     state.inputs = result.views.map(view => ({id: view.input_id, name: view.name, url: view.rgb, depth: view.depth}));
     state.input = state.inputs[0];
@@ -214,7 +217,7 @@ async function loadResult(id) {
     state.input = state.inputs[0];
     renderGallery();
   }
-  $('same-scene').checked = !!state.activeCase?.same_scene;
+  $('same-scene').checked = !!(result.same_scene || state.activeCase?.same_scene);
   updateScanControls();
   $('input-name').textContent = `${result.name} · ${state.inputs.length} ảnh`;
   $('input-name').title = result.name;
@@ -231,10 +234,10 @@ async function loadResult(id) {
   $('metric-inference').textContent = metrics.timings_seconds.inference.toFixed(3) + ' s';
   $('metric-total').textContent = result.total_processing_seconds.toFixed(3) + ' s';
   $('total-scope').title = result.total_processing_scope;
-  $('total-scope').textContent = result.kind === 'saved_baseline' ? 'Saved baseline · full pipeline' : 'Pipeline + LOD + room + export';
+  $('total-scope').textContent = result.kind === 'saved_baseline' ? 'Saved baseline · full pipeline' : result.kind === 'laboratory' ? 'Model worker + geometry · excludes ZIP' : 'Pipeline + LOD + room + export';
   $('metric-memory').textContent = (metrics.gpu_peak_allocated_bytes / 1073741824).toFixed(2) + ' GiB';
   $('metric-points').textContent = count(metrics.geometry.valid_points);
-  $('result-kind').textContent = result.kind === 'saved_baseline' ? 'Saved MoGe-2 baseline' : result.mode === 'multi' ? 'MapAnything · measured multi-view' : 'MoGe-2 · measured Quick Scan';
+  $('result-kind').textContent = result.kind === 'saved_baseline' ? 'Saved MoGe-2 baseline' : `${result.model_id || (result.mode === 'multi' ? 'MapAnything' : 'MoGe-2')} · ${result.scale || 'learned metric, uncalibrated'} · ${result.mode === 'multi' ? 'Multi-View' : 'Quick Scan'}`;
   $('history').value = result.id;
   showRoom(result.room);
   exportsFor(result);
@@ -263,13 +266,41 @@ function selectInput(image) {
   $('history').value = '';
   $('export-links').replaceChildren();
   $('result-kind').textContent = 'Chưa có reconstruction cho ảnh mới';
-  $('job-status').textContent = state.scanMode === 'multi' ? 'Multi-View cần 2–4 góc thật cùng phòng.' : 'Sẵn sàng chạy MoGe-2 thực tế.';
+  $('job-status').textContent = state.scanMode === 'multi' ? 'Multi-View cần 2–4 góc thật cùng phòng.' : 'Sẵn sàng chạy reconstruction thực tế.';
 }
 
+function selectedModel() {
+  return state.models.find(model => model.id === $('model-select').value);
+}
+function populateModels() {
+  const previous = state.selectedModel || $('model-select').value;
+  const mode = state.scanMode === 'multi' ? 'multi' : 'single';
+  $('model-select').replaceChildren();
+  for (const model of state.models.filter(item => item.input_modes.includes(mode))) {
+    const option = new Option(model.name + (model.runtime_available ? '' : ' · unavailable'), model.id);
+    option.disabled = !model.runtime_available || model.smoke_test?.status !== 'completed';
+    $('model-select').add(option);
+  }
+  const choices = [...$('model-select').options];
+  $('model-select').value = choices.find(option => option.value === previous && !option.disabled)?.value
+    || choices.find(option => !option.disabled)?.value || '';
+  state.selectedModel = $('model-select').value;
+  const model = selectedModel();
+  const legacy = state.selectedModel === 'moge2' || state.selectedModel === 'mapanything' && state.scanMode === 'multi';
+  $('model-description').textContent = model
+    ? `${model.scale} · ${legacy ? 'baseline profile' : '280 px · ' + model.precisions[0]}`
+    : 'No compatible model';
+  $('model-select').disabled = state.busy || !choices.some(option => !option.disabled);
+  $('upright').disabled = state.busy || !legacy;
+  if (!legacy) $('upright').checked = false;
+}
 function canGenerate() {
-  return state.scanMode === 'quick' ? state.ready && state.inputs.length > 0 : state.ready && state.multiReady && state.inputs.length >= 2 && state.inputs.length <= 4 && $('same-scene').checked;
+  const model = selectedModel();
+  return !!model?.runtime_available && (state.scanMode === 'quick' ? state.inputs.length > 0
+    : state.inputs.length >= 2 && state.inputs.length <= Math.min(4, model.max_views) && $('same-scene').checked);
 }
 function updateScanControls() {
+  populateModels();
   for (const button of document.querySelectorAll('[data-scan]')) button.classList.toggle('active', button.dataset.scan === state.scanMode);
   $('same-scene-label').hidden = state.scanMode !== 'multi';
   $('generate').disabled = state.busy || !canGenerate();
@@ -329,7 +360,7 @@ async function refreshExperiments() {
 }
 async function refreshHistory() {
   const selected = $('history').value;
-  const runs = await request('/api/runs');
+  const runs = await request('/api/demo/runs');
   $('history').replaceChildren(new Option('Chọn reconstruction…', ''));
   for (const run of runs) $('history').add(new Option(`${run.kind === 'saved_baseline' ? 'Baseline' : run.mode === 'multi' ? 'Multi-View' : 'Quick Scan'} · ${run.name} · ${run.id.slice(0, 8)}`, run.id));
   $('history').value = selected;
@@ -374,9 +405,11 @@ $('save-case').addEventListener('click', async () => {
   } catch (failure) { error(failure.message); }
 });
 $('refresh-experiments').addEventListener('click', () => refreshExperiments().catch(failure => error(failure.message)));
+$('model-select').addEventListener('change',()=>{state.selectedModel=$('model-select').value;updateScanControls();});
 $('generate').addEventListener('click', async () => {
   if (!state.input || state.busy) return;
   state.busy = true;
+  updateScanControls();
   selectInput(state.input);
   $('generate').disabled = true;
   $('upload').disabled = true;
@@ -384,18 +417,20 @@ $('generate').addEventListener('click', async () => {
   $('history').disabled = true;
   error('');
   clearViewer();
-  message(state.scanMode === 'multi' ? 'Đang chạy MapAnything multi-view trên GPU…' : 'Đang chạy pipeline MoGe-2 trên GPU…');
+  message(`Đang chạy ${selectedModel()?.name || ''} trên GPU…`);
   $('job-status').classList.add('processing');
   let timer;
   try {
-    const job = await request('/api/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({input_ids: (state.scanMode === 'quick' ? state.inputs.slice(0, 1) : state.inputs).map(item => item.id), mode: state.scanMode, case_id: state.activeCase?.id || null, same_scene: $('same-scene').checked, assume_upright: $('upright').checked})});
+    const legacy=state.selectedModel==='moge2'||state.selectedModel==='mapanything'&&state.scanMode==='multi';
+    const job = await request(legacy?'/api/jobs':'/api/demo/jobs', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...(legacy?{}:{model_id:state.selectedModel}),input_ids: (state.scanMode === 'quick' ? state.inputs.slice(0, 1) : state.inputs).map(item => item.id), mode: state.scanMode, case_id: state.activeCase?.id || null, same_scene: $('same-scene').checked, assume_upright: $('upright').checked})});
     viewer.dataset.jobId = job.id;
     const start = Date.now();
     let stage = job.stage;
     timer = setInterval(() => { $('job-status').textContent = `${stage} · ${((Date.now() - start) / 1000).toFixed(0)} s`; }, 250);
     for (;;) {
-      const status = await request(`/api/jobs/${job.id}`);
-      stage = status.stage;
+      const status = await request(job.kind==='experiment'?`/api/lab/experiments/${job.id}`:`/api/jobs/${job.id}`);
+      stage = status.stage || status.current_model || status.status;
+      if(status.status==='completed_with_failures'||status.status==='interrupted'||status.status==='cancelled')throw new Error(status.error || status.rows?.find(r=>r.error)?.error || status.status);
       if (status.status === 'failed') throw new Error(status.error || 'Reconstruction failed');
       if (status.status === 'completed') break;
       await new Promise(resolve => setTimeout(resolve, 700));
@@ -417,6 +452,7 @@ $('generate').addEventListener('click', async () => {
     $('sample').disabled = false;
     $('history').disabled = false;
     $('job-status').classList.remove('processing');
+    updateScanControls();
   }
 });
 for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => showMode(button.dataset.view));
@@ -437,6 +473,7 @@ async function boot() {
   inputControls.forEach(control => { control.disabled = true; });
   try { initializeViewer(); } catch (failure) { message('WebGL không khả dụng trong trình duyệt này.'); error(failure.message); }
   try {
+    const catalogue=await request('/api/lab/models');state.models=catalogue.models;populateModels();
     const [health, inputs, runs, multi] = await Promise.all([request('/api/health'), request('/api/inputs'), refreshHistory(), request('/api/multiview/health'), refreshCases(), refreshExperiments()]);
     state.ready = health.cuda_available && health.checkpoint_available && health.source_available;
     state.multiReady = multi.environment_available && multi.checkpoint_available;
@@ -451,4 +488,5 @@ async function boot() {
     updateScanControls();
   }
 }
+initLanguage();
 boot();

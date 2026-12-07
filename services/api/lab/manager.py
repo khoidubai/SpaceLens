@@ -73,7 +73,7 @@ class Laboratory:
         scenes = [s for s in dataset['scenes'] if s['id'] in body.get('scene_ids', [s['id'] for s in dataset['scenes']])]
         if not scenes: raise ValueError('Select an existing scene')
         subsets = sorted(set(int(x) for x in body.get('subsets', [1])))
-        if not subsets or any(x not in {1, 2, 4, 8, 16, 32} for x in subsets): raise ValueError('Allowed subsets: 1,2,4,8,16,32')
+        if not subsets or any(x not in {1, 2, 3, 4, 8, 16, 32} for x in subsets): raise ValueError('Allowed subsets: 1,2,3,4,8,16,32')
         configs = body.get('configurations', [])
         if not 1 <= len(configs) <= 32: raise ValueError('Select 1–32 explicit model configurations')
         plans = []

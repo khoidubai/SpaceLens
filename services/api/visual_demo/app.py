@@ -299,4 +299,6 @@ def create_app(root=None):
         app.mount("/vendor/three", StaticFiles(directory=vendor), name="three")
     from services.api.lab.routes import mount
     mount(app, lab, root)
+    from services.api.visual_demo.model_bridge import mount as mount_models
+    mount_models(app, root, store, lab, runs, result)
     return app

@@ -120,3 +120,8 @@ coverage/
 *.aab
 *.ipa
 *.dSYM/
+# Temporary Microsoft Office owner/lock files (may be exclusively locked).
+~$*.pptx
+~$*.potx
+~$*.docx
+~$*.xlsx

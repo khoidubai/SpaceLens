@@ -6,14 +6,14 @@
   <meta name="color-scheme" content="light">
   <title>SpaceLens · Phase 1 Visual Demo</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%236b55df'/%3E%3Cpath d='m20 8 12 7v13l-12 7-12-7V15Zm0 0v13m-12-6 12 6 12-6m-12 6v14' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=demo-models-1">
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
-  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/app.js?v=demo-models-1"></script>
 </head>
 <body>
   <header class="topbar">
     <a href="/" class="brand" aria-label="SpaceLens home"><span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 4 12 7v14l-12 7-12-7V11Zm0 0v14m-12-7 12 7 12-7m-12 7v14"/></svg></span><span>SpaceLens</span><span class="brand-divider"></span><span class="brand-caption">Reconstruction lab</span></a>
-    <a href="/lab" class="local-badge">Reconstruction Laboratory ↗</a>
+    <button id="language-toggle" class="quiet-button" type="button" aria-label="Switch to English">English</button><a href="/lab" class="local-badge">Reconstruction Laboratory ↗</a>
   </header>
   <main>
     <div class="page-heading">
@@ -24,8 +24,8 @@
     <div class="workspace">
       <aside class="source-panel">
         <section class="card input-card">
-          <div class="scan-switch" role="group" aria-label="Phương pháp reconstruction"><button data-scan="quick" class="active">Quick Scan<small>MoGe-2 · 1 ảnh</small></button><button data-scan="multi">Multi-View Scan<small>MapAnything · 2–4 ảnh</small></button></div>
-          <label class="case-label" for="case-select">Test case</label><select id="case-select"><option value="">Chọn bộ ảnh…</option></select>
+          <div class="scan-switch" role="group" aria-label="Phương pháp reconstruction"><button data-scan="quick" class="active">Quick Scan<small>1 ảnh</small></button><button data-scan="multi">Multi-View Scan<small>2–4 ảnh</small></button></div>
+          <label class="case-label" for="model-select">Model</label><select id="model-select" aria-label="Reconstruction model" disabled></select><p id="model-description" class="privacy-note"></p><label class="case-label" for="case-select">Test case</label><select id="case-select"><option value="">Chọn bộ ảnh…</option></select>
           <div class="section-title"><h2>Ảnh đầu vào</h2><span class="muted">JPEG / PNG</span></div>
           <label for="upload" class="upload-area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><strong>Chọn ảnh căn phòng</strong><span>Ảnh RGB · tối đa 20 MiB</span></label>
           <input type="file" id="upload" multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Upload ảnh căn phòng">
@@ -61,7 +61,7 @@
         <section class="card experiment-card"><div class="section-title"><h2>Experimental comparison</h2><button id="refresh-experiments" class="quiet-button">Refresh</button></div><p>Chỉ số đo thực tế. Số điểm/voxel là support proxy, không phải accuracy hoặc tỷ lệ bao phủ phòng. Chưa đánh giá ground truth.</p><div class="table-scroll"><table><thead><tr><th>Case / method</th><th>Views</th><th>Inference</th><th>Total</th><th>VRAM</th><th>Points</th><th>GLB</th></tr></thead><tbody id="comparison-rows"></tbody></table></div><details class="json-details"><summary>Runs thành công / thất bại</summary><pre id="experiment-json">Chưa tải.</pre></details></section>
       </div>
     </div>
-    <footer class="page-footer">MoGe-2 / MapAnything Apache V1 <span>Visible surface estimates · metric scale chưa calibration · không phải mô hình phòng hoàn chỉnh</span></footer>
+    <footer class="page-footer">SpaceLens pretrained reconstruction <span>Visible surface estimates · metric scale chưa calibration · không phải mô hình phòng hoàn chỉnh</span></footer>
   </main>
 </body>
 </html>

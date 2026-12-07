@@ -135,3 +135,19 @@ LAB-001 metrics and visible geometry screenshots only; accuracy/dimensions remai
 unavailable. All15 slides rendered and individually inspected, no text overflow
 candidates. Reconstruction source/environments unchanged. See presentation README
 and docs/handoffs/PRESENTATION-001-windows-01.md. Branch docs/windows/progress-presentation.
+
+## DEMO-002 — Main-page model selection and English/Vietnamese
+
+The owner requested model selection directly on `/` and a top-corner EN/VI
+toggle. Branch feat/windows/demo-model-language, base0001d61. The registry now
+filters compatible executed models for Quick/Multi; original MoGe Quick and
+MapAnything Multi API/worker profiles remain intact. Other selections call
+`/api/demo/jobs` and reuse the existing isolated Lab worker, returning actual
+outputs through `/api/demo/runs/{id}` to the main viewer/history. The fixed main
+Lab profile is280px, registry precision, confidence0, target20k; `/lab` retains
+advanced controls. No checkpoint/environment change or fabricated geometry.
+
+Main-page localization is client-side, persisted locally, and excludes raw
+JSON. Real DA3 Base two-view button generation and Pi3X one-view API/export
+passed; original MoGe/MapAnything upload-to-export regression passed. 44 tests
+PASS. See DEMO-002-windows-01.md and research/experiments/demo-002/validation.json.

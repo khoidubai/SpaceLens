@@ -2,6 +2,23 @@
 
 ## Current state — 2026-12-07 (Asia/Taipei)
 
+DEMO-002: main `/` now selects compatible installed models for Quick/Multi,
+with persistent English/Vietnamese header toggle. Original baseline workers
+remain; DA3/Pi3X/MapAnything Quick reuse actual Lab adapters/isolated runtimes.
+Actual main-page DA3 Base two-view Generate completed: inference1.791292s,
+worker+geometry8.231208s, peak900,967,936bytes,117,600 points/51,576 triangles,
+rawGLB1,064,236bytes. Pi3X one-view API run:3.635551s inference,
+34.073725s worker+geometry, peak6,028,887,552bytes. Individual functional checks,
+different profiles, no accuracy/quality ranking. All GLB/PLY/depth/NPZ/pose/room/
+ZIP exports verified; missing dimensions null. Browser full/20k simplified/PLY,
+EN/VI during inference, reload preference/history/model identity PASS. Original
+MoGe/MapAnything upload-to-export regression PASS;44 CPU/API tests PASS, doctor
+and JS syntax PASS. Local server8765 retained. See DEMO-002 handoff/evidence.
+Next: owner reference captures and artifact/Mac handoff; three-view main profile
+and Mac rendering are not measured. Omega/Loop blockers remain unchanged.
+
+## Completed laboratory state — 2026-12-07
+
 LAB-001 is implemented and executed on feat/windows/reconstruction-lab. Published
 source checkpoint 2be8323 includes the shared memory and isolated runtime locks;
 final UI/evidence commits follow on the same branch. `/lab` provides six executed

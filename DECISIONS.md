@@ -130,3 +130,16 @@ decisions require evidence from the technical survey and owner acceptance.
 - Evidence: LAB_MODELS.md, laboratory reports and LAB-001-windows-01 handoff.
 - Revisit: official access grant, compatible Loop backbones, measured larger
   profiles, owner reference captures, or explicitly authorized mobile/parametric work.
+
+## ADR-0009 — Reuse Lab adapters from the main viewer
+
+- Date: 2026-12-07 (Asia/Taipei). Status: accepted owner request, implemented.
+- Decision: registry-backed model selector on `/`; retain original MoGe Quick
+  and MapAnything Multi pipelines; bridge other selections to the existing
+  versioned Lab dataset/worker/export contracts. Keep raw model scale and room
+  schema. Distinguish Lab timing scope from original pipeline totals.
+- Consequences: no duplicate model runtime or environment, no implicit model
+  substitution; unavailable models disabled. Main profile is explicit280px,
+  native registry precision/confidence0/20k target. Advanced settings stay `/lab`.
+  EN/VI localization operates on UI text only; raw JSON stays reproducible.
+- Evidence: DEMO-002 handoff and actual GPU/browser/export validation.
