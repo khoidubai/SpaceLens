@@ -1,0 +1,106 @@
+{
+  "SpaceLens_Progress_Report.pdf": {
+    "bytes": 717614,
+    "sha256": "d946e9f4a9c860babac42ac0d527eaffcb33360b977622d21a3d5763f04b2763"
+  },
+  "SpaceLens_Progress_Report.pptx": {
+    "bytes": 1572540,
+    "sha256": "3e3de7f4f13499fbfe3cddaebea0347ad45f3aa4b12b0f7835f12dccac9cb0b3"
+  },
+  "figures/benchmark-ui.png": {
+    "bytes": 149228,
+    "sha256": "8549d1620f49321a05995b2fd05762a305f6c1149618f1261ad25d1c6a1a383c"
+  },
+  "figures/dataset-ui.png": {
+    "bytes": 65607,
+    "sha256": "f5934959e4a386c0bfa3babd490a2660e8e565564098321eeb462405d03909e7"
+  },
+  "figures/history-ui.png": {
+    "bytes": 88325,
+    "sha256": "c9ca3c9d916491ab3b9c39218a0c7a426d96a0412c886f67d231c76a648a9251"
+  },
+  "figures/model-status.png": {
+    "bytes": 100045,
+    "sha256": "18010560368866f652ea0205a46c37311643d62ddd114215b042faaf9e3b737b"
+  },
+  "figures/performance.png": {
+    "bytes": 111824,
+    "sha256": "274ffdf3b9cc96e6be1a21af85f77c8b7d15bb24cc0a6625aaededf75b38115d"
+  },
+  "figures/performance.svg": {
+    "bytes": 62680,
+    "sha256": "5e54facaf4d95246940c60784566a0d9793b85bc9cf762d52141472d2c8d9cc2"
+  },
+  "figures/playground-ui.png": {
+    "bytes": 81605,
+    "sha256": "737e62656d225f1355de57904b442dd153cf63aa0b3e4424faab06e795251ce1"
+  },
+  "figures/points-detail.png": {
+    "bytes": 103002,
+    "sha256": "01164e9d1fd5b38cfc6ec78f69737b14c7b2874942551a0ece543bbace2711e6"
+  },
+  "figures/raw_matched-detail.png": {
+    "bytes": 70535,
+    "sha256": "6ac3eeaba9988c183f03cb3da7cb1ef4e4bf150598388b16ddb09017a8c9602c"
+  },
+  "figures/refined-detail.png": {
+    "bytes": 120187,
+    "sha256": "20999f4fb9b8c0636b8ae5fc5c7c08b358d80dbea385bddc62e9c2d5b3acadbe"
+  },
+  "figures/tsdf-detail.png": {
+    "bytes": 86232,
+    "sha256": "321d128a998577b04247227e36b23d9be7f7a210781aa58b4feb50b0268776db"
+  },
+  "screenshots/benchmark.jpg": {
+    "bytes": 70170,
+    "sha256": "db5809d20012984fa8fd4852143ac7b3b33a15a840617d674b57a6bbfd5d8fa8"
+  },
+  "screenshots/confidence-00.png": {
+    "bytes": 32705,
+    "sha256": "ff5c05c0cdf92d61226ce943758019581611a44a564282c9519d4ce51c69a3fd"
+  },
+  "screenshots/datasets.jpg": {
+    "bytes": 52292,
+    "sha256": "d1b5b0ea4bd596f37f0f2c4f23850797c032268d24c81610e37ec630829fc427"
+  },
+  "screenshots/depth-00.png": {
+    "bytes": 13815,
+    "sha256": "22a63e8416334fd1909c7a2e26e0eff8d75c275784f16e6b073f0b35298ad794"
+  },
+  "screenshots/history.jpg": {
+    "bytes": 54773,
+    "sha256": "c98cbd0359a0ac530d5657a7e7027bcca7bb459017c7df7f26905800f6730475"
+  },
+  "screenshots/models.jpg": {
+    "bytes": 71694,
+    "sha256": "2281de9f2c853543769025caa87d31f8a216e3ee1c2463e33128767f9bb30af7"
+  },
+  "screenshots/playground.jpg": {
+    "bytes": 52498,
+    "sha256": "862d3025f986fc60fd1cfdb83e8ae360b647c8096b7a3906f14081de60891900"
+  },
+  "screenshots/points.png": {
+    "bytes": 154321,
+    "sha256": "5ce4bf4d8918b777bf60e444c6001ee14945511da284ec4e316e898165bace62"
+  },
+  "screenshots/raw.png": {
+    "bytes": 126331,
+    "sha256": "9e529109a4ec691c4b8dc4417fb80315b8bf4710a610899d21fc6a0094e4d7a9"
+  },
+  "screenshots/raw_matched.png": {
+    "bytes": 126331,
+    "sha256": "9e529109a4ec691c4b8dc4417fb80315b8bf4710a610899d21fc6a0094e4d7a9"
+  },
+  "screenshots/refined.png": {
+    "bytes": 198388,
+    "sha256": "1da0e9ef554ff57466bc5fd5e055b470c7295989a645dd9132b49460b7a40e08"
+  },
+  "screenshots/rgb-00.png": {
+    "bytes": 85435,
+    "sha256": "bf9627f4a242484dd66130db4febc12a64f2570e8144d3ab8780a3e9589d4f94"
+  },
+  "screenshots/tsdf.png": {
+    "bytes": 158325,
+    "sha256": "ec38a62d58c4d0a24b606c007d1f4a3b4395b69266c0cb2008fc99dc8f6902bf"
+  }
+}

@@ -123,3 +123,15 @@ regressions passed. 43 CPU/API tests PASS. Evidence: research/experiments/LAB_00
 and lab-001/*.json. Task complete within owner acceptance allowing verified
 model blockers; optional LAB-002 remains blocked. Fetch latest task branch tip
 for final UI fixes and handoff; never use an earlier local conversation as state.
+
+## PRESENTATION-001 — 2026-12-07 Asia/Taipei
+
+Completed a15-slide English research progress presentation for Prof. Prasan Kumar
+Sahoo, student NGUYEN TRAN NGUYEN KHOI. Files: docs/presentation/progress-report/
+(PPTX,15-page PDF, speaker notes, actual application screenshots and figures).
+Microsoft PowerPoint automation duplicated the original ABC template slides;
+source POTX SHA unchanged, master/3layouts/media preserved. Actual clean-source
+LAB-001 metrics and visible geometry screenshots only; accuracy/dimensions remain
+unavailable. All15 slides rendered and individually inspected, no text overflow
+candidates. Reconstruction source/environments unchanged. See presentation README
+and docs/handoffs/PRESENTATION-001-windows-01.md. Branch docs/windows/progress-presentation.

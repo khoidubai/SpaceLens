@@ -20,6 +20,7 @@ task/branch; split independent work into separate IDs.
 | MULTIVIEW-002 | todo | unassigned | TBD | Owner capture with better overlapping views/reference/gravity; broader multi-view scenes, 3–4-view VRAM evidence and plane-support/parametric constraints survey before new implementation. |
 | LAB-001 | done | windows/codex | feat/windows/reconstruction-lab | Six models actually executed; two 52-run pilots (one clean published source), real OOM/retry/cancel/unload, raw/refined/TSDF, registry/datasets/dashboard/history/exports/browser QA, baseline regressions and 43 tests pass. Omega access and Loop incompatibility explicitly recorded; see LAB-001-windows-01.md. |
 | LAB-002 | blocked | project-owner / unassigned | TBD | Optional Omega access requires official grant; Loop needs an actually compatible approved backbone. Current wrappers/checkpoints are disabled with verified errors. Do not infer permission to accept license/access terms or replace baselines. |
+| PRESENTATION-001 | done | windows/codex | docs/windows/progress-presentation |15-slide ABC template PPTX,15-page PDF, speaker notes and actual screenshot/metric assets. All slides rendered/reviewed; original POTX unchanged. See presentation README and handoff. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external

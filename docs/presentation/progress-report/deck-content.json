@@ -1,0 +1,217 @@
+[
+  {
+    "title": "Low-Cost Mobile-Based\n3D Room Reconstruction and\nInteractive Interior Design",
+    "body": "NGUYEN TRAN NGUYEN KHOI\nSupervisor: Prof. Prasan Kumar Sahoo\nChang Gung University\nSpaceLens research progress, 7 December 2026",
+    "images": [],
+    "table": null,
+    "notes": "Introduce SpaceLens as a research implementation project. This update presents Phase 1 feasibility and tooling rather than a completed mobile product.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Project overview",
+    "body": "Smartphone RGB capture for indoor reconstruction\nCurrent result: a local reconstruction laboratory\nResearch goal: editable rooms and interior design\nRoom dimensions still require calibrated evidence",
+    "images": [],
+    "table": null,
+    "notes": "The long-term system should support architecture customization, interior design and immersive visualization. Current implementation estimates visible surfaces. A complete room and reliable dimensions remain research goals.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Development roadmap",
+    "body": "1  Room reconstruction \u2014 current phase\n2  Architecture and construction\n3  Interior design and decoration\n4  Immersive virtual experience\n5  Generative AI assistant",
+    "images": [],
+    "table": null,
+    "notes": "Phase 1 now includes real model inference and experimental tooling. Later phases remain planned. Geometry quality and reference evaluation must precede mobile and design features.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Phase 1 system architecture",
+    "body": "",
+    "images": [],
+    "table": null,
+    "notes": "FastAPI manages local datasets and sequential worker processes. Model-native adapters preserve predictions. CPU geometry processing exports PLY, GLB, depth, camera poses and partial room JSON. Three.js supports inspection. Metrics and manifests persist for repeatable evaluation.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Six models execute real inference",
+    "body": "Single image: MoGe-2\nSingle or multiple views: MapAnything Apache V1\nDA3 Small, Base and Large\nPi3X with the tested FP16 profile",
+    "images": [
+      "figures/model-status.png"
+    ],
+    "table": null,
+    "notes": "Each working entry has pinned official source and verified weights. MoGe independent images are never called fused multi-view. DA3 S/B/L have relative scale. Pi3X BF16 failed on this Windows profile. VGGT-Omega returned HTTP401 GatedRepo. LoopVGGT is an optimization whose official guard rejects the available MapAnything backbone. Large and Pi3X weights have noncommercial restrictions.",
+    "source": "https://github.com/microsoft/MoGe; https://github.com/facebookresearch/map-anything; https://github.com/ByteDance-Seed/Depth-Anything-3; https://github.com/yyfz/Pi3; https://github.com/facebookresearch/vggt-omega; https://github.com/Visionary-Laboratory/LoopVGGT"
+  },
+  {
+    "title": "Reconstruction Playground",
+    "body": "Select a scene and an explicit model configuration\nGenerate real geometry, inspect and export",
+    "images": [
+      "figures/playground-ui.png",
+      "figures/refined-detail.png"
+    ],
+    "table": null,
+    "notes": "The actual interface supports image inputs, model/checkpoint selection, precision, resolution, confidence settings and geometry options. The photograph and viewer evidence come from official demonstration images, not owner captures. The screenshot crop retains English interface controls.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "From RGB to visible 3D geometry",
+    "body": "",
+    "images": [
+      "screenshots/rgb-00.png",
+      "screenshots/depth-00.png",
+      "figures/points-detail.png",
+      "figures/raw_matched-detail.png"
+    ],
+    "table": null,
+    "notes": "The same official Desk view pair supplies the RGB, predicted depth and DA3-Base reconstruction. Depth previews use percentile normalization. The 3D artifacts remain partial and contain holes. These are actual saved outputs, not accuracy evidence.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Raw geometry, refinement and TSDF",
+    "body": "Confidence and outlier filtering preserve raw predictions\nTSDF fuses nearby predicted depth support",
+    "images": [
+      "figures/raw_matched-detail.png",
+      "figures/refined-detail.png",
+      "figures/tsdf-detail.png"
+    ],
+    "table": null,
+    "notes": "The raw and TSDF screenshots use the two-view DA3-Base clean pilot. The refined screenshot is the same pilot and view gauge. Geometry options include statistical/radius outliers, voxel downsampling, depth consistency, mesh discontinuity checks, components and simplification. TSDF interpolates near observed support. It does not measure hidden walls.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Automated sequential benchmarking",
+    "body": "Select models, scenes and identical ordered subsets\nSeparate cold starts, warmups and measured repeats\nPreserve failures, logs and intermediate results",
+    "images": [
+      "figures/benchmark-ui.png"
+    ],
+    "table": null,
+    "notes": "The captured configuration page belongs to the actual completed experiment. GPU workers run one model configuration at a time. CUDA OOM does not silently reduce settings. Cancellation, failed-only retry and allocator cleanup have actual execution evidence.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Measured performance on the RTX 4060",
+    "body": "",
+    "images": [],
+    "table": [
+      [
+        "Model",
+        "Inference s",
+        "Total s",
+        "VRAM GiB"
+      ],
+      [
+        "mapanything",
+        "0.082",
+        "1.539",
+        "3.17"
+      ],
+      [
+        "da3-small",
+        "0.041",
+        "0.805",
+        "0.27"
+      ],
+      [
+        "da3-base",
+        "0.051",
+        "0.812",
+        "0.84"
+      ],
+      [
+        "da3-large",
+        "0.097",
+        "0.863",
+        "2.37"
+      ],
+      [
+        "pi3x",
+        "0.158",
+        "1.517",
+        "5.68"
+      ]
+    ],
+    "notes": "Five joint two-view methods use the same official Desk pair, long edge280, three measured warm repeats after one cold warmup. Confidence quantile is0.2. Map/DA3 use BF16 and Pi3X usesFP16. GPU values are maximum PyTorch allocated peaks, not whole-system board memory. Total excludes process imports, queue and report/ZIP overhead. Different confidence distributions and scale prevent a geometry-quality ranking. MoGe has no joint two-view entry.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Model and output resource costs",
+    "body": "",
+    "images": [],
+    "table": [
+      [
+        "Model",
+        "Weights GiB",
+        "Output MiB",
+        "Triangles"
+      ],
+      [
+        "mapanything",
+        "2.10",
+        "12.78",
+        "19998"
+      ],
+      [
+        "da3-small",
+        "0.13",
+        "6.42",
+        "19998"
+      ],
+      [
+        "da3-base",
+        "0.50",
+        "6.48",
+        "19999"
+      ],
+      [
+        "da3-large",
+        "1.53",
+        "6.55",
+        "19999"
+      ],
+      [
+        "pi3x",
+        "5.07",
+        "11.83",
+        "19998"
+      ]
+    ],
+    "notes": "Weights use GiB and output uses MiB. Output includes saved run arrays, maps and geometry before retention, rather than GLB alone. Triangles describe the configured refined grid mesh. Counts cannot substitute for reconstruction accuracy. Energy samples include board background use, and monetary cost has no tariff/protocol, so no cost claim is made.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Experiments and outputs remain traceable",
+    "body": "52/52 GPU runs in the clean-source pilot\n13 warmups and 39 measured reconstructions\nCSV, Excel, JSON, GLB, PLY and experiment ZIP\nHistory survives server restarts",
+    "images": [
+      "figures/history-ui.png"
+    ],
+    "table": null,
+    "notes": "A second full pilot also passed52/52 runs. The clean-source run used commit2be8323 with dirtyfalse and file hashes. The whole ZIP is210804653bytes. Exports and all39 measured 3D output sets passed E2E. Dataset manifests preserve order and SHA identities without duplicating images. The API/CPU suite has43 passing tests.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Current reconstruction limitations",
+    "body": "Visible geometry remains incomplete and fragmented\nDA3 has relative scale\nOther scales require physical calibration\nNo ground truth accuracy or complete room dimensions\nOnly the recorded 1\u20132 view profiles are measured",
+    "images": [
+      "figures/tsdf-detail.png"
+    ],
+    "table": null,
+    "notes": "The official examples do not establish real-room generalization. Plane candidates are not verified wall/floor/ceiling labels. Unknown dimensions remain null. Omega access and Loop compatibility remain blocked. Higher resolutions and4\u201332views need measured memory tests. No mobile, Unity or iPhone result is claimed.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Next steps and supervisor discussion",
+    "body": "Collect overlapping real room images and references\nEvaluate scale, coverage and geometry quality\nSelect models using measured accuracy and resource limits\nResearch editable parametric room constraints\nThen validate Unity import and mobile deployment",
+    "images": [],
+    "table": null,
+    "notes": "Propose the next milestone: a small owner-captured indoor evaluation set with independently measured dimensions or reference geometry and documented alignment. Discuss evaluation criteria before selecting a preferred model. Defer unseen geometry completion and mobile features until evidence supports the room representation.",
+    "source": "SpaceLens LAB-001 report and clean-source-pilot.json"
+  },
+  {
+    "title": "Appendix: latency and memory",
+    "body": "",
+    "images": [
+      "figures/performance.png"
+    ],
+    "notes": "Same two-view experiment as slide10. Bars show inference means with sample standard deviation over three warm repeats. Peak GPU allocated memory uses the maximum of these repeats. This chart compares observed compute behavior only. Different precision and relative scale prevent accuracy ranking.",
+    "source": "research/experiments/lab-001/clean-source-pilot.json"
+  }
+]

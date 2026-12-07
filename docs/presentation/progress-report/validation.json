@@ -1,0 +1,19 @@
+{
+  "overflow_candidates": [],
+  "original_unchanged": true,
+  "original_template_sha256": "4AA4895F215D79959D3F22B42E5044E7908716C8388F53F5E8FFE4E19E40D105",
+  "slides": 15,
+  "notes_verified": 15,
+  "all_original_media_retained_by_sha256": true,
+  "master_counts": [
+    1,
+    1
+  ],
+  "layout_counts": [
+    3,
+    3
+  ],
+  "visual_review": "All15 slides rendered and individually inspected. Final cover inspected after restoring inherited28pt subtitle. No overflow candidates.",
+  "package_crc": "pass",
+  "pdf_page_count": 15
+}
