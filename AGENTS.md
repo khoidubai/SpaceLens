@@ -58,6 +58,13 @@ accuracy requires a documented reference/alignment protocol. GPU work is sequent
 
 ## Shared working rules
 
+The owner authorizes PHASE1A-001 (2026-12-13): a Three.js manual rectangular
+room editor with user-entered dimensions, door/window openings and columns,
+CRUD, orbit/zoom/pan and editable JSON/GLB exports. Preserve existing AI
+reconstruction/Lab pipelines for Phase1B. Manual geometry is user-defined,
+never observed reconstruction or calibrated measurement. Reference photos do
+not automatically determine dimensions or structure in1A. No mobile deployment.
+
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
   Machine labels describe execution capability, not separate long-lived forks.
 - Never work directly on `main` after bootstrap. Do not force-push a branch

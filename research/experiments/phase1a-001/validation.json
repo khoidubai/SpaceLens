@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "scope": "Actual browser-exported user-defined parametric fixture; no AI accuracy claim",
+  "room": {
+    "name": "Phase 1A QA \u00b7 manual fixture",
+    "width": 5,
+    "length": 4,
+    "height": 3,
+    "wall_thickness": 0.15
+  },
+  "element_count": 5,
+  "reference_count": 2,
+  "glb_world_bounds": [
+    [
+      -0.16000000089406968,
+      -0.15000000298023225,
+      -0.16999999880790712
+    ],
+    [
+      5.16000000089407,
+      3.1500000029802324,
+      4.169999998807907
+    ]
+  ],
+  "mesh_nodes": 37,
+  "wall_panel_counts": {
+    "front": 4,
+    "back": 4,
+    "left": 3,
+    "right": 3
+  },
+  "structural_counts": {
+    "floor": 1,
+    "ceiling": 1,
+    "columns": 1
+  },
+  "files": {
+    "room.json": {
+      "bytes": 2231,
+      "sha256": "6e3c2f1c896bb3537dc2896734a42f494a9a40e8ee205607568498195e772d91"
+    },
+    "room.glb": {
+      "bytes": 72172,
+      "sha256": "b2fc5ea995464f9c4dbe5b90bb5d53cb77d73e0d66c811edf87cbd05225ceb7e"
+    }
+  },
+  "task_id": "PHASE1A-001",
+  "date": "2026-12-13 Asia/Taipei",
+  "base_commit": "da8bc5d270f29e4512e7866741dc7403e09c4a30",
+  "source_state": "Implementation working-tree functional checks, not an AI benchmark",
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.12.10",
+    "node": "v24.24.0",
+    "three": "0.180.0 (MIT)"
+  },
+  "tests": {
+    "python_cpu_api": 45,
+    "node_parametric_contract": 8,
+    "doctor": "pass",
+    "javascript_syntax": "pass",
+    "repo_guard": "pass",
+    "whitespace": "pass"
+  },
+  "canonical_export_independent_of_viewer_visibility": true,
+  "browser_checks": [
+    "Blank dimensions; user-defined rectangular room creation",
+    "Door/window/column add, edit, delete and undo; openings on all four walls",
+    "Actual canvas click selects column",
+    "Invalid column/overlap/resize rejected without changing applied JSON",
+    "Mouse orbit, wheel zoom, keyboard pan, presets and exact reset",
+    "Actual file chooser reference photos: 2 official Desk images hashed and decoded",
+    "EN/VI switch; reload restores dimensions/elements/metadata, not photo pixels",
+    "Actual downloaded JSON reopened after room width change; editable dimensions restored",
+    "Legacy-schema invalid JSON import rejected; existing JSON unchanged",
+    "Actual JSON/GLB browser downloads; independent geometry/schema verification",
+    "Viewer cutaway/ceiling toggled: exported GLB byte-for-byte identical",
+    "Retained reconstruction demo rendered existing saved actual mesh; no error"
+  ],
+  "not_run": [
+    "New GPU model inference (not needed for manual editor)",
+    "macOS/iOS/Unity deployment",
+    "Automatic photo-derived structure/dimensions or accuracy",
+    "Nonrectangular room layouts"
+  ],
+  "source_sha256": {
+    "services/api/visual_demo/static/room-editor/index.html": "4bc1db1c79961781f62b3c9b035fe971cf7a35d1e7726ffe463d2a265494d14e",
+    "services/api/visual_demo/static/room-editor/app.js": "415d45570f6dec8c4f0241852d2c0c61618345261ccfa51d96d83faa79fabc99",
+    "services/api/visual_demo/static/room-editor/model.mjs": "073e86c711b8f6f588ca34cae9b7dde30c3114505264a9dcb7088e9ae8b6d4b6",
+    "services/api/visual_demo/static/room-editor/scene.js": "baeba8775b52aa7e022ba84536891e7263ba4ec398cec66967e0fcfb43614937",
+    "services/api/visual_demo/static/room-editor/strings.js": "08a6016947a0d10823efbce1a090f30982521925985bdf12cee3bbd0086c0b36",
+    "services/api/visual_demo/static/room-editor/style.css": "748a4c3bd3066dc5e7883d8ecc2eb478b383519447dedf4f3d7f0fa468717bea",
+    "packages/contracts/parametric-room.schema.json": "00642a83378cf91ae1b254500e627c5e346243b580465faec3b7889c5cc8ec3b",
+    "services/api/visual_demo/frontend-dependencies.json": "9c138961afc4f40b359272e92de3f7d9b18c426e9bea9d0fc59ebbd49f707fe3"
+  },
+  "final_reference_signature_validation": "pass: actual official JPEG byte signatures, image decode, hash and previews"
+}

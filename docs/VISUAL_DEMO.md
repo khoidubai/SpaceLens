@@ -1,5 +1,11 @@
 # Phase 1 Visual Demo — local FastAPI and Three.js
 
+As of PHASE1A-001, `/` opens the manual parametric room editor described in
+[Phase1A](PHASE1A.md). This retained real reconstruction demo is at
+**http://127.0.0.1:8765/reconstruction**; its APIs/worker profiles and `/lab`
+remain available for1B. Historical root-page references below describe the
+earlier demo placement; use `/reconstruction` for those instructions now.
+
 The executed extension now includes **Quick Scan (MoGe-2)** and **Multi-View Scan
 (MapAnything Apache V1)**, named test cases, multiple-image upload, per-view depth,
 camera poses, failure history and measured comparisons. See [multi-view setup](MULTIVIEW.md),

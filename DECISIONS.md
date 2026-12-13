@@ -143,3 +143,25 @@ decisions require evidence from the technical survey and owner acceptance.
   native registry precision/confidence0/20k target. Advanced settings stay `/lab`.
   EN/VI localization operates on UI text only; raw JSON stays reproducible.
 - Evidence: DEMO-002 handoff and actual GPU/browser/export validation.
+
+## ADR-0010 — Owner-authorized manual parametric Phase1A
+
+- Date: 2026-12-13 Asia/Taipei. Status: accepted, implemented and validated.
+- Context: owner/professor revised milestones: first create an editable empty
+  room from supplied measurements; automatic photo-derived proposals follow.
+- Decision: reuse pinned Three.js, introduce a separate manual parametric room
+  document/editor at `/`, preserve prior demo at `/reconstruction` and Lab/APIs.
+  Interior meter dimensions and explicit rectangular/user-defined provenance;
+  manual door/window openings and columns. JSON is editable source, GLB derived.
+- Geometry: partition/merge wall panels around rectangular openings, with wall
+  thickness/reveals/corner fills; no runtime CSG or painted-on openings. Viewer
+  cutaway/helpers are not exported. Bounds/overlaps validated transactionally.
+- Consequences: no automatic measurements from photos in1A; reference images
+  are local-only, metadata-only in JSON. No repurposing the observed partial-room
+  schema as calibrated complete geometry. No new model/environment or Unity SDK.
+  Isolated source worktree can reuse explicit data root without moving weights;
+  only one inference service may own a given data root at a time.
+- Evidence:45 Python/8 Node tests, real browser CRUD/import/export and independent
+  exported geometry validation. See PHASE1A-001 handoff and small validation report.
+- Revisit: Phase1B proposal conversion with reference/scale evidence, nonrectangular
+  layouts, persistence beyond a browser draft, or approved Unity/mobile work.

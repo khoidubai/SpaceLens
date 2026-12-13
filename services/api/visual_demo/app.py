@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from functools import lru_cache
 import json
+import mimetypes
 import os
 from pathlib import Path
 import subprocess
@@ -91,6 +92,7 @@ def gpu_info():
 
 
 def create_app(root=None):
+    mimetypes.add_type('application/javascript', '.mjs')
     root = Path(root or ROOT)
     store = Store(root)
     runner = JobRunner(store)
@@ -123,7 +125,12 @@ def create_app(root=None):
         return response
 
     @app.get("/")
+    @app.get("/room-editor")
     def index():
+        return FileResponse(STATIC / "room-editor/index.html")
+
+    @app.get("/reconstruction")
+    def reconstruction():
         return FileResponse(STATIC / "index.html")
 
     @app.get("/api/health")
@@ -294,7 +301,9 @@ def create_app(root=None):
             raise HTTPException(404, "Artifact not found")
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
-    vendor = root / ".cache/visual-demo/three"
+    vendor = ROOT / ".cache/visual-demo/three"
+    if not vendor.is_dir():
+        vendor = root / ".cache/visual-demo/three"
     if vendor.is_dir():
         app.mount("/vendor/three", StaticFiles(directory=vendor), name="three")
     from services.api.lab.routes import mount

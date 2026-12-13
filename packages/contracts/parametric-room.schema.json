@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacelens.local/contracts/parametric-room/1.0",
+  "title": "SpaceLens Phase 1A user-defined parametric room",
+  "description": "Separate from the observed/partial reconstruction room.schema.json. Runtime validation also enforces containment, unique IDs, unique photos and non-overlapping openings/columns.",
+  "type": "object",
+  "required": ["schema_version", "units", "coordinate_system", "origin", "room", "elements", "reference_images", "provenance", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": {"const": "spacelens.parametric-room/1.0"},
+    "units": {"const": "m"},
+    "coordinate_system": {"const": "right-handed-y-up"},
+    "origin": {"const": "interior-front-left-floor"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "room": {
+      "type": "object",
+      "required": ["name", "width", "length", "height", "wall_thickness"],
+      "properties": {
+        "name": {"type": "string", "maxLength": 100},
+        "width": {"type": "number", "minimum": 0.5, "maximum": 50},
+        "length": {"type": "number", "minimum": 0.5, "maximum": 50},
+        "height": {"type": "number", "minimum": 0.5, "maximum": 10},
+        "wall_thickness": {"type": "number", "minimum": 0.05, "maximum": 0.5}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["mode", "dimensions_source", "shape", "observation_status"],
+      "properties": {
+        "mode": {"const": "manual_phase_1a"},
+        "dimensions_source": {"const": "user_defined"},
+        "shape": {"const": "rectangular_assumption"},
+        "observation_status": {"const": "not_verified_from_images"}
+      }
+    },
+    "elements": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/element"}},
+    "reference_images": {
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object", "required": ["name", "sha256", "mime_type", "size_bytes"],
+        "properties": {
+          "name": {"type": "string", "maxLength": 255},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "mime_type": {"enum": ["image/jpeg", "image/png"]},
+          "size_bytes": {"type": "integer", "minimum": 1, "maximum": 20971520}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "element": {
+      "type": "object", "required": ["id", "type", "label", "source", "width", "height"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,80}$"},
+        "type": {"enum": ["door", "window", "column"]},
+        "label": {"type": "string", "maxLength": 80},
+        "source": {"const": "user_defined"},
+        "width": {"type": "number", "minimum": 0.1, "maximum": 50},
+        "height": {"type": "number", "minimum": 0.1, "maximum": 10}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"enum": ["door", "window"]}}},
+          "then": {
+            "required": ["wall", "offset"],
+            "properties": {
+              "wall": {"enum": ["front", "back", "left", "right"]},
+              "offset": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "window"}}},
+          "then": {"required": ["sill"], "properties": {"sill": {"type": "number", "minimum": 0}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "column"}}},
+          "then": {
+            "required": ["depth", "position"],
+            "properties": {
+              "depth": {"type": "number", "minimum": 0.1, "maximum": 50},
+              "position": {
+                "type": "object", "required": ["x", "z"],
+                "properties": {"x": {"type": "number", "minimum": 0}, "z": {"type": "number", "minimum": 0}}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

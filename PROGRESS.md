@@ -1,6 +1,35 @@
 # Progress
 
-## Current state — 2026-12-07 (Asia/Taipei)
+## Current state — 2026-12-13 (Asia/Taipei)
+
+PHASE1A-001 complete: Three.js manual room editor is the main page. Interior
+dimensions/thickness, door/window openings and rectangular columns support
+add/edit/delete, bounds/overlap rejection, selection and Undo/Redo. Interactive
+camera presets/orbit/zoom/pan/reset, cutaway and ceiling visibility work. JSON
+save/import, local autosave and canonical GLB export preserve user-defined
+provenance. Optional actual reference photos stay local; no inference occurs.
+Prior AI demo remains `/reconstruction`, Lab `/lab`, original adapters/runtimes
+untouched for1B. No Unity/mobile deployment or automatic room extraction.
+
+Validation:45 CPU/API +8 Node tests, syntax/doctor/repository/whitespace guards
+PASS. Browser creation, CRUD, click selection, invalid edits/overlap/resize,
+invalid/legacy JSON rejection, JSON reopen, reload persistence, photos/EN-VI and
+downloads PASS. Final downloaded JSON/GLB independently verified:5×4×3m manual
+fixture,5 components,2 reference metadata records; openings on all four walls,
+complete floor/ceiling, exact column bounds, source metadata and no viewer
+helpers. These are functional fixture checks, not AI accuracy measurements.
+Initial Windows `.mjs` MIME issue and camera damping reset corrected; exporter
+asset list fixed to actual pinned r180 module, no new runtime dependency.
+
+Source in isolated feat/windows/phase1a-room-editor worktree, preserving original
+checkout's modified PPTX. Local server8765 uses original data root and new static
+code. Browser/binaries remain local; checksummed small report committed. See
+docs/PHASE1A.md and PHASE1A-001-windows-01.md for exact commands/resume steps.
+Next: Phase1B survey/conversion of actual reconstruction into editable structure
+with explicit observed/inferred/user-defined provenance; owner references still
+needed before accuracy/calibrated dimensions. Mac/mobile not tested here.
+
+## Completed demo state — 2026-12-07 (Asia/Taipei)
 
 DEMO-002: main `/` now selects compatible installed models for Quick/Multi,
 with persistent English/Vietnamese header toggle. Original baseline workers

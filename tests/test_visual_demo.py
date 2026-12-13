@@ -31,12 +31,23 @@ class VisualDemoTests(unittest.TestCase):
         self.temp.cleanup()
 
     def test_real_frontend_serves_without_external_cdn(self):
-        response = self.client.get("/")
+        response = self.client.get("/reconstruction")
         self.assertEqual(response.status_code, 200)
         self.assertIn("Generate 3D Room", response.text)
         self.assertIn("/vendor/three/", response.text)
         self.assertNotIn("cdn.jsdelivr", response.text)
         self.assertEqual(self.client.get("/static/app.js").status_code, 200)
+
+    def test_manual_room_editor_is_separate_from_reconstruction(self):
+        for url in ['/', '/room-editor']:
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 200)
+            self.assertIn('room-editor/app.js', response.text)
+            self.assertIn('/reconstruction', response.text)
+            self.assertIn('/vendor/three/', response.text)
+        model = self.client.get('/static/room-editor/model.mjs')
+        self.assertEqual(model.status_code, 200)
+        self.assertIn('javascript', model.headers['content-type'])
 
     def test_unsupported_and_corrupt_uploads_rejected(self):
         self.assertEqual(self.client.post("/api/uploads", files={"file": ("bad.exe", b"invalid")}).status_code, 415)

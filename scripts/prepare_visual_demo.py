@@ -12,6 +12,7 @@ VERSION = "0.180.0"
 FILES = ["build/three.module.js", "build/three.core.js", "examples/jsm/controls/OrbitControls.js",
          "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/loaders/PLYLoader.js",
          "examples/jsm/utils/BufferGeometryUtils.js", "LICENSE"]
+FILES += ["examples/jsm/exporters/GLTFExporter.js"]
 
 
 def main():

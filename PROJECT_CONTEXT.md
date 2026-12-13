@@ -2,8 +2,9 @@
 
 - Name: **SpaceLens — Low-Cost Mobile-Based 3D Room Reconstruction and Interactive
   Interior Design**.
-- Phase: Phase 1 MoGe-2 baseline executed and tested (ADR-0004/0005);
-  broader mobile/system survey remains pending.
+- Phase: Phase1A manual parametric room editor implemented (ADR-0010).
+  Earlier MoGe-2/multi-model reconstruction is retained for1B; broader mobile/
+  system survey remains pending.
 - Goal: research a mobile capture, 3D reconstruction and interactive interior
   design workflow, with reproducible evaluation and a usable mobile client.
 - Windows responsibilities: GPU computing, training, computer vision,
@@ -151,3 +152,34 @@ Main-page localization is client-side, persisted locally, and excludes raw
 JSON. Real DA3 Base two-view button generation and Pi3X one-view API/export
 passed; original MoGe/MapAnything upload-to-export regression passed. 44 tests
 PASS. See DEMO-002-windows-01.md and research/experiments/demo-002/validation.json.
+
+## PHASE1A-001 — Current phase, 2026-12-13 Asia/Taipei
+
+Owner explicitly approved the revised phase split and Three.js implementation.
+Main `/` (alias `/room-editor`) now provides manual rectangular room dimensions,
+door/window openings, column CRUD, 3D selection/orbit/zoom/pan/presets/cutaway,
+Undo/Redo, JSON import/download, GLB export and browser draft persistence.
+Dimensions are interior meters, origin front-left floor,+Y up,+X right,+Z back.
+All structure is user-defined, not photo-derived or calibrated. Optional local
+reference images retain hashes/metadata only in saved JSON; pixels require
+reattachment after reload. EN/VI is preserved.
+
+New contract: packages/contracts/parametric-room.schema.json,
+`spacelens.parametric-room/1.0`, deliberately separate from the existing observed
+partial-room schema. JSON is editable source; GLB is derived complete manual
+geometry, independent of viewer cutaway. Invalid out-of-bounds/overlapping edits
+are rejected without changing the applied document. See docs/PHASE1A.md.
+
+Original demo moved to `/reconstruction`; Lab and original APIs/ML pipelines/
+weights/environments are unchanged. The new editor is CPU/browser-driven and
+does not invoke inference. Optional launcher `--data-root` supports an isolated
+source worktree reusing local runtimes/data; prepared static assets remain in
+the source worktree. Never run two inference servers against the same data root.
+
+Branch feat/windows/phase1a-room-editor, base da8bc5d; isolated worktree preserves
+owner's existing PPTX edits. 45 CPU/API and8 Node contract tests PASS; actual
+browser CRUD/selection/camera/persistence/reference/import/export checks PASS.
+Final exported five-component fixture has verified openings on all four walls,
+floor/ceiling/column dimensions and manual metadata. No new photo-derived
+accuracy or inference performance claim. Handoff PHASE1A-001-windows-01.md and
+research/experiments/phase1a-001/validation.json are the resume source.

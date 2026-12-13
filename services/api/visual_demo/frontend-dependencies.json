@@ -33,6 +33,10 @@
     {
       "file": "LICENSE",
       "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "file": "examples/jsm/exporters/GLTFExporter.js",
+      "sha256": "e7c29444454eb321b39e4c8b3062944f4fd5299a0e7483e9cb8c0594cdec829f"
     }
   ],
   "runtime": "local same-origin assets, no CDN requests"

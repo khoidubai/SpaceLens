@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceLens · Phase 1A Room Editor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%236b55df'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/room-editor/style.css?v=1">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+  <script type="module" src="/static/room-editor/app.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">◈ <strong>SpaceLens</strong><span>ROOM STUDIO</span></a>
+    <nav><span class="active" data-i18n="phase1a">1A · Room Editor</span><a href="/reconstruction" data-i18n="phase1b">1B · Reconstruction ↗</a></nav>
+    <button id="language" class="quiet" type="button">English</button>
+  </header>
+  <main>
+    <section class="page-heading"><div><p class="eyebrow">PHASE 1A · PARAMETRIC ROOM</p><h1 data-i18n="title">Dựng không gian của bạn.</h1><p class="subtitle" data-i18n="subtitle">Tạo phòng trống từ số đo của bạn. Thêm cửa, cửa sổ và cột, rồi khám phá từ mọi góc nhìn.</p></div>
+      <div class="exports"><label class="button quiet" role="button" tabindex="0" for="open-json" data-i18n="open_json">Mở JSON</label><input id="open-json" type="file" accept=".json,application/json" hidden>
+        <button id="save-json" class="quiet" disabled data-i18n="save_json">Lưu room.json</button><button id="save-glb" class="primary" disabled data-i18n="save_glb">Xuất GLB ↗</button></div></section>
+    <div id="error" role="alert" hidden></div><div id="notice" role="status" aria-live="polite"></div>
+    <div class="workspace">
+      <aside>
+        <section class="card"><div class="section-head"><h2 data-i18n="dimensions">Kích thước phòng</h2><span class="badge">m</span></div>
+          <form id="room-form">
+            <label><span data-i18n="room_name">Tên phòng</span><input id="room-name" maxlength="100" placeholder="My room" autocomplete="off"></label>
+            <div class="fields"><label><span data-i18n="width">Rộng (m)</span><input id="width" name="width" type="number" min="0.5" max="50" step="any" required placeholder="—"></label><label><span data-i18n="length">Dài (m)</span><input id="length" name="length" type="number" min="0.5" max="50" step="any" required placeholder="—"></label>
+              <label><span data-i18n="height">Cao (m)</span><input id="height" name="height" type="number" min="0.5" max="10" step="any" required placeholder="—"></label><label><span data-i18n="thickness">Dày tường (m)</span><input id="wall-thickness" type="number" min="0.05" max="0.5" step="any" required value="0.15"></label></div>
+            <p class="hint" data-i18n="dimension_hint">Kích thước lòng trong. Phòng hình chữ nhật theo khai báo của bạn; không suy ra từ ảnh.</p><button id="apply-room" class="primary full" data-i18n="create_room">Tạo phòng 3D</button><button id="cancel-room" type="button" class="quiet full" hidden data-i18n="cancel">Hủy sửa</button>
+          </form>
+        </section>
+        <section class="card"><div class="section-head"><h2 data-i18n="structure">Cấu trúc kiến trúc</h2><span id="element-count" class="badge">0</span></div>
+          <div class="add-buttons"><button data-add="door" disabled data-i18n="add_door">+ Cửa</button><button data-add="window" disabled data-i18n="add_window">+ Cửa sổ</button><button data-add="column" disabled data-i18n="add_column">+ Cột</button></div>
+          <p class="hint" data-i18n="element_hint">Chọn thành phần trong danh sách hoặc khung 3D để sửa. Mọi số đo dùng mét.</p><div id="elements" class="element-list"></div>
+          <form id="element-form" hidden>
+            <div class="section-head"><h3 id="element-heading"></h3><span id="draft-badge" class="badge" data-i18n="draft">Chưa áp dụng</span></div>
+            <label><span data-i18n="label">Tên thành phần</span><input id="element-label" maxlength="80" autocomplete="off"></label>
+            <div id="opening-fields"><label><span data-i18n="wall">Tường chứa</span><select id="element-wall"><option value="front" data-i18n="front_wall">Trước · Z = 0</option><option value="back" data-i18n="back_wall">Sau · Z = chiều dài</option><option value="left" data-i18n="left_wall">Trái · X = 0</option><option value="right" data-i18n="right_wall">Phải · X = chiều rộng</option></select></label>
+              <label><span data-i18n="offset">Vị trí dọc tường (m)</span><input id="element-offset" type="number" min="0" step="any"></label><p id="offset-hint" class="hint"></p></div>
+            <div class="fields"><label><span data-i18n="width">Rộng (m)</span><input id="element-width" type="number" min="0.1" step="any" required></label><label><span data-i18n="height">Cao (m)</span><input id="element-height" type="number" min="0.1" step="any" required></label>
+              <label id="sill-field"><span data-i18n="sill">Độ cao bệ cửa sổ (m)</span><input id="element-sill" type="number" min="0" step="any"></label><label id="depth-field"><span data-i18n="depth">Chiều sâu (m)</span><input id="element-depth" type="number" min="0.1" step="any"></label></div>
+            <div id="position-fields" class="fields"><label><span data-i18n="position_x">X từ tường trái (m)</span><input id="element-x" type="number" min="0" step="any"></label><label><span data-i18n="position_z">Z từ tường trước (m)</span><input id="element-z" type="number" min="0" step="any"></label></div>
+            <div class="form-actions"><button class="primary" id="apply-element" data-i18n="apply_element">Áp dụng</button><button type="button" class="quiet" id="cancel-element" data-i18n="cancel">Hủy sửa</button><button type="button" class="danger" id="delete-element" data-i18n="delete">Xóa</button></div>
+          </form>
+        </section>
+        <section class="card"><div class="section-head"><h2 data-i18n="references">Ảnh tham chiếu</h2><span class="badge" data-i18n="optional">Tùy chọn</span></div><p class="hint" data-i18n="reference_hint">Chọn ảnh chụp điện thoại hoặc upload nhiều góc để đối chiếu. 1A chưa phân tích ảnh tự động. Tối đa 12 JPEG/PNG, 20 MiB mỗi ảnh.</p>
+          <label for="photos" class="upload button" role="button" tabindex="0" data-i18n="choose_photos">+ Chọn ảnh tham chiếu</label><input id="photos" type="file" multiple accept="image/jpeg,image/png" hidden><div id="photo-list"></div></section>
+      </aside>
+      <section class="visual-panel">
+        <div class="card viewer-card"><div class="viewer-toolbar"><div class="views"><button data-camera="iso" data-i18n="iso">Phối cảnh</button><button data-camera="top" data-i18n="top">Từ trên</button><button data-camera="front" data-i18n="front">Mặt trước</button><button data-camera="right" data-i18n="right">Bên phải</button></div>
+            <button class="quiet" id="reset-camera" data-i18n="reset">Reset camera</button></div>
+          <div id="viewer" data-state="empty"><div id="empty"><span>◈</span><h2 data-i18n="empty_title">Bắt đầu với kích thước phòng</h2><p data-i18n="empty_hint">Nhập chiều rộng, chiều dài và chiều cao, sau đó chọn Tạo phòng 3D.</p></div><div class="viewer-tag" data-i18n="user_defined">USER-DEFINED · MANUAL 1A</div><div class="axes">X <span data-i18n="axis_x">phải</span> · Y ↑ · Z <span data-i18n="axis_z">sau</span></div></div>
+          <div class="viewer-options"><label><input id="cutaway" type="checkbox" checked><span data-i18n="cutaway">Ẩn tường phía camera</span></label><label><input id="ceiling" type="checkbox"><span data-i18n="ceiling">Hiện trần</span></label><span data-i18n="controls">Kéo: xoay · Cuộn: zoom · Chuột phải: pan</span></div></div>
+        <div class="summary"><div><span data-i18n="floor_area">Diện tích sàn</span><strong id="floor-area">—</strong></div><div><span data-i18n="room_size">Rộng × Dài × Cao</span><strong id="room-size">—</strong></div><div><span data-i18n="components">Cửa / Cửa sổ / Cột</span><strong id="component-summary">—</strong></div></div>
+        <section class="card document-card"><div class="section-head"><div><h2 data-i18n="document_title">Phòng có thể chỉnh sửa</h2><p class="hint" data-i18n="document_hint">Thông số nguồn được giữ trong JSON, hình học được xuất sang GLB.</p></div><div class="history-buttons"><button class="quiet" id="undo" disabled data-i18n="undo">Hoàn tác</button><button class="quiet" id="redo" disabled data-i18n="redo">Làm lại</button></div></div>
+          <p id="save-state" class="hint"></p><p class="hint" data-i18n="export_hint">GLB luôn chứa đủ tường, sàn và trần; không xuất lưới nền, dấu chọn hoặc chế độ ẩn tường. JSON không nhúng ảnh.</p><details><summary data-i18n="inspect_json">Xem room.json</summary><pre id="room-json">{}</pre></details></section>
+      </section>
+    </div>
+    <footer><span data-i18n="footer">Phase 1A · Hình học do người dùng khai báo, chưa xác minh bằng ảnh hoặc đo kiểm. Pipeline AI cũ được giữ cho 1B.</span><a href="/lab">Reconstruction Laboratory ↗</a></footer>
+  </main>
+</body>
+</html>

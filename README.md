@@ -2,6 +2,20 @@
 
 **Low-Cost Mobile-Based 3D Room Reconstruction and Interactive Interior Design**
 
+## Phase 1A — Manual room editor
+
+The new main page [SpaceLens Room Studio](http://127.0.0.1:8765/) creates an
+editable rectangular room from user-entered dimensions. Add/edit/delete doors,
+windows and columns; orbit/zoom/pan; save/open room.json and export the actual
+GLB. Reference photos are optional and stay local. EN/VI and browser autosave
+are supported. These are user-defined parameters, not automatic measurements.
+See [setup, geometry contract and usage](docs/PHASE1A.md).
+
+The previous AI reconstruction demo is retained at
+[/reconstruction](http://127.0.0.1:8765/reconstruction), and the Laboratory stays
+at [/lab](http://127.0.0.1:8765/lab). Existing model pipelines/weights/environments
+are preserved for1B. The following baseline sections describe earlier work.
+
 Repository giữ infrastructure/shared memory và đã chạy thành công baseline Phase 1 theo
 yêu cầu mới: pretrained MoGe-2 cho ảnh RGB indoor, xuất geometry quan sát được,
 metadata và số đo thực nghiệm. Xem [hướng dẫn Phase 1](docs/PHASE1.md) và
