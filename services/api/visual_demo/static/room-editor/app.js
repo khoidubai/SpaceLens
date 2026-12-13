@@ -1,8 +1,12 @@
 import {createRoom, change, parseRoom, serialize, RoomError} from './model.mjs?v=1';
 import {RoomViewer} from './scene.js';
 import {strings} from './strings.js';
+import {storageForReview} from './transfer.mjs';
 
-const $ = id => document.getElementById(id), STORAGE = 'spacelens.phase1a.room.v1';
+const $ = id => document.getElementById(id);
+const requestedReview = new URLSearchParams(location.search).get('review');
+let STORAGE;
+try { STORAGE = storageForReview(requestedReview); } catch { STORAGE = 'spacelens.phase1b.invalid'; }
 let room = null, viewer, selected = null, draft = null, roomDirty = false, elementDirty = false, exporting = false;
 let language = 'vi', noticeKey = '', errorValue = null, autosaved = true;
 let undo = [], redo = []; const previews = new Map();
@@ -68,11 +72,18 @@ function languageUI() {
   if (draft) $('element-heading').textContent = `${t(room.elements.some(e => e.id === draft.id) ? 'edit_element' : 'new_element')} ${t(draft.type)}`;
   offsetHint(); listElements(); photoList(); availability(); error(errorValue);
   if (noticeKey) notify(noticeKey);
+  proposalOrigin();
+}
+function proposalOrigin() {
+  const source = room?.reconstruction_proposal;
+  $('proposal-origin').hidden = !source;
+  if (source) $('proposal-origin').textContent = t('proposal_note') + source.source_run_id;
 }
 function persist() {
   try { localStorage.setItem(STORAGE, serialize(room)); autosaved = true; } catch { autosaved = false; notify('storage'); }
 }
 function render(reset = false) {
+  proposalOrigin();
   const activePhotos = new Set(room?.reference_images.map(item => item.sha256) || []);
   for (const [hash, url] of previews) if (!activePhotos.has(hash)) { URL.revokeObjectURL(url); previews.delete(hash); }
   roomForm(); listElements(); photoList();
@@ -216,6 +227,23 @@ $('ceiling').onchange = () => { if (viewer) { viewer.ceiling = $('ceiling').chec
 languageUI();
 try { viewer = new RoomViewer($('viewer'), id => act(() => { needApplied(); const element = room.elements.find(e => e.id === id); if (element) edit(element); })); }
 catch { error(new RoomError('webgl')); }
-try { const stored = localStorage.getItem(STORAGE); if (stored) { room = parseRoom(stored); notify('restored'); } } catch (failure) { error(failure); }
-render(true);
+async function restore() {
+  $('apply-room').disabled = requestedReview !== null;
+  try {
+    if (requestedReview !== null) {
+      storageForReview(requestedReview);
+      const response = await fetch('/api/phase1b/reviews/' + requestedReview);
+      if (!response.ok) throw new RoomError('review_invalid');
+      const record = await response.json();
+      room = parseRoom(serialize(record.editor_document));
+    }
+    let stored = null;
+    try { stored = localStorage.getItem(STORAGE); } catch { notify('storage'); }
+    if (stored) { room = parseRoom(stored); notify('restored'); }
+    if (requestedReview !== null) persist();
+    $('apply-room').disabled = false;
+  } catch (failure) { error(requestedReview !== null ? new RoomError('review_invalid') : failure); }
+  render(true);
+}
+restore();
 window.addEventListener('beforeunload', event => { if (pending()) { event.preventDefault(); event.returnValue = ''; } });

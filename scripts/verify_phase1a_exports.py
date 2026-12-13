@@ -23,6 +23,8 @@ def verify(json_path, glb_path):
     source = next(n['extras'] for n in metadata['nodes'] if n.get('name') == 'SpaceLens_manual_room')
     assert source['room'] == document['room'] and source['elements'] == document['elements']
     assert source['provenance'] == document['provenance'] and source['units'] == 'm'
+    if document.get('reconstruction_proposal'):
+        assert source['reconstruction_proposal'] == document['reconstruction_proposal']
     scene = trimesh.load(glb_path, force='scene')
     r = document['room']; t = r['wall_thickness']
     panels = {wall: [] for wall in ['front', 'back', 'left', 'right']}

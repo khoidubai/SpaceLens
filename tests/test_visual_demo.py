@@ -54,6 +54,17 @@ class VisualDemoTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/uploads", files={"file": ("corrupt.jpg", b"invalid JPEG")}).status_code, 422)
         self.assertEqual(list((self.root / "data/visual-demo/uploads").glob("*")), [])
 
+    def test_phase1b_is_separate_and_requires_actual_completed_sources(self):
+        page = self.client.get('/phase1b')
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('/static/phase1b/app.js', page.text)
+        self.assertIn('target="_blank"', page.text)
+        self.assertEqual(self.client.get('/api/phase1b/proposals').json(), [])
+        self.assertEqual(self.client.post('/api/phase1b/proposals', json={'run_id': 'unknown'}).status_code, 404)
+        for url in ['/api/phase1b/reviews/unknown', '/api/phase1b/proposals/unknown']:
+            self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.post('/api/phase1b/jobs', json={'input_ids': []}).status_code, 422)
+
     def test_missing_weights_never_returns_a_mock_success(self):
         response = self.client.post("/api/jobs", json={"input_id": "official-houseindoor"})
         self.assertEqual(response.status_code, 503)

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRoom, validate, change, parseRoom, serialize, wallPanels} from '../services/api/visual_demo/static/room-editor/model.mjs';
+import {storageForReview, MANUAL_STORAGE} from '../services/api/visual_demo/static/room-editor/transfer.mjs';
 
 const room = () => createRoom({name: 'Protocol fixture', width: 5, length: 4, height: 3, wall_thickness: .15});
 const door = (extra = {}) => ({id: 'door-1', type: 'door', source: 'user_defined', label: 'Fixture door', wall: 'back', offset: .5, width: .9, height: 2.1, ...extra});
@@ -63,4 +64,18 @@ test('untrusted document provenance, duplicate IDs and references fail validatio
   assert.throws(() => change(room(), d => d.elements.push(door(), door())));
   assert.throws(() => change(room(), d => d.reference_images.push({name: 'bad.png'})));
   assert.throws(() => validate({schema_version: 'spacelens.parametric-room/1.0'}));
+});
+test('review transfers never share the manual 1A draft key', () => {
+  assert.equal(storageForReview(null), MANUAL_STORAGE);
+  const a = storageForReview('a'.repeat(32)), b = storageForReview('b'.repeat(32));
+  assert.notEqual(a, b); assert.notEqual(a, MANUAL_STORAGE);
+  assert.throws(() => storageForReview('../manual')); assert.throws(() => storageForReview(''));
+});
+test('editing a reviewed room retains original decisions and records user overrides', () => {
+  const document = room();
+  document.reconstruction_proposal = {dimension_decisions: {width: {value: 5, source: 'user_entered'}}, source_run_id: 'protocol-fixture'};
+  const edited = change(document, d => { d.room.width = 6; });
+  assert.equal(edited.reconstruction_proposal.dimension_decisions.width.value, 5);
+  assert.deepEqual(edited.reconstruction_proposal.editor_overrides.width, {value: 6, source: 'user_edited_in_1a'});
+  assert.equal(document.room.width, 5);
 });

@@ -65,6 +65,12 @@ reconstruction/Lab pipelines for Phase1B. Manual geometry is user-defined,
 never observed reconstruction or calibrated measurement. Reference photos do
 not automatically determine dimensions or structure in1A. No mobile deployment.
 
+The owner authorizes PHASE1B-001: a separate page/tab using existing real
+single/multi-image pipelines to propose visible room structure, retain unknown
+values and transfer an explicitly user-reviewed room into the 1A editor. Keep
+manual1A available alongside1B and never overwrite its draft on transfer. Preserve
+observed model predictions, inferred plane envelopes and user decisions distinctly.
+
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
   Machine labels describe execution capability, not separate long-lived forks.
 - Never work directly on `main` after bootstrap. Do not force-push a branch

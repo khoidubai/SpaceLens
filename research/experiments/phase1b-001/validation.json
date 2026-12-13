@@ -1,0 +1,320 @@
+{
+  "task_id": "PHASE1B-001",
+  "date": "2026-12-13 Asia/Taipei",
+  "status": "pass",
+  "base_commit": "a1ee823f2bf1cbccd5fb4124770d4d94ac31fc79",
+  "source_state": "Working-tree functional checks using preserved baseline workers; not a controlled benchmark or clean-source reproducibility claim",
+  "inputs": "Official paired Desk photographs; provenance in PHASE1_MULTIVIEW_001.md. No private owner capture or ground truth.",
+  "runs": [
+    {
+      "entry": "API E2E",
+      "run_id": "0a4aec6b95a64b8e9899e6a0535f391d",
+      "mode": "quick",
+      "proposal_id": "93e655660fb14386a77e1be40ed49000",
+      "review_id": "24c91689d93445da8f89499e268bfa01",
+      "planes": 1,
+      "inference_seconds": 0.9768900999915786,
+      "total_processing_seconds": 9.902348500007065,
+      "total_processing_scope": "Worker startup imports, real full pipeline, LOD, partial room estimation and ZIP preparation; excludes queue/upload and final report writing",
+      "gpu_peak_allocated_bytes": 1188314112,
+      "geometry": {
+        "valid_points": 437300,
+        "rejected_points": 5068,
+        "mesh_vertices": 108071,
+        "mesh_triangles": 209168,
+        "pointcloud_bytes": 6997043,
+        "glb_bytes": 4240164
+      },
+      "dimensions": {
+        "width": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "length": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "height": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        }
+      },
+      "source": {
+        "run_id": "0a4aec6b95a64b8e9899e6a0535f391d",
+        "mode": "quick",
+        "model_id": "moge2",
+        "scale": "learned_metric_uncalibrated",
+        "metric_accuracy_verified": false,
+        "raw_room_sha256": "00763d6852866489942472425577c88ca402ccf71cf8d09f14069088f977d02f",
+        "source_coordinate_system": {
+          "frame": "opencv_camera_right_handed",
+          "x": "right",
+          "y": "down",
+          "z": "forward",
+          "origin": "source_camera"
+        },
+        "viewer_transform": "CV_to_glTF_diag(1,-1,-1)",
+        "up_vector": null,
+        "up_source": "unknown_no_semantic_classification"
+      },
+      "source_unchanged": true
+    },
+    {
+      "entry": "API E2E",
+      "run_id": "fb0fc86625c2447fae98511fd4529e71",
+      "mode": "multi",
+      "proposal_id": "a35db7676a324982a3d277643bc516c9",
+      "review_id": "a7c269a149c047828e21cf6a288be3be",
+      "planes": 2,
+      "inference_seconds": 1.3751187000016216,
+      "total_processing_seconds": 29.757063400000334,
+      "total_processing_scope": "Real MapAnything, per-view geometry, pose exports, partial room and ZIP; excludes upload/queue",
+      "gpu_peak_allocated_bytes": 3741598720,
+      "geometry": {
+        "valid_points": 373002,
+        "mesh_vertices": 92909,
+        "mesh_triangles": 176850,
+        "glb_bytes": 3609748,
+        "pointcloud_bytes": 5968275
+      },
+      "dimensions": {
+        "width": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "length": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "height": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        }
+      },
+      "source": {
+        "run_id": "fb0fc86625c2447fae98511fd4529e71",
+        "mode": "multi",
+        "model_id": "mapanything",
+        "scale": "learned_metric_uncalibrated",
+        "metric_accuracy_verified": false,
+        "raw_room_sha256": "26811c498dc53ec8dd37fbc6ff76de1883d8881fa4c40819a11b48f9f9704b23",
+        "source_coordinate_system": {
+          "frame": "opencv_camera_right_handed",
+          "x": "right",
+          "y": "down",
+          "z": "forward",
+          "origin": "source_camera"
+        },
+        "viewer_transform": "CV_to_glTF_diag(1,-1,-1)",
+        "up_vector": null,
+        "up_source": "unknown_no_semantic_classification"
+      },
+      "source_unchanged": true
+    },
+    {
+      "entry": "Actual browser Generate button",
+      "run_id": "0488216acbed442b972f5f125e220d37",
+      "mode": "multi",
+      "proposal_id": "c7c080bcacf4499e84df991a0dff3596",
+      "planes": 2,
+      "inference_seconds": 1.0313011999824084,
+      "total_processing_seconds": 13.846505999972578,
+      "total_processing_scope": "Real MapAnything, per-view geometry, pose exports, partial room and ZIP; excludes upload/queue",
+      "gpu_peak_allocated_bytes": 3741598720,
+      "geometry": {
+        "valid_points": 373002,
+        "mesh_vertices": 92909,
+        "mesh_triangles": 176850,
+        "glb_bytes": 3609748,
+        "pointcloud_bytes": 5968275
+      },
+      "dimensions": {
+        "width": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "length": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "height": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        }
+      },
+      "source": {
+        "run_id": "0488216acbed442b972f5f125e220d37",
+        "mode": "multi",
+        "model_id": "mapanything",
+        "scale": "learned_metric_uncalibrated",
+        "metric_accuracy_verified": false,
+        "raw_room_sha256": "26811c498dc53ec8dd37fbc6ff76de1883d8881fa4c40819a11b48f9f9704b23",
+        "source_coordinate_system": {
+          "frame": "opencv_camera_right_handed",
+          "x": "right",
+          "y": "down",
+          "z": "forward",
+          "origin": "source_camera"
+        },
+        "viewer_transform": "CV_to_glTF_diag(1,-1,-1)",
+        "up_vector": null,
+        "up_source": "unknown_no_semantic_classification"
+      }
+    },
+    {
+      "entry": "Actual browser Generate button",
+      "run_id": "f5d9b4c5d02146ff8b5de58cf6db38f3",
+      "mode": "quick",
+      "proposal_id": "448da2f3222a44bd92072826955f60fd",
+      "planes": 1,
+      "inference_seconds": 0.5717436999839265,
+      "total_processing_seconds": 6.839081000012811,
+      "total_processing_scope": "Worker startup imports, real full pipeline, LOD, partial room estimation and ZIP preparation; excludes queue/upload and final report writing",
+      "gpu_peak_allocated_bytes": 1188314112,
+      "geometry": {
+        "valid_points": 437300,
+        "rejected_points": 5068,
+        "mesh_vertices": 108071,
+        "mesh_triangles": 209168,
+        "pointcloud_bytes": 6997043,
+        "glb_bytes": 4240164
+      },
+      "dimensions": {
+        "width": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "length": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        },
+        "height": {
+          "value": null,
+          "source": "unknown",
+          "reason": "Opposing room boundaries and reference scale are not verified"
+        }
+      },
+      "source": {
+        "run_id": "f5d9b4c5d02146ff8b5de58cf6db38f3",
+        "mode": "quick",
+        "model_id": "moge2",
+        "scale": "learned_metric_uncalibrated",
+        "metric_accuracy_verified": false,
+        "raw_room_sha256": "390a08b45e1b5b374d0e7335c5c1982df0e0cb9203f9548968483f069f1d7911",
+        "source_coordinate_system": {
+          "frame": "opencv_camera_right_handed",
+          "x": "right",
+          "y": "down",
+          "z": "forward",
+          "origin": "source_camera"
+        },
+        "viewer_transform": "CV_to_glTF_diag(1,-1,-1)",
+        "up_vector": null,
+        "up_source": "unknown_no_semantic_classification"
+      }
+    }
+  ],
+  "reviewed_export": {
+    "status": "pass",
+    "scope": "Actual browser-exported user-defined parametric fixture; no AI accuracy claim",
+    "room": {
+      "name": "Phase1B browser review \u00b7 entered test dimensions",
+      "width": 6.2,
+      "length": 5,
+      "height": 3,
+      "wall_thickness": 0.15
+    },
+    "element_count": 1,
+    "reference_count": 2,
+    "glb_world_bounds": [
+      [
+        -0.15000000298023225,
+        -0.15000000298023225,
+        -0.15000009536743164
+      ],
+      [
+        6.350000002980233,
+        3.1500000029802324,
+        5.16000000089407
+      ]
+    ],
+    "mesh_nodes": 15,
+    "wall_panel_counts": {
+      "front": 1,
+      "back": 3,
+      "left": 1,
+      "right": 1
+    },
+    "structural_counts": {
+      "floor": 1,
+      "ceiling": 1,
+      "columns": 0
+    },
+    "files": {
+      "room.json": {
+        "bytes": 9561,
+        "sha256": "00c7a466aaa611177d48ea37f8498c97809174bcd200966c27546fe73a82afde"
+      },
+      "room.glb": {
+        "bytes": 34488,
+        "sha256": "0080ade42f3ead2421102c058e1971fe7cf1dfe85ab639168716af000fb05297"
+      }
+    },
+    "review_id": "7443177d175645019d808b7002257251",
+    "proposal_id": "c7c080bcacf4499e84df991a0dff3596",
+    "source_run_id": "0488216acbed442b972f5f125e220d37",
+    "dimensions_note": "Test operator entered6x5x3m/thickness0.15m, then edited width to6.2m in1A. These are fixture inputs, not reconstruction estimates."
+  },
+  "tests": {
+    "python_cpu_api": 52,
+    "node_contract": 10,
+    "actual_gpu_runs": 4,
+    "doctor": "pass",
+    "javascript_syntax": "pass",
+    "duplicate_content_different_upload_ids_rejected": true
+  },
+  "browser_checks": [
+    "Existing manual1A tab left open with original undo/session state",
+    "Separate1B tab created and retained",
+    "Actual single-image file chooser/upload/generate and actual paired-case multi-view Generate",
+    "Actual RGB/depth, simplified GLB and373002-point PLY display; inferred plane outlines",
+    "Unknown dimensions/thickness blank; incomplete review rejected",
+    "Duplicate boundary role rejected; explicit user-assigned labels retained",
+    "User-entered review opens a separate1A editor copy through real new-tab link",
+    "Reviewed copy edits width/adds door; original decisions retained and overrides recorded",
+    "Actual JSON/GLB downloads validated including complete shell and source audit",
+    "Reviewed copy reload preserves edits",
+    "Original manual JSON unchanged; fresh manual tab also restores byte-identical JSON; no storage overwrite",
+    "History/reload, EN/VI and final proposal-source viewer marker verified; old geometry cleared during source changes",
+    "Final two tabs retained: original manual1A plus separate1B with unknown dimension fields"
+  ],
+  "not_claimed": [
+    "Ground-truth accuracy or calibrated complete dimensions",
+    "Automatic door/window/column detection or hidden structure",
+    "Spatial alignment of raw reconstruction to parametric editor",
+    "Mac/iOS/mobile/Unity deployment",
+    "Unlimited views or all-scene reconstruction reliability"
+  ],
+  "source_sha256": {
+    "services/api/visual_demo/proposals.py": "c9ba1a6df6bb59e9a684ce4a402a8b61af0f0a9c907cfd17eb5b3d3a8bb2fb40",
+    "services/api/visual_demo/static/phase1b/app.js": "1f883de1bc7bc80c938d07b3573cffb90af0287c6237ae9a2a8dc0d62102d79a",
+    "services/api/visual_demo/static/phase1b/viewer.js": "f59a7fdf6612a2e9a6781c311d82bc1eb7f265a0325cd36e07f03709dac8740b",
+    "services/api/visual_demo/static/phase1b/strings.js": "3f128f2ee112e63bb4ae5b23854320a3d5e9275975e922bc6f2119df441bf03e",
+    "services/api/visual_demo/static/room-editor/app.js": "4aada31a4a0d9d2676297f97932f7de74d3ccb6fa77c64cff068ee98ee31e2db",
+    "services/api/visual_demo/static/room-editor/model.mjs": "e40b5d59e2fb03d0a172545e709b7bc05d713e225b7d1d42e6e01c7c39082454",
+    "services/api/visual_demo/static/room-editor/scene.js": "7cebfbb1a53d0d81dfb7fb04a9853b7254cf41cc07369277a3afbca4b5618b27",
+    "services/api/visual_demo/static/room-editor/transfer.mjs": "cb7322c3f2151f410c13f427586c5088b792dce9df4004d85d0ccdc1a4b97159",
+    "packages/contracts/room-proposal.schema.json": "929191c04c57488ac33bc7b7c109d045766efbc2fbb6274d0a3ea7320a29f23e"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spacelens.local/contracts/room-proposal/1.0",
+  "title": "SpaceLens Phase1B unverified reconstruction evidence proposal",
+  "description": "Not a complete room or calibrated measurement. Complete room dimensions remain null until a separate explicit user review.",
+  "type": "object",
+  "required": ["schema_version", "id", "created_at", "source", "planes", "dimensions", "wall_thickness", "openings", "columns", "reference_images", "capabilities", "limitations"],
+  "properties": {
+    "schema_version": {"const": "spacelens.room-proposal/1.0"},
+    "id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source": {
+      "type": "object", "required": ["run_id", "model_id", "scale", "metric_accuracy_verified", "raw_room_sha256", "viewer_transform"],
+      "properties": {
+        "run_id": {"type": "string"}, "model_id": {"type": "string"}, "mode": {"enum": ["quick", "multi"]},
+        "scale": {"type": "string"}, "metric_accuracy_verified": {"const": false},
+        "raw_room_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Hash of parsed room evidence serialized by Python json.dumps(sort_keys=True), default ASCII/separators; not the source file byte hash."},
+        "viewer_transform": {"const": "CV_to_glTF_diag(1,-1,-1)"}
+      }
+    },
+    "dimensions": {
+      "type": "object", "required": ["width", "length", "height"],
+      "properties": {"width": {"$ref": "#/$defs/unknown"}, "length": {"$ref": "#/$defs/unknown"}, "height": {"$ref": "#/$defs/unknown"}}
+    },
+    "wall_thickness": {"$ref": "#/$defs/unknown"},
+    "planes": {
+      "type": "array", "items": {
+        "type": "object", "required": ["id", "geometric_category", "semantic_label_verified", "plane_equation_cv", "inferred_envelope_gltf", "support_source", "envelope_source"],
+        "properties": {
+          "id": {"type": "string"}, "geometric_category": {"type": "string"}, "semantic_label_verified": {"const": false},
+          "plane_equation_cv": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+          "inferred_envelope_gltf": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}},
+          "support_count": {"type": ["integer", "null"], "minimum": 0},
+          "support_source": {"const": "visible_model_predicted_points_not_sensor_measurements"},
+          "envelope_source": {"const": "inferred_convex_envelope_may_span_holes_not_observed_fill"}
+        }
+      }
+    },
+    "openings": {"const": []}, "columns": {"const": []},
+    "reference_images": {"type": "array", "maxItems": 12},
+    "capabilities": {
+      "type": "object", "required": ["automatic_room_dimensions_verified", "door_window_column_detection", "hidden_surface_completion"],
+      "properties": {"automatic_room_dimensions_verified": {"const": false}, "door_window_column_detection": {"const": false}, "hidden_surface_completion": {"const": false}}
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {"unknown": {"type": "object", "required": ["value", "source"], "properties": {"value": {"type": "null"}, "source": {"const": "unknown"}}}}
+}

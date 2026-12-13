@@ -77,6 +77,12 @@ export function createRoom(room) {
 }
 export function change(document, mutate) {
   const draft = structuredClone(document); mutate(draft); draft.updated_at = new Date().toISOString();
+  if (draft.reconstruction_proposal) {
+    for (const key of ['width', 'length', 'height', 'wall_thickness']) if (draft.room[key] !== document.room[key]) {
+      draft.reconstruction_proposal.editor_overrides ||= {};
+      draft.reconstruction_proposal.editor_overrides[key] = {value: draft.room[key], source: 'user_edited_in_1a'};
+    }
+  }
   return validate(draft); // Atomic: an invalid edit never mutates the current room.
 }
 export function parseRoom(text) {

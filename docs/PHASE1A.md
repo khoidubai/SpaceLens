@@ -121,6 +121,11 @@ executed results. No photo-derived accuracy, mobile or macOS runtime is claimed.
 
 ## Next phase
 
+PHASE1B-001 now implements a separate [image-proposal page](PHASE1B.md) at
+`/phase1b`. Manual1A remains available. Reviewed copies open with a review query
+and independent draft key; original manual drafts are never replaced. Optional
+source audit metadata persists in JSON/GLB and records later dimension overrides.
+
 Phase1B can propose structure/dimensions from the preserved reconstruction
 adapters, then ask for user correction. It must retain observed, inferred and
 user-defined provenance separately, require reference evidence for metric

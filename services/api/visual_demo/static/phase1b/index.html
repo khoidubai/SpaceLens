@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceLens · Phase 1B Image Proposals</title>
+  <link rel="stylesheet" href="/static/room-editor/style.css?v=1"><link rel="stylesheet" href="/static/phase1b/style.css?v=1">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+  <script type="module" src="/static/phase1b/app.js?v=1"></script>
+</head>
+<body>
+  <header><a class="brand" href="/">◈ <strong>SpaceLens</strong><span>ROOM STUDIO</span></a>
+    <nav><a href="/" target="_blank" rel="noopener" data-i18n="manual">1A · Editor thủ công ↗</a><span class="active" data-i18n="phase">1B · Đề xuất từ ảnh</span></nav>
+    <button id="language" class="quiet">English</button></header>
+  <main>
+    <section class="page-heading"><div><p class="eyebrow">PHASE 1B · IMAGE → PROPOSAL → REVIEW</p><h1 data-i18n="title">Từ ảnh đến đề xuất phòng.</h1><p class="subtitle" data-i18n="subtitle">Xem reconstruction thực tế, duyệt cấu trúc nhìn thấy và bổ sung phần chưa xác định. Editor 1A vẫn ở tab riêng.</p></div></section>
+    <div id="error" role="alert" hidden></div><div id="notice" role="status" aria-live="polite"></div>
+    <div class="workspace">
+      <aside>
+        <section class="card"><div class="section-head"><h2 data-i18n="inputs">Ảnh đầu vào</h2><span class="badge">1–4</span></div>
+          <label><span data-i18n="case">Bộ ảnh có sẵn</span><select id="case"><option value="" data-i18n="select_case">Chọn bộ ảnh…</option></select></label>
+          <label for="upload" class="button upload" role="button" tabindex="0" data-i18n="upload">+ Chọn ảnh điện thoại</label><input id="upload" type="file" accept="image/jpeg,image/png" multiple hidden>
+          <p class="hint" data-i18n="upload_hint">JPEG/PNG, tối đa 4 ảnh và 20 MiB mỗi ảnh. Nhiều ảnh cần là các góc khác nhau của cùng một phòng.</p>
+          <div id="input-gallery" class="gallery"></div><p id="pipeline" class="hint"></p>
+          <label class="check"><input type="checkbox" id="same-scene"><span data-i18n="same_scene">Các ảnh thuộc cùng một phòng</span></label>
+          <label class="check"><input type="checkbox" id="upright"><span data-i18n="upright">Giả định camera thẳng đứng (chưa có IMU)</span></label>
+          <button id="generate" class="primary full" disabled data-i18n="generate">Phân tích & đề xuất</button><p id="job-status" class="hint"></p>
+        </section>
+        <section class="card"><h2 data-i18n="saved">Kết quả đã chạy</h2><label><select id="runs"></select></label><button id="from-run" class="quiet full" data-i18n="from_run">Đề xuất từ kết quả này</button>
+          <h2 class="history-title" data-i18n="history">Lịch sử đề xuất</h2><label><select id="history"></select></label><button id="reload-history" class="quiet full" data-i18n="refresh">Làm mới lịch sử</button>
+          <p class="hint" data-i18n="history_hint">Mở lại không chạy inference. Ảnh và kết quả được lưu local.</p></section>
+        <section class="card"><h2 data-i18n="limits">Phạm vi đề xuất</h2><p class="hint" data-i18n="limits_hint">Mặt phẳng có thể là tường hoặc đồ vật. Chưa tự phát hiện cửa/cửa sổ/cột; bạn thêm chúng trong 1A. Không tự hoàn thiện phần bị khuất.</p>
+          <a href="/reconstruction" target="_blank" rel="noopener" data-i18n="advanced">Mở demo reconstruction cũ ↗</a></section>
+      </aside>
+      <section class="analysis-panel">
+        <section class="card viewer-card"><div class="viewer-toolbar"><h2 data-i18n="actual">Reconstruction thực tế</h2><div class="views"><button data-view="simplified_mesh" data-i18n="simplified">Mesh nhẹ</button><button data-view="full_mesh">Full mesh</button><button data-view="pointcloud">Point cloud</button></div><button id="reset" class="quiet">Reset camera</button></div>
+          <div id="raw-viewer" data-state="empty"></div><div class="viewer-options"><label><input id="outlines" type="checkbox" checked><span data-i18n="outlines">Viền mặt phẳng suy ra (không phải bề mặt quan sát đầy đủ)</span></label><span data-i18n="controls">Kéo: xoay · Cuộn: zoom · Chuột phải: pan</span></div></section>
+        <p id="metrics" class="hint"></p><p id="source-note" class="source-note" data-i18n="source_note">Geometry là dự đoán của model; độ chính xác kích thước chưa được xác minh.</p>
+        <section class="image-pair"><div class="card"><h2>RGB</h2><img id="rgb" alt="Original input RGB" hidden></div><div class="card"><h2>Depth</h2><img id="depth" alt="Actual inferred depth" hidden></div></section><div id="result-gallery" class="gallery"></div>
+        <section class="card" id="proposal-panel" hidden><div class="section-head"><h2 data-i18n="proposal">Cấu trúc đề xuất để duyệt</h2><button id="download-proposal" class="quiet" data-i18n="save_proposal">Lưu đề xuất JSON</button></div>
+          <div class="proposal-layout"><div><p class="hint" data-i18n="planes_hint">Chọn mặt phẳng trong danh sách để tô sáng viền. Nhãn hình học chưa xác minh. Bạn có thể gán vai trò hoặc bỏ qua từng mặt phẳng.</p><div id="planes"></div></div>
+            <form id="review-form"><h3 data-i18n="dimensions">Kích thước cần xác nhận</h3><p class="hint" data-i18n="dimensions_hint">Trống = chưa xác định. Nhập số đo của bạn. Chỉ dùng khoảng cách model khi bạn chấp nhận hai mặt phẳng là hai biên đối diện.</p>
+              <label><span data-i18n="name">Tên phòng</span><input id="room-name" maxlength="100"></label>
+              <div class="fields"><label><span data-i18n="width">Rộng (m)</span><input id="width" type="number" min="0.5" max="50" step="any" placeholder="Chưa xác định"><small id="width-source"></small><button type="button" data-estimate="width" class="quiet" hidden></button></label>
+                <label><span data-i18n="length">Dài (m)</span><input id="length" type="number" min="0.5" max="50" step="any" placeholder="Chưa xác định"><small id="length-source"></small><button type="button" data-estimate="length" class="quiet" hidden></button></label>
+                <label><span data-i18n="height">Cao (m)</span><input id="height" type="number" min="0.5" max="10" step="any" placeholder="Chưa xác định"><small id="height-source"></small><button type="button" data-estimate="height" class="quiet" hidden></button></label>
+                <label><span data-i18n="thickness">Dày tường (m)</span><input id="wall-thickness" type="number" min="0.05" max="0.5" step="any" placeholder="Chưa xác định"></label></div>
+              <div id="suggestion-notes" class="hint"></div>
+              <label class="check"><input id="accept-scale" type="checkbox"><span data-i18n="accept_scale">Nếu dùng gợi ý: tôi chấp nhận scale model chưa calibration</span></label>
+              <label class="check"><input id="confirm-shell" type="checkbox"><span data-i18n="confirm_shell">Tôi đã duyệt số đo và chấp nhận giả định phòng chữ nhật, gồm cả biên chưa quan sát</span></label>
+              <button class="primary full" id="prepare-editor" data-i18n="prepare">Lưu bản duyệt để mở trong 1A</button>
+              <p id="draft-status" class="hint"></p>
+              <a id="open-editor" class="button primary full" target="_blank" rel="noopener" hidden data-i18n="open_editor">Mở bản chỉnh sửa trong tab 1A mới ↗</a>
+              <button type="button" id="download-editor" class="quiet full" hidden data-i18n="save_editor">Tải room.json đã duyệt</button>
+              <p class="hint" data-i18n="isolated">Bản 1B có vùng lưu riêng. Tab và bản nháp 1A thủ công vẫn được giữ nguyên.</p>
+            </form></div>
+          <details><summary data-i18n="inspect">Xem bằng chứng / proposal.json</summary><pre id="proposal-json"></pre></details>
+        </section>
+      </section>
+    </div>
+    <footer><span data-i18n="footer">1B · Bằng chứng nhìn thấy → đề xuất chưa xác minh → người dùng duyệt. Không công bố accuracy khi chưa có ground truth.</span><a href="/" target="_blank" rel="noopener" data-i18n="manual">1A · Editor thủ công ↗</a><a href="/lab" target="_blank" rel="noopener">Laboratory ↗</a></footer>
+  </main>
+</body>
+</html>

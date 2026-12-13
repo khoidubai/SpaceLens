@@ -1,6 +1,8 @@
 export const strings = {
   vi: {
-    phase1a: '1A · Room Editor', phase1b: '1B · Reconstruction ↗', title: 'Dựng không gian của bạn.',
+    phase1a: '1A · Room Editor', phase1b: '1B · Đề xuất từ ảnh ↗', title: 'Dựng không gian của bạn.',
+    proposal_note: 'Bản chỉnh sửa từ 1B · Lưu riêng, không ghi đè phòng 1A thủ công. Phòng chữ nhật và các số đo đã được người dùng duyệt; chưa có căn chỉnh hình học với reconstruction gốc. Nguồn: ',
+    review_invalid: 'Không mở được bản duyệt 1B. Bản 1A thủ công được giữ nguyên.',
     subtitle: 'Tạo phòng trống từ số đo của bạn. Thêm cửa, cửa sổ và cột, rồi khám phá từ mọi góc nhìn.',
     open_json: 'Mở JSON', save_json: 'Lưu room.json', save_glb: 'Xuất GLB ↗', dimensions: 'Kích thước phòng',
     room_name: 'Tên phòng', width: 'Rộng (m)', length: 'Dài (m)', height: 'Cao (m)', thickness: 'Dày tường (m)',
@@ -36,7 +38,9 @@ export const strings = {
     glb_failed: 'Không xuất được GLB. Hãy lưu JSON và kiểm tra viewer.', saved_at: 'Cập nhật', new_element: 'Thêm', edit_element: 'Sửa'
   },
   en: {
-    phase1a: '1A · Room Editor', phase1b: '1B · Reconstruction ↗', title: 'Shape your space.',
+    phase1a: '1A · Room Editor', phase1b: '1B · Image proposals ↗', title: 'Shape your space.',
+    proposal_note: 'Reviewed 1B room · Separate draft; manual 1A is preserved. The rectangular shell and dimensions were approved by the user; alignment to the raw reconstruction is not established. Source: ',
+    review_invalid: 'Could not open the 1B review. Your manual 1A room is preserved.',
     subtitle: 'Create an empty room from your measurements. Add doors, windows and columns, then explore every angle.',
     open_json: 'Open JSON', save_json: 'Save room.json', save_glb: 'Export GLB ↗', dimensions: 'Room dimensions',
     room_name: 'Room name', width: 'Width (m)', length: 'Length (m)', height: 'Height (m)', thickness: 'Wall thickness (m)',

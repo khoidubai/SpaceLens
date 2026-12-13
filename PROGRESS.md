@@ -2,6 +2,33 @@
 
 ## Current state — 2026-12-13 (Asia/Taipei)
 
+PHASE1B-001 complete: separate `/phase1b` actual single/multi reconstruction,
+plane-candidate evidence, unknown-value review and isolated1A editor transfer.
+Manual1A remains at `/`; original tab/undo session and stored JSON unchanged,
+confirmed with a fresh manual page. Raw predictions, partial-room evidence,
+model workers/environments/checkpoints and old demo/Lab remain preserved.
+
+Actual official Desk tests: API Quick0.976890s inference/9.902349s worker total,
+peak1,188,314,112bytes; API Multi1.375119s/29.757063s, peak3,741,598,720bytes.
+Browser Quick upload0.571744s/6.839081s; browser Multi1.031301s/13.846506s.
+These are individual functional executions with differing warm/cold conditions,
+not a controlled ranking. Quick found1 plane candidate, Multi2; all complete
+dimensions/thickness remain unknown until review. No accuracy is fabricated.
+
+52 CPU/API and10 Node tests PASS; actual upload/generation/geometry/depth/history/
+EN-VI, missing-value/duplicate-role/duplicate-file rejection, separate-tab review,
+edit/reload and JSON/GLB lineage verification PASS. Browser entered test values
+6×5×3m/0.15m, changed width to6.2m and added one manual door. Independent export
+verification passed; these dimensions are operator inputs, not predicted values.
+Old geometry is cleared during source changes. Two phase tabs retained, server
+8765 running. See PHASE1B-001 handoff, docs/PHASE1B.md and tracked validation.
+
+Next: owner captures with orientation/reference evidence, stronger semantic plane
+validation and explicit source/editor alignment before automatic complete room
+claims. Automatic openings/columns, Mac/mobile/Unity remain unimplemented.
+
+## Completed Phase1A state — 2026-12-13
+
 PHASE1A-001 complete: Three.js manual room editor is the main page. Interior
 dimensions/thickness, door/window openings and rectangular columns support
 add/edit/delete, bounds/overlap rejection, selection and Undo/Redo. Interactive

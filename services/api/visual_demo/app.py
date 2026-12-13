@@ -133,6 +133,10 @@ def create_app(root=None):
     def reconstruction():
         return FileResponse(STATIC / "index.html")
 
+    @app.get("/phase1b")
+    def phase1b():
+        return FileResponse(STATIC / 'phase1b/index.html')
+
     @app.get("/api/health")
     def health():
         config = read_json(root / "configs/moge2.json")
@@ -309,5 +313,7 @@ def create_app(root=None):
     from services.api.lab.routes import mount
     mount(app, lab, root)
     from services.api.visual_demo.model_bridge import mount as mount_models
-    mount_models(app, root, store, lab, runs, result)
+    demo = mount_models(app, root, store, lab, runs, result)
+    from services.api.visual_demo.proposals import mount as mount_proposals
+    mount_proposals(app, root, store, demo['result'], lambda body: generate(GenerateRequest(**body)))
     return app

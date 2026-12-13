@@ -75,3 +75,5 @@ def mount(app, root, store, lab, legacy_runs, legacy_result):
                  'room': prefix + 'room.json', 'camera_poses': prefix + 'camera_poses.json', 'metrics': prefix + 'inference.json',
                  'numeric_maps': prefix + 'view-00.npz', 'export': f'/api/lab/experiments/{key}/files/experiment.zip'}}
         except (ValueError, KeyError, OSError, StopIteration) as error: raise HTTPException(404, 'Completed demo reconstruction unavailable')
+
+    return {'result': result, 'runs': runs}

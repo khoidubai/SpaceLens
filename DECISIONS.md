@@ -165,3 +165,25 @@ decisions require evidence from the technical survey and owner acceptance.
   exported geometry validation. See PHASE1A-001 handoff and small validation report.
 - Revisit: Phase1B proposal conversion with reference/scale evidence, nonrectangular
   layouts, persistence beyond a browser draft, or approved Unity/mobile work.
+
+## ADR-0011 — Separate evidence proposals and user-reviewed room completion
+
+- Date: 2026-12-13 Asia/Taipei. Status: accepted owner request, implemented.
+- Decision: add `/phase1b` alongside manual1A, reuse original actual GPU profiles,
+  expose existing fitted planes/inferred outlines with explicit unknown extents.
+  Never substitute bbox spans for room dimensions or treat unverified geometric
+  categories as architectural ground truth. No new model/environment selected.
+- Review: unique user-assigned boundaries can supply optional near-parallel
+  separation estimates, gated by supported scale and explicit user acceptance.
+  Complete width/length/height/thickness and rectangular-shell confirmation are
+  required to produce a parametric copy; missing values remain null beforehand.
+- Persistence: immutable proposal/review records, separate local keys for each
+  reviewed editor copy; no replacement message or write to the manual1A draft.
+  Source decisions/planes remain in JSON/GLB; later edits record user overrides.
+- Consequences: source/editor spatial alignment is not established. Hidden
+  boundaries are user-approved completion. Automatic openings/columns remain
+  unsupported. Original reconstruction evidence stays unchanged for evaluation.
+- Evidence:4 real GPU executions,52 Python/10 Node tests, actual browser upload/
+  review/transfer/export and byte-identical original manual JSON preservation.
+- Revisit: verified captures/reference/orientation, semantic validation and
+  spatial registration evidence before automated complete-room reconstruction.

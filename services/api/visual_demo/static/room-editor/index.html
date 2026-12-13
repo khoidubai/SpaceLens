@@ -12,14 +12,14 @@
 <body>
   <header>
     <a class="brand" href="/">◈ <strong>SpaceLens</strong><span>ROOM STUDIO</span></a>
-    <nav><span class="active" data-i18n="phase1a">1A · Room Editor</span><a href="/reconstruction" data-i18n="phase1b">1B · Reconstruction ↗</a></nav>
+    <nav><span class="active" data-i18n="phase1a">1A · Room Editor</span><a href="/phase1b" target="_blank" rel="noopener" data-i18n="phase1b">1B · Đề xuất từ ảnh ↗</a></nav>
     <button id="language" class="quiet" type="button">English</button>
   </header>
   <main>
     <section class="page-heading"><div><p class="eyebrow">PHASE 1A · PARAMETRIC ROOM</p><h1 data-i18n="title">Dựng không gian của bạn.</h1><p class="subtitle" data-i18n="subtitle">Tạo phòng trống từ số đo của bạn. Thêm cửa, cửa sổ và cột, rồi khám phá từ mọi góc nhìn.</p></div>
       <div class="exports"><label class="button quiet" role="button" tabindex="0" for="open-json" data-i18n="open_json">Mở JSON</label><input id="open-json" type="file" accept=".json,application/json" hidden>
         <button id="save-json" class="quiet" disabled data-i18n="save_json">Lưu room.json</button><button id="save-glb" class="primary" disabled data-i18n="save_glb">Xuất GLB ↗</button></div></section>
-    <div id="error" role="alert" hidden></div><div id="notice" role="status" aria-live="polite"></div>
+    <div id="error" role="alert" hidden></div><div id="proposal-origin" class="card" hidden></div><div id="notice" role="status" aria-live="polite"></div>
     <div class="workspace">
       <aside>
         <section class="card"><div class="section-head"><h2 data-i18n="dimensions">Kích thước phòng</h2><span class="badge">m</span></div>
@@ -57,7 +57,7 @@
           <p id="save-state" class="hint"></p><p class="hint" data-i18n="export_hint">GLB luôn chứa đủ tường, sàn và trần; không xuất lưới nền, dấu chọn hoặc chế độ ẩn tường. JSON không nhúng ảnh.</p><details><summary data-i18n="inspect_json">Xem room.json</summary><pre id="room-json">{}</pre></details></section>
       </section>
     </div>
-    <footer><span data-i18n="footer">Phase 1A · Hình học do người dùng khai báo, chưa xác minh bằng ảnh hoặc đo kiểm. Pipeline AI cũ được giữ cho 1B.</span><a href="/lab">Reconstruction Laboratory ↗</a></footer>
+    <footer><span data-i18n="footer">Phase 1A · Hình học do người dùng khai báo, chưa xác minh bằng ảnh hoặc đo kiểm. Pipeline AI cũ được giữ cho 1B.</span><a href="/reconstruction" target="_blank" rel="noopener">Legacy reconstruction ↗</a><a href="/lab">Reconstruction Laboratory ↗</a></footer>
   </main>
 </body>
 </html>

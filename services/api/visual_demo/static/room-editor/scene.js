@@ -13,7 +13,8 @@ export function buildRoom(document) {
   const {width: w, length: l, height: h, wall_thickness: t} = document.room;
   const group = new THREE.Group(); group.name = 'SpaceLens_manual_room';
   group.userData = {schema_version: document.schema_version, units: 'm', provenance: document.provenance,
-    room: document.room, elements: document.elements, origin: document.origin};
+    room: document.room, elements: document.elements, origin: document.origin,
+    reconstruction_proposal: document.reconstruction_proposal};
   box(group, 'floor', [w + 2 * t, t, l + 2 * t], [w / 2, -t / 2, l / 2], material(palette.floor), {source: 'user_defined'});
   const roof = box(group, 'ceiling', [w + 2 * t, t, l + 2 * t], [w / 2, h + t / 2, l / 2], material(palette.ceiling), {source: 'user_defined'});
   const walls = {};

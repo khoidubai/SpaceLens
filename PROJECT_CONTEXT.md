@@ -2,9 +2,9 @@
 
 - Name: **SpaceLens — Low-Cost Mobile-Based 3D Room Reconstruction and Interactive
   Interior Design**.
-- Phase: Phase1A manual parametric room editor implemented (ADR-0010).
-  Earlier MoGe-2/multi-model reconstruction is retained for1B; broader mobile/
-  system survey remains pending.
+- Phase: Phase1A manual editor and separate Phase1B reconstruction-proposal/
+  review workflow implemented (ADR-0010/0011). Broader mobile/system survey
+  remains pending; complete calibrated room extraction is not claimed.
 - Goal: research a mobile capture, 3D reconstruction and interactive interior
   design workflow, with reproducible evaluation and a usable mobile client.
 - Windows responsibilities: GPU computing, training, computer vision,
@@ -183,3 +183,31 @@ Final exported five-component fixture has verified openings on all four walls,
 floor/ceiling/column dimensions and manual metadata. No new photo-derived
 accuracy or inference performance claim. Handoff PHASE1A-001-windows-01.md and
 research/experiments/phase1a-001/validation.json are the resume source.
+
+## PHASE1B-001 — Separate proposal/review workflow, 2026-12-13
+
+Owner requested a separate1B tab while preserving manual1A for side-by-side
+professor review. `/phase1b` now uploads1–4 images and delegates to original
+MoGe-2(single)/MapAnything(multi) profiles, displays actual geometry/depth and
+inferred outlines, saves immutable plane-evidence proposals and explicit user
+reviews. Original `/`, `/room-editor`, raw demo and Lab remain available.
+
+Source plane semantics/scale are unverified. Complete dimensions/thickness stay
+null/blank; no bbox or duplicate fragment is promoted to room size. User-assigned
+opposing planes can offer an unverified near-parallel separation with explicit
+scale acceptance; relative-scale history never supplies meters. Doors/windows/
+columns are unsupported automatic outputs and remain manual1A tasks. See
+docs/PHASE1B.md and packages/contracts/room-proposal.schema.json.
+
+Review creates a user-approved rectangular parametric document with original
+evidence and per-field decisions in `reconstruction_proposal`. The editor URL
+contains review ID; its local draft key differs from the manual key. Original1A
+tab/session and persisted JSON were verified unchanged. New editor dimension
+changes record overrides while retaining original decisions. JSON/GLB preserve
+the audit. Raw-to-parametric spatial alignment remains explicitly not established.
+
+Branch feat/windows/phase1b-room-proposals, base a1ee823, existing isolated source
+worktree. Four actual GPU runs(2API+2browser) and reviewed-room export passed;
+52 Python/10 Node tests PASS. Two comparison tabs and local service8765 retained.
+No environment/checkpoint/ML-worker change. Handoff PHASE1B-001-windows-01.md and
+research/experiments/phase1b-001/validation.json contain exact evidence/resume steps.

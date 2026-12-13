@@ -23,7 +23,8 @@ task/branch; split independent work into separate IDs.
 | PRESENTATION-001 | done | windows/codex | docs/windows/progress-presentation |15-slide ABC template PPTX,15-page PDF, speaker notes and actual screenshot/metric assets. All slides rendered/reviewed; original POTX unchanged. See presentation README and handoff. |
 | DEMO-002 | done | windows/codex | feat/windows/demo-model-language | Main model selector and persistent EN/VI toggle; actual DA3 multi-view UI/Pi3X Quick API/export, original baseline regressions and44 tests pass. See DEMO-002-windows-01.md. Next: owner capture/Mac artifact verification. |
 | PHASE1A-001 | done | windows/codex | feat/windows/phase1a-room-editor | Manual room dimensions/opening/column CRUD, 3D camera/selection, JSON import/save, canonical GLB and autosave;45 Python+8 Node tests and actual browser/export checks PASS. See PHASE1A-001-windows-01.md. |
-| PHASE1B-001 | todo | unassigned | TBD | Survey/validate conversion from preserved actual reconstruction to editable room proposals; distinguish observed/inferred/user-defined structure and reference-based dimensions. No automatic conversion implemented in1A. |
+| PHASE1B-001 | done | windows/codex | feat/windows/phase1b-room-proposals | Separate1B tab, real Quick/Multi proposals, unknown-value review and independent1A transfer;4 GPU runs,52 Python/10 Node tests, browser/export/preservation checks PASS. See PHASE1B-001-windows-01.md. |
+| PHASE1B-002 | todo | unassigned | TBD | Owner captures/reference/gravity, stronger semantic plane validation, explicit source-to-editor alignment and survey before new automatic structural-object detection. No complete calibrated room claim without evidence. |
 
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
