@@ -58,6 +58,12 @@ accuracy requires a documented reference/alignment protocol. GPU work is sequent
 
 ## Shared working rules
 
+Owner authorizes PHASE1A-002 (2026-12-14): manual procedural furniture catalog,
+drag/drop placement,position/rotation/dimensions/color/delete and JSON/GLB storage
+inside1A. This explicitly resumes scoped editor development after the slide
+handoff pause;model experiments and1B pipelines remain unchanged. These are
+user-designed assets,not detected furniture or reconstructed evidence.
+
 The owner authorizes PHASE1A-001 (2026-12-13): a Three.js manual rectangular
 room editor with user-entered dimensions, door/window openings and columns,
 CRUD, orbit/zoom/pan and editable JSON/GLB exports. Preserve existing AI

@@ -40,6 +40,25 @@ to127.0.0.1. PID/logs are recorded locally by the launching agent, not committed
 
 ## Use
 
+Furniture extension (PHASE1A-002,14December2026): the Objects & furniture library
+contains20original procedural models:desk,Ldesk,gaming desk,dining/coffee tables,
+office/gaming/dining chairs,stool,sofa,armchair,bookshelf,wardrobe,cabinet,
+single/double/folding beds,standing fan,air conditioner and wall art.
+Click to insert at center or drag a card into the3D view. Drag an existing object
+to move along X/Z;Top view helps. Click/list-select to edit name,width/height/depth,
+centerX/Z,baseY elevation,Y rotation in degrees and primary color,then Apply.
+Delete,Cancel,Undo/Redo and autosave work with furniture. Furniture must fit the
+rotated room bounds;invalid edits/resizes preserve the applied state.
+
+Up to100furniture items are allowed separately from architecture. Overlap is
+permitted for manual layouts. AC/art placement is manual using elevation and
+rotation;there is no automatic wall attachment. Models are basic static shapes,
+including the folding-bed type;no folding animation,physics or photorealism.
+Furniture persists in optional `furniture` JSON and canonical GLB metadata/meshes;
+old documents without this array still open. These are user-designed assets.
+`/?demo=furniture` provides an independent demo draft without changing main1A
+or1B review drafts. Refresh the page to load the new tools;no inference required.
+
 1. Enter room name, **interior width, length, height** and wall thickness in
    meters, then Create3D room. Initial dimensions are blank; the app never
    pretends an example value was measured from an image.
@@ -130,4 +149,5 @@ Phase1B can propose structure/dimensions from the preserved reconstruction
 adapters, then ask for user correction. It must retain observed, inferred and
 user-defined provenance separately, require reference evidence for metric
 accuracy, and explicitly convert into this parametric contract. Unity/mobile,
-automatic segmentation, nonrectangular floorplans and furniture remain deferred.
+automatic segmentation and nonrectangular floorplans remain deferred. Manual
+furniture is now implemented by PHASE1A-002;automatic furniture detection is not.

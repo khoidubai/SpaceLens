@@ -2,6 +2,18 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1A-002: owner resumed scoped manual editor work.20procedural furniture
+types now support catalog drag/drop/click insertion,in-scene drag,numeric
+position/elevation,size,rotation,color,delete,Undo/Redo and JSON/GLB persistence.
+Native browser QA verified all20types,drag insertion and movement,color/rotation,
+invalid-edit preservation,language toggle,reload and actual downloads.13Node and
+60Python tests PASS;2export validations including all20objects PASS. Demo at
+`http://127.0.0.1:8765/?demo=furniture` uses its own draft;main manual draft retained.
+All20 GLB324,688bytes;source JSON7,500bytes. Hashes in phase1a-002 evidence.
+No new dependencies,GPU work or1B/pipeline changes. Basic static meshes;no
+collision solver,wall attachment or folding animation. Next:owner layout feedback.
+See PHASE1A-002-windows-01.md. Prior presentation brief is a pre-furniture snapshot.
+
 Owner paused development/model experiments. PRESENTATION-002 supplies a12-slide
 English results brief and local ZIP with11existing actual visual assets,brief and
 SHA256 manifest. No new deck/browser capture;fresh1A/1B capture instructions are

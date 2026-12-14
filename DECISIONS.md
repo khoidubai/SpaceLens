@@ -283,3 +283,17 @@ decisions require evidence from the technical survey and owner acceptance.
   environments unchanged. No silent OOM fallback or training introduced.
 - Next: cleaner anchors,reviewable masks and overlapping captures before expanding
   removal area and validating3D architecture. Corrected1B acceptance stays open.
+
+## ADR-0016 — Manual procedural furniture in Phase1A
+
+- Date:2026-12-14 Asia/Taipei. Status:owner-authorized and implemented.
+- Decision: add20lightweight original procedural design assets to1A using existing
+  Three.js;no external model downloads/dependencies. Optional `furniture` array
+  in parametric-room1.0 keeps architectural `elements` unchanged and old imports
+  valid. Positions are X/Z centers,Y base elevation;rotation is degrees aboutY.
+- All furniture is user_defined,not reconstructed/detected. Validate rotated
+  bounds/elevation,color,type and IDs;cap100items. Allow furniture overlap for
+  manual layouts;do not claim collision clearance or automatic wall attachment.
+- Canonical GLB contains furniture meshes,materials and metadata;JSON is editable
+  source.20actual exported types checked,13Node/60Python tests pass. Model/1B work
+  remains paused;this supersedes the general pause only for requested1A tools.

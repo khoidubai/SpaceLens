@@ -1,4 +1,5 @@
 // Engine-independent, versioned manual room contract. All distances are meters.
+import {validFurniture} from './furniture.mjs';
 export const SCHEMA = 'spacelens.parametric-room/1.0';
 export const WALLS = ['front', 'back', 'left', 'right'];
 export class RoomError extends Error {
@@ -64,6 +65,10 @@ export function validate(document) {
       && ['image/jpeg', 'image/png'].includes(photo.mime_type) && Number.isInteger(photo.size_bytes)
       && photo.size_bytes > 0 && photo.size_bytes <= 20 * 1024 * 1024, 'photos');
     requireValue(!photoHashes.has(photo.sha256), 'photos'); photoHashes.add(photo.sha256);
+  }
+  requireValue(document.furniture === undefined || (Array.isArray(document.furniture) && document.furniture.length <= 100), 'furniture');
+  for (const item of document.furniture || []) {
+    requireValue(validFurniture(item, r) && !ids.has(item.id), 'furniture'); ids.add(item.id);
   }
   return document;
 }

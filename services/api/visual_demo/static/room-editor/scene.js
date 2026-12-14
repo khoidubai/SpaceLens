@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {WALLS, wallPanels} from './model.mjs?v=1';
+import {buildFurniture} from './furniture-scene.js';
+import {place} from './furniture.mjs';
 
 const palette = {wall: 0xe8eaf0, floor: 0xc7c2b7, ceiling: 0xf5f5f0, door: 0xc49762, window: 0x7da7c6, column: 0xa0a7b7};
 function material(color, options = {}) { return new THREE.MeshStandardMaterial({color, roughness: .85, ...options}); }
@@ -13,7 +15,7 @@ export function buildRoom(document) {
   const {width: w, length: l, height: h, wall_thickness: t} = document.room;
   const group = new THREE.Group(); group.name = 'SpaceLens_manual_room';
   group.userData = {schema_version: document.schema_version, units: 'm', provenance: document.provenance,
-    room: document.room, elements: document.elements, origin: document.origin,
+    room: document.room, elements: document.elements, furniture: document.furniture || [], origin: document.origin,
     reconstruction_proposal: document.reconstruction_proposal};
   box(group, 'floor', [w + 2 * t, t, l + 2 * t], [w / 2, -t / 2, l / 2], material(palette.floor), {source: 'user_defined'});
   const roof = box(group, 'ceiling', [w + 2 * t, t, l + 2 * t], [w / 2, h + t / 2, l / 2], material(palette.ceiling), {source: 'user_defined'});
@@ -58,6 +60,7 @@ export function buildRoom(document) {
       }
     }
   }
+  for (const item of document.furniture || []) group.add(buildFurniture(item));
   return {group, walls, roof};
 }
 function dispose(object) {
@@ -66,7 +69,7 @@ function dispose(object) {
   geometries.forEach(item => item.dispose()); materials.forEach(item => item.dispose());
 }
 export class RoomViewer {
-  constructor(container, onSelect) {
+  constructor(container, onSelect, onMove = () => {}, canDrag = () => true) {
     this.container = container; this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(0x131e2e);
     this.renderer = new THREE.WebGLRenderer({antialias: true});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -82,7 +85,27 @@ export class RoomViewer {
     this.axes = new THREE.AxesHelper(1); this.axes.position.set(-.4, 0, -.4); this.scene.add(this.axes);
     this.cutaway = true; this.ceiling = false; this.dirty = true; this.selected = null;
     this.controls.addEventListener('change', () => { this.dirty = true; });
-    let down;
+    let down, drag;
+    const canvas=this.renderer.domElement;
+    canvas.addEventListener('pointerdown',event=>{
+      if(event.button!==0||!canDrag())return;
+      const hit=this.furnitureHit(event),p=this.floorPoint(event);if(!hit||!p)return;
+      const item=this.document.furniture.find(f=>f.id===hit.userData.furniture_id);
+      drag={item,object:hit,start:p};this.controls.enabled=false;
+      canvas.setPointerCapture(event.pointerId);event.stopImmediatePropagation();
+    },true);
+    canvas.addEventListener('pointermove',event=>{
+      if(!drag)return;event.stopImmediatePropagation();const p=this.floorPoint(event);if(!p)return;
+      drag.next=place(drag.item,this.document.room,drag.item.position.x+p.x-drag.start.x,drag.item.position.z+p.z-drag.start.z);
+      drag.object.position.x=drag.next.position.x;drag.object.position.z=drag.next.position.z;this.dirty=true;
+    },true);
+    const finish=event=>{
+      if(!drag)return;event.stopImmediatePropagation();const current=drag;drag=null;this.controls.enabled=true;
+      if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+      if(event.type==='pointercancel'){this.update(this.document);return;}
+      if(current.next)onMove(current.next);else onSelect(current.item.id);
+    };
+    canvas.addEventListener('pointerup',finish,true);canvas.addEventListener('pointercancel',finish,true);
     container.addEventListener('pointerdown', event => { down = {x: event.clientX, y: event.clientY}; });
     container.addEventListener('pointerup', event => {
       if (!this.model || !down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5 || event.button !== 0) return;
@@ -110,6 +133,19 @@ export class RoomViewer {
       }
     }; animate();
   }
+  ray(event) {
+    const r=this.renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((event.clientX-r.left)/r.width*2-1,1-(event.clientY-r.top)/r.height*2),this.camera);return ray;
+  }
+  floorPoint(event) { return this.ray(event).ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3()); }
+  furnitureHit(event) {
+    if(!this.model)return null;
+    for(const hit of this.ray(event).intersectObject(this.model.group,true)) {
+      let node=hit.object,found=null,visible=true;
+      while(node){if(!node.visible)visible=false;if(node.userData.furniture_id)found=node;node=node.parent;}
+      if(!visible)continue;return found; // Opaque architecture blocks selection.
+    }return null;
+  }
   update(document, reset = false) {
     if (this.helper) { this.scene.remove(this.helper); dispose(this.helper); this.helper = null; }
     if (this.model) { this.scene.remove(this.model.group); dispose(this.model.group); }
@@ -130,7 +166,7 @@ export class RoomViewer {
   select(id) {
     this.selected = id;
     if (this.helper) { this.scene.remove(this.helper); dispose(this.helper); this.helper = null; }
-    let object; this.model?.group.traverse(child => { if (child.userData.element_id === id) object = child; });
+    let object; this.model?.group.traverse(child => { if (child.userData.element_id === id || child.userData.furniture_id === id) object = child; });
     if (object) { this.helper = new THREE.BoxHelper(object, 0x9b91ff); this.scene.add(this.helper); }
     this.dirty = true;
   }

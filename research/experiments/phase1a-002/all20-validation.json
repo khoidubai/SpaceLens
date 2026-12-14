@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "scope": "Actual browser-exported user-defined parametric fixture; no AI accuracy claim",
+  "room": {
+    "name": "Furniture demonstration",
+    "width": 6,
+    "length": 5,
+    "height": 3,
+    "wall_thickness": 0.15
+  },
+  "element_count": 0,
+  "furniture_count": 20,
+  "reference_count": 0,
+  "glb_world_bounds": [
+    [
+      -0.15000009536743164,
+      -0.15000000298023225,
+      -0.15000009536743164
+    ],
+    [
+      6.150000095367432,
+      3.1500000029802324,
+      5.150000095367432
+    ]
+  ],
+  "mesh_nodes": 152,
+  "wall_panel_counts": {
+    "front": 1,
+    "back": 1,
+    "left": 1,
+    "right": 1
+  },
+  "structural_counts": {
+    "floor": 1,
+    "ceiling": 1,
+    "columns": 0
+  },
+  "files": {
+    "all20.json": {
+      "bytes": 7500,
+      "sha256": "5f0c11302f070ce55ad22a1e359750f10c3e2dc7dadb3c0de1e1ed3d873a2128"
+    },
+    "all20.glb": {
+      "bytes": 324688,
+      "sha256": "f7219dc4641a757cfbb2355a4be00793f9ec55a2c8a043eb73120821d56992d6"
+    }
+  }
+}

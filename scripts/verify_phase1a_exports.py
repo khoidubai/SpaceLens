@@ -23,6 +23,12 @@ def verify(json_path, glb_path):
     source = next(n['extras'] for n in metadata['nodes'] if n.get('name') == 'SpaceLens_manual_room')
     assert source['room'] == document['room'] and source['elements'] == document['elements']
     assert source['provenance'] == document['provenance'] and source['units'] == 'm'
+    assert source.get('furniture', []) == document.get('furniture', [])
+    furniture_nodes = {n['extras']['furniture_id']: n for n in metadata['nodes'] if n.get('extras', {}).get('furniture_id')}
+    assert set(furniture_nodes) == {f['id'] for f in document.get('furniture', [])}
+    for item in document.get('furniture', []):
+        node = furniture_nodes[item['id']]
+        assert node['extras']['color'] == item['color'] and node['children']
     if document.get('reconstruction_proposal'):
         assert source['reconstruction_proposal'] == document['reconstruction_proposal']
     scene = trimesh.load(glb_path, force='scene')
@@ -70,7 +76,7 @@ def verify(json_path, glb_path):
             v = (e.get('sill', 0) if e['type'] == 'window' else 0) + e['height'] / 2
             assert not any(a[axis] < u < b[axis] and a[1] < v < b[1] for a, b in rectangles), 'Opening covered by wall geometry'
     return {'status': 'pass', 'scope': 'Actual browser-exported user-defined parametric fixture; no AI accuracy claim',
-        'room': r, 'element_count': len(document['elements']), 'reference_count': len(document['reference_images']),
+        'room': r, 'element_count': len(document['elements']), 'furniture_count': len(furniture_nodes), 'reference_count': len(document['reference_images']),
         'glb_world_bounds': scene.bounds.tolist(), 'mesh_nodes': len(scene.graph.nodes_geometry),
         'wall_panel_counts': {key: len(value) for key, value in panels.items()}, 'structural_counts': counts,
         'files': {path.name: {'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in [json_path, glb_path]}}

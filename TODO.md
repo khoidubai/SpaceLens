@@ -34,6 +34,13 @@ PRESENTATION-002: done,windows/codex,`codex/progress-slide-handoff`. Owner pause
 development;12-slide English brief and actual asset ZIP prepared for another AI.
 No new model run/deck/browser capture;see PRESENTATION-002-windows-01.md.
 
+PHASE1A-002: done,windows/codex,`codex/phase1a-furniture`.20procedural
+furniture types,catalog and in-scene drag,editing,color/delete,JSON/GLB,
+backward compatibility and actual browser/export validation. Touched editor,
+parametric schema,export verifier,Node tests and shared memory;no1B/model changes.
+13Node/60Python tests and2actual browser-export verifications PASS. See
+PHASE1A-002-windows-01.md;next:owner layout feedback and optional finer assets.
+
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
 setup dependency, not evidence that local infrastructure failed. Windows and

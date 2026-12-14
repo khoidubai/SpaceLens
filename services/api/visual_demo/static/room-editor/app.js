@@ -2,18 +2,24 @@ import {createRoom, change, parseRoom, serialize, RoomError} from './model.mjs?v
 import {RoomViewer} from './scene.js';
 import {strings} from './strings.js';
 import {storageForReview} from './transfer.mjs';
+import {setupFurniture} from './furniture-ui.js';
+strings.en.furniture = 'Invalid furniture: check dimensions, rotated bounds, elevation, color and room limits.';
+strings.vi.furniture = 'Đồ vật không hợp lệ: kiểm tra kích thước, góc xoay, độ cao, màu và giới hạn phòng.';
+strings.en.subtitle = 'Build a room from your measurements. Add architecture and furniture, then explore every angle.';
+strings.vi.subtitle = 'Dựng phòng từ số đo của bạn. Thêm cửa, cửa sổ, cột và đồ nội thất, rồi xem từ mọi góc.';
 
 const $ = id => document.getElementById(id);
 const requestedReview = new URLSearchParams(location.search).get('review');
 let STORAGE;
 try { STORAGE = storageForReview(requestedReview); } catch { STORAGE = 'spacelens.phase1b.invalid'; }
-let room = null, viewer, selected = null, draft = null, roomDirty = false, elementDirty = false, exporting = false;
+if (requestedReview === null && new URLSearchParams(location.search).get('demo') === 'furniture') STORAGE = 'spacelens.phase1a.furniture-demo';
+let room = null, viewer, furnitureUI, selected = null, draft = null, roomDirty = false, elementDirty = false, exporting = false;
 let language = 'vi', noticeKey = '', errorValue = null, autosaved = true;
 let undo = [], redo = []; const previews = new Map();
 try { language = localStorage.getItem('spacelens.language') === 'en' ? 'en' : 'vi'; } catch {}
 const t = key => strings[language][key] || key;
 const numeric = id => $(id).value.trim() === '' ? NaN : Number($(id).value);
-const pending = () => roomDirty || elementDirty;
+const pending = () => roomDirty || elementDirty || furnitureUI?.pending();
 function error(value = null) {
   errorValue = value;
   const key = value?.code === 'photos' ? 'photos_error' : value?.code === 'wall' ? 'wall_error' : value?.code;
@@ -71,6 +77,7 @@ function languageUI() {
   $('apply-room').textContent = t(room ? 'update_room' : 'create_room');
   if (draft) $('element-heading').textContent = `${t(room.elements.some(e => e.id === draft.id) ? 'edit_element' : 'new_element')} ${t(draft.type)}`;
   offsetHint(); listElements(); photoList(); availability(); error(errorValue);
+  furnitureUI?.render();
   if (noticeKey) notify(noticeKey);
   proposalOrigin();
 }
@@ -97,7 +104,7 @@ function render(reset = false) {
     $('component-summary').textContent = ['door', 'window', 'column'].map(type => room.elements.filter(e => e.type === type).length).join(' / ');
     $('room-json').textContent = serialize(room);
   }
-  availability();
+  furnitureUI?.render(); availability();
 }
 function commit(next, reset = false) {
   if (room) undo.push(serialize(room)); if (undo.length > 30) undo.shift(); redo = [];
@@ -110,6 +117,7 @@ function closeElement() {
   viewer?.select(null); listElements(); availability();
 }
 function edit(element, isNew = false) {
+  furnitureUI?.clear();
   draft = structuredClone(element); selected = isNew ? null : element.id; elementDirty = isNew;
   $('element-form').hidden = false;
   $('element-heading').textContent = `${t(isNew ? 'new_element' : 'edit_element')} ${t(element.type)}`;
@@ -126,7 +134,7 @@ function edit(element, isNew = false) {
 }
 $('room-form').onsubmit = event => {
   event.preventDefault(); act(() => {
-    if (elementDirty) throw new RoomError('apply_first');
+    if (elementDirty || furnitureUI?.pending()) throw new RoomError('apply_first');
     const dimensions = {name: $('room-name').value.trim(), width: numeric('width'), length: numeric('length'), height: numeric('height'), wall_thickness: numeric('wall-thickness')};
     const next = room ? change(room, d => { d.room = dimensions; }) : createRoom(dimensions);
     const initial = !room; commit(next, initial); notify('ready');
@@ -224,8 +232,14 @@ for (const button of document.querySelectorAll('[data-camera]')) button.onclick 
 $('reset-camera').onclick = () => viewer?.view('iso');
 $('cutaway').onchange = () => { if (viewer) { viewer.cutaway = $('cutaway').checked; viewer.dirty = true; } };
 $('ceiling').onchange = () => { if (viewer) { viewer.ceiling = $('ceiling').checked; viewer.dirty = true; } };
+furnitureUI = setupFurniture({room:()=>room,viewer:()=>viewer,language:()=>language,error,availability,
+  canEdit:needApplied,canApply:()=>{if(roomDirty||elementDirty||exporting)throw new RoomError('apply_first');},
+  apply:next=>{closeElement();commit(next);notify('ready');}});
 languageUI();
-try { viewer = new RoomViewer($('viewer'), id => act(() => { needApplied(); const element = room.elements.find(e => e.id === id); if (element) edit(element); })); }
+try { viewer = new RoomViewer($('viewer'), id => act(() => { needApplied();
+  if(room.furniture?.some(f=>f.id===id)){closeElement();furnitureUI.select(id);return;}
+  const element = room.elements.find(e => e.id === id); if (element) edit(element);
+}),item=>furnitureUI.move(item),()=>!!room&&!pending()&&!exporting); }
 catch { error(new RoomError('webgl')); }
 async function restore() {
   $('apply-room').disabled = requestedReview !== null;

@@ -4,6 +4,11 @@
   deliverable is a results/visual-asset handoff for another AI to author10–12slides;
   see PRESENTATION-002. Await subsequent instruction before resuming coding.
 
+- Subsequent instruction authorizes PHASE1A-002 manual furniture tools only;
+  implemented20procedural types,drag/drop,editing/color/delete,JSON/GLB and
+  independent demo draft. Model experiments remain paused. Optional `furniture`
+  array extends the manual1A contract;old room JSON remains supported.
+
 - Name: **SpaceLens — Low-Cost Mobile-Based 3D Room Reconstruction and Interactive
   Interior Design**.
 - Phase: Phase1A manual editor implemented. The separate proposal/review helper

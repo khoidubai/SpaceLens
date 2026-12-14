@@ -25,6 +25,9 @@ windows and columns; orbit/zoom/pan; save/open room.json and export the actual
 GLB. Reference photos are optional and stay local. EN/VI and browser autosave
 are supported. These are user-defined parameters, not automatic measurements.
 See [setup, geometry contract and usage](docs/PHASE1A.md).
+The manual editor now also includes20basic furniture/object types with drag/drop,
+move/resize/rotate/recolor/delete and JSON/GLB persistence. Try the independent
+[furniture demo](http://127.0.0.1:8765/?demo=furniture);existing manual drafts remain.
 
 The previous AI reconstruction demo is retained at
 [/reconstruction](http://127.0.0.1:8765/reconstruction), and the Laboratory stays
