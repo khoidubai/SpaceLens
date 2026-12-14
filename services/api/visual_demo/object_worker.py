@@ -92,6 +92,23 @@ def remove(root, config, image, folder, request, metrics, update):
         mask=cv2.dilate(mask.astype(np.uint8),np.ones((2*grow+1,2*grow+1),np.uint8)).astype(bool)
     if not mask.any():raise ValueError('Empty removal mask')
     Image.fromarray(mask.astype(np.uint8)*255).save(folder/'removal-mask.png')
+    model=request.get('model','sd-controlnet')
+    metrics['removal_model']=model
+    if model!='sd-controlnet':
+        from ml.defurnishing.removal_adapters import infer
+        w,h=image.size;scale=512/max(w,h)
+        size=(max(64,round(w*scale/8)*8),max(64,round(h*scale/8)*8))
+        small=image.resize(size,Image.Resampling.LANCZOS)
+        small_mask=Image.fromarray(mask.astype(np.uint8)*255).resize(size,Image.Resampling.NEAREST)
+        prediction=infer(root,model,small,small_mask,metrics,update)
+        prediction.save(folder/'raw-model.png')
+        original=np.array(image)
+        result=np.where(mask[...,None],np.array(prediction.resize(image.size,Image.Resampling.LANCZOS)),original)
+        assert np.array_equal(result[~mask],original[~mask])
+        Image.fromarray(result).save(folder/'result.png')
+        metrics.update(profile=model+'-512-v1',selected_ids=request['selected_ids'],mask_pixels=int(mask.sum()),
+            outside_mask_pixels_preserved=True,diffusion_size=list(size))
+        return
     rgb=np.array(image)
     edges=cv2.Canny(cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY),100,200)
     edges[mask]=0  # Never guide the inpaint model to redraw selected object edges.

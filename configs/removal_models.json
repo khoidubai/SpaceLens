@@ -1,0 +1,8 @@
+{
+  "schema_version": "spacelens.removal-models/1.0",
+  "models": [
+    {"id": "sd-controlnet", "name": "SD1.5 + ControlNet", "enabled": true, "environment": ".venv-defurnish", "manifest": "models/defurnishing/inpaint/verified-files.json"},
+    {"id": "lama", "name": "LaMa big-lama (experimental)", "enabled": true, "environment": ".venv-lama", "manifest": "models/lama/verified-files.json", "profile": "FP32,512 long edge,single generator pass"},
+    {"id": "powerpaint", "name": "PowerPaint v2.1 (quality review held)", "enabled": false, "environment": ".venv-powerpaint", "manifest": "models/powerpaint-v2-1/verified-files.json", "profile": "FP16,512 long edge,35 steps,seed73,guidance7.5,component CPU offload"}
+  ]
+}

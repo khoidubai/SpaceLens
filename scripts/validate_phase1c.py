@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 
-def validate(root, identities, report_path):
+def validate(root, identities, report_path, task='PHASE1C-001'):
     import cv2
     import numpy as np
     from PIL import Image
@@ -42,7 +42,7 @@ def validate(root, identities, report_path):
             if path.suffix not in {'.png','.json'}:continue
             files.append({'path':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
         rows.append({'id':identity,'status':'PASS','job':job,'metrics':metrics,'files':files})
-    report={'task':'PHASE1C-001','status':'PASS','scope':'Actual official Desk pilots;no ground-truth accuracy','runs':rows}
+    report={'task':task,'status':'PASS','scope':'Actual official Desk pilots;no ground-truth accuracy','runs':rows}
     report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('PASS:',len(rows),'real jobs;individual masks,selected union and outside-mask preservation verified')
@@ -51,4 +51,5 @@ def validate(root, identities, report_path):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data-root',required=True,type=Path)
     p.add_argument('--jobs',nargs='+',required=True);p.add_argument('--report',required=True,type=Path)
-    a=p.parse_args();validate(a.data_root,a.jobs,a.report)
+    p.add_argument('--task',default='PHASE1C-001')
+    a=p.parse_args();validate(a.data_root,a.jobs,a.report,a.task)

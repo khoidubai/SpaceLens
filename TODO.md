@@ -67,5 +67,18 @@ Next:owner accepts a named pilot before execution. See PHASE1C-002 handoff.
 
 Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
+setup dependency.
+
+PHASE1C-003: done,windows/codex,`codex/phase1c-removal-model-pilots`.
+Two isolated envs,verified weights,6real matched owner/Desk mask20px runs plus
+preserved failed LaMa attempt. Actual VRAM/time recorded;LaMa experimental
+selector enabled,SD default retained,PowerPaint quality promotion held. Actual
+browser upload/segmentation/LaMa/download/EN-VI and2artifact validations PASS;
+64Python/13Node tests PASS. Touched adapters/config/envs/pilot tooling,1Cworker/
+router/UI and evidence/docs;1A/1B unchanged. See PHASE1C-003-windows-01.md.
+Next task PHASE1C-004:owner result review,broader real masks and quality evidence
+before promoting PowerPaint or changing mask/context processing;not implemented.
+
+REMOTE-001 remains an external
 setup dependency, not evidence that local infrastructure failed. Windows and
 macOS may take separate survey subtasks after recording disjoint boundaries.

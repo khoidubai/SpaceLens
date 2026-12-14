@@ -7,6 +7,9 @@
 New [Phase1C single-image segmentation/removal](http://127.0.0.1:8765/phase1c):
 upload,inspect individual object masks,select objects and run actual2D inpainting.
 Download result/mask;no3D required. [Usage,measurements and limits](docs/PHASE1C.md).
+Model selector now offers SD-ControlNet and experimental LaMa. PowerPaint v2.1
+ran in its own environment but remains disabled after mixed removal quality.
+[Actual matched20px runs and VRAM/time](research/experiments/PHASE1C_003.md).
 Recognition can miss objects;small-picture removal is promising,TV remains a
 failure example.1A/1B pages remain available separately.
 

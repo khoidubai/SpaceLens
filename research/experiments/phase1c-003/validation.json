@@ -1,0 +1,686 @@
+{
+  "task": "PHASE1C-003",
+  "ground_truth_accuracy": null,
+  "runs": [
+    {
+      "run": "desk-tv20-reference-001",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "desk-tv20",
+        "model": "reference",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 7.603964300011285,
+            "loading_and_verification_seconds": 2.726816799957305,
+            "total_seconds": 10.334852400003001,
+            "gpu_peak_allocated_bytes": 3388019200,
+            "gpu_peak_reserved_bytes": 3615490048
+          }
+        ],
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "precision": "float16",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "profile": "phase1c-reference35-seed73-control0.6-matched20",
+        "outside_mask_preserved": true,
+        "output_bytes": 1460252,
+        "sampled_board_peak_bytes": 4617928704,
+        "peak_worker_rss_bytes": 5067816960,
+        "total_worker_seconds": 45.22859720000997,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1288,
+          "sha256": "e23e20282b8099f4dd7b7046f4504125f44c1dc231cdc49cf5fabf07b7f4d0f0"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 93,
+          "sha256": "976ccf6a0ce5c5e7a85669903fa10671cc50a07cace5c66a78a8e169afc5356b"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1460252,
+          "sha256": "77f0d7d0c67f9cd73aeff858927410ff65349d7120ff79be372a9529845a6dd4"
+        }
+      ]
+    },
+    {
+      "run": "desk-tv20-lama-002",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "desk-tv20",
+        "model": "lama",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "LaMa big-lama FP32",
+            "status": "completed",
+            "inference_seconds": 0.5800989999552257,
+            "loading_and_verification_seconds": 11.623945599945728,
+            "total_seconds": 12.251639400026761,
+            "gpu_peak_allocated_bytes": 389585920,
+            "gpu_peak_reserved_bytes": 520093696
+          }
+        ],
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "precision": "float32",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "source_revision": "786f5936b27fb3dacd2b1ad799e4de968ea697e7",
+        "weights_manifest_sha256": "ef3992a4952d85afef7397aad7c527b663dd4fa071a561d45eec0b6661f68133",
+        "legacy_metadata_allowlist": [
+          "collections.defaultdict",
+          "builtins.list",
+          "builtins.int",
+          "builtins.dict",
+          "typing.Any",
+          "omegaconf.dictconfig.DictConfig",
+          "omegaconf.listconfig.ListConfig",
+          "omegaconf.base.Metadata",
+          "omegaconf.base.ContainerMetadata",
+          "omegaconf.nodes.AnyNode",
+          "pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint"
+        ],
+        "strict_loading": "<All keys matched successfully>",
+        "excluded_training_keys": 1196,
+        "profile": "lama-512-matched20-v1",
+        "outside_mask_preserved": true,
+        "output_bytes": 1459769,
+        "sampled_board_peak_bytes": 1518338048,
+        "peak_worker_rss_bytes": 1754378240,
+        "total_worker_seconds": 14.698424000001978,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1888,
+          "sha256": "98c218a183927213f9915a3052cf4a7aed3f4647ab93800f0d466c256200708a"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 77,
+          "sha256": "b80c9c61346040f71967873157ae05001d20786722294dba3261a1f0d17f0f4c"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 322143,
+          "sha256": "1288fcd5ccf01c2d44161fd40c6455398c7080e7f08733bb899c6b1b7e9bcd10"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1459769,
+          "sha256": "66aa444749344324ab170972f7f651fba3c13c8e555be49f1f3813fba32dd65f"
+        }
+      ]
+    },
+    {
+      "run": "desk-tv20-powerpaint-001",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "desk-tv20",
+        "model": "powerpaint",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "PowerPaint v2.1 FP16",
+            "status": "completed",
+            "inference_seconds": 21.606627299974207,
+            "loading_and_verification_seconds": 16.482640300004277,
+            "total_seconds": 38.092506299959496,
+            "gpu_peak_allocated_bytes": 4778674688,
+            "gpu_peak_reserved_bytes": 5307891712
+          }
+        ],
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "precision": "float16",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "source_revision": "5b4c3d52291709fcec2a1870d987da693fd3549c",
+        "weights_manifest_sha256": "22beabd036a3eade993e9b6d07d9a3a3edddfdf17b4e4ba7c3129a2dcea28918",
+        "base_unet_loading": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "mismatched_keys": [],
+          "error_msgs": []
+        },
+        "text_compatibility": "Preserve exact legacy position_ids buffer as persistent;no checkpoint keys discarded",
+        "strict_loading": {
+          "brushnet": "All keys matched",
+          "learned_text": "<All keys matched successfully>"
+        },
+        "offload": "Explicit component sequence includes learned text+BrushNet;no subsequent pipe.to(cuda)",
+        "safety_flags": [
+          false
+        ],
+        "profile": "powerpaint-512-matched20-v1",
+        "outside_mask_preserved": true,
+        "output_bytes": 1449196,
+        "sampled_board_peak_bytes": 6042943488,
+        "peak_worker_rss_bytes": 8063197184,
+        "total_worker_seconds": 52.2154576999601,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1913,
+          "sha256": "f1fe6e574951476f26407a8b2c89a43405e8353bac14175b9f816e43a0fa56a5"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 79,
+          "sha256": "011e2c7d94128cdeee2cffa0b8d13d52bbda9809357631f3983d89c083d493e3"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 289110,
+          "sha256": "2ffc07e998c734d6091907ccfb4e2fa7906c4185f4f3784d7ece133714f8633a"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1449196,
+          "sha256": "0cc73eec833f3a76abcc9414b65702a93dd54e0e631a985518808dac84679b37"
+        }
+      ]
+    },
+    {
+      "run": "owner-current20-reference-001",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "owner-current20",
+        "model": "reference",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 6.2853679999825545,
+            "loading_and_verification_seconds": 2.8341936000506394,
+            "total_seconds": 9.123262499982957,
+            "gpu_peak_allocated_bytes": 3356707328,
+            "gpu_peak_reserved_bytes": 3586129920
+          }
+        ],
+        "input_sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f",
+        "mask_sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          720
+        ],
+        "inference_size": [
+          512,
+          288
+        ],
+        "precision": "float16",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "profile": "phase1c-reference35-seed73-control0.6-matched20",
+        "outside_mask_preserved": true,
+        "output_bytes": 784401,
+        "sampled_board_peak_bytes": 4588568576,
+        "peak_worker_rss_bytes": 5280935936,
+        "total_worker_seconds": 64.38026020000689,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 674770,
+          "sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 4177,
+          "sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1294,
+          "sha256": "94464a79072aea5530c2fbe4c44b32a6ecd123bc259b7e8479b6c16cf0e79ff8"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 93,
+          "sha256": "4e2b57bcbe6c99a0cc533fa0f545a80b53da3348b25d1b7b91a160a310aab25a"
+        },
+        {
+          "path": "result.png",
+          "bytes": 784401,
+          "sha256": "2edce6b4f2013faefbe2a8848dd41e2a368990d49dfd154645f05b0e4c92a938"
+        }
+      ]
+    },
+    {
+      "run": "owner-current20-lama-001",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "owner-current20",
+        "model": "lama",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "LaMa big-lama FP32",
+            "status": "completed",
+            "inference_seconds": 0.3396606000023894,
+            "loading_and_verification_seconds": 3.6021827000076883,
+            "total_seconds": 3.9698168000322767,
+            "gpu_peak_allocated_bytes": 343874560,
+            "gpu_peak_reserved_bytes": 450887680
+          }
+        ],
+        "input_sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f",
+        "mask_sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          720
+        ],
+        "inference_size": [
+          512,
+          288
+        ],
+        "precision": "float32",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "source_revision": "786f5936b27fb3dacd2b1ad799e4de968ea697e7",
+        "weights_manifest_sha256": "ef3992a4952d85afef7397aad7c527b663dd4fa071a561d45eec0b6661f68133",
+        "legacy_metadata_allowlist": [
+          "collections.defaultdict",
+          "builtins.list",
+          "builtins.int",
+          "builtins.dict",
+          "typing.Any",
+          "omegaconf.dictconfig.DictConfig",
+          "omegaconf.listconfig.ListConfig",
+          "omegaconf.base.Metadata",
+          "omegaconf.base.ContainerMetadata",
+          "omegaconf.nodes.AnyNode",
+          "pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint"
+        ],
+        "strict_loading": "<All keys matched successfully>",
+        "excluded_training_keys": 1196,
+        "profile": "lama-512-matched20-v1",
+        "outside_mask_preserved": true,
+        "output_bytes": 697169,
+        "sampled_board_peak_bytes": 1377828864,
+        "peak_worker_rss_bytes": 1569812480,
+        "total_worker_seconds": 6.056972499995027,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 674770,
+          "sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 4177,
+          "sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1892,
+          "sha256": "533c0f7a67f69bb94899e91018066c7cdf7e84b11cc9504370349a46fba86e46"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 76,
+          "sha256": "b41e40897aba44db1041de1df478e271dd31572c1db3e9b885e077fcb2694f7e"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 220035,
+          "sha256": "5904adedf7ee60ee47ac402c6831fd9adabcc69f2b6f9f6348ba4f023a888bd6"
+        },
+        {
+          "path": "result.png",
+          "bytes": 697169,
+          "sha256": "63a587c1c8bc09f5fc1be9e602e38af78987d91badfbd2d47fd978ab9d659296"
+        }
+      ]
+    },
+    {
+      "run": "owner-current20-powerpaint-001",
+      "validation": "PASS:matched image/mask,pixel preservation,restored weights",
+      "metrics": {
+        "case": "owner-current20",
+        "model": "powerpaint",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "PowerPaint v2.1 FP16",
+            "status": "completed",
+            "inference_seconds": 19.868900000001304,
+            "loading_and_verification_seconds": 15.297475699975621,
+            "total_seconds": 35.16878290002933,
+            "gpu_peak_allocated_bytes": 4728595968,
+            "gpu_peak_reserved_bytes": 5173673984
+          }
+        ],
+        "input_sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f",
+        "mask_sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e",
+        "mask_expansion_pixels": 20,
+        "working_size": [
+          1280,
+          720
+        ],
+        "inference_size": [
+          512,
+          288
+        ],
+        "precision": "float16",
+        "accuracy": null,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "source_revision": "5b4c3d52291709fcec2a1870d987da693fd3549c",
+        "weights_manifest_sha256": "22beabd036a3eade993e9b6d07d9a3a3edddfdf17b4e4ba7c3129a2dcea28918",
+        "base_unet_loading": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "mismatched_keys": [],
+          "error_msgs": []
+        },
+        "text_compatibility": "Preserve exact legacy position_ids buffer as persistent;no checkpoint keys discarded",
+        "strict_loading": {
+          "brushnet": "All keys matched",
+          "learned_text": "<All keys matched successfully>"
+        },
+        "offload": "Explicit component sequence includes learned text+BrushNet;no subsequent pipe.to(cuda)",
+        "safety_flags": [
+          false
+        ],
+        "profile": "powerpaint-512-matched20-v1",
+        "outside_mask_preserved": true,
+        "output_bytes": 792811,
+        "sampled_board_peak_bytes": 5982126080,
+        "peak_worker_rss_bytes": 9624956928,
+        "total_worker_seconds": 39.3957575999666,
+        "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+        "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 674770,
+          "sha256": "5b9d84df459e1f90b7245fb9447362329be7fa970de265e2a9b0243ed569e52f"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 4177,
+          "sha256": "537c283bfcee2cbec54c41a144ca3be293ed4f30bac704c0069e47f882180e7e"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1917,
+          "sha256": "fd5483244da51be0c337abca58ef24e9e08a72b6c60125dfdb67ef1a703fa1b7"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 78,
+          "sha256": "cc8965bfc115e55d65a0666983f538134f5d6c1bd5c4edae7f43596c8cfd3eb7"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 232627,
+          "sha256": "1a6bf07fc3e0954390a5c7bb8f2100da604f39ac908919bb24deecfd815abe15"
+        },
+        {
+          "path": "result.png",
+          "bytes": 792811,
+          "sha256": "2b0ca8c17468cddd64d13e00b27743a2cae5b5d8ea9d1d85aaa888c99f1cfa2b"
+        }
+      ]
+    }
+  ],
+  "preserved_failed_attempt": {
+    "case": "desk-tv20",
+    "model": "lama",
+    "status": "failed",
+    "stages": [
+      {
+        "stage": "LaMa big-lama FP32",
+        "status": "failed",
+        "inference_seconds": 0.0,
+        "total_seconds": 2.773900899977889,
+        "gpu_peak_allocated_bytes": 0,
+        "gpu_peak_reserved_bytes": 0,
+        "error": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint was not an allowed global by default. Please use `torch.serialization.add_safe_globals([pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint])` or the `torch.serialization.safe_globals([pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html."
+      }
+    ],
+    "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+    "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+    "mask_expansion_pixels": 20,
+    "working_size": [
+      1280,
+      960
+    ],
+    "inference_size": [
+      512,
+      384
+    ],
+    "precision": "float32",
+    "accuracy": null,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "source_revision": "786f5936b27fb3dacd2b1ad799e4de968ea697e7",
+    "import_adaptation": {
+      "path": "saicinpainting/utils.py",
+      "before_sha256": "7c3058b4fc1e53b2ba8ec66b8269043dcd803b6ce7d3ca5d88600a1d881d0dab",
+      "after_sha256": "80c6cf105b33a403bb87e1bdc89430ef9b2b8896fa4f3f687c08e36e7f145a08",
+      "change": "Omit unused training-only lightning seed import;generator arithmetic unchanged"
+    },
+    "weights_manifest_sha256": "ef3992a4952d85afef7397aad7c527b663dd4fa071a561d45eec0b6661f68133",
+    "error": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint was not an allowed global by default. Please use `torch.serialization.add_safe_globals([pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint])` or the `torch.serialization.safe_globals([pytorch_lightning.callbacks.model_checkpoint.ModelCheckpoint])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.",
+    "sampled_board_peak_bytes": 970981376,
+    "peak_worker_rss_bytes": 1164193792,
+    "total_worker_seconds": 19.209873600048013,
+    "timing_scope": "Imports,checkpoint/hash/model loading,queue,inference,composition and PNG writes;excludes frozen-case preparation",
+    "board_scope": "Whole GPU including desktop/background,sampled0.5s plus query overhead"
+  },
+  "weights": {
+    "lama": {
+      "author_folder": "1B2x7eQDgecTL0oh3LSIBDGj0fTxs6Ips",
+      "author_file": "11RbsVSav3O-fReBsPHBE1nn8kcFIMnKp",
+      "publisher_sha256": null,
+      "verification": "Author-linked Drive file;size/ZIP CRC and locally computed SHA256,not a publisher checksum",
+      "files": [
+        {
+          "path": "big-lama.zip",
+          "bytes": 381428720,
+          "sha256": "d7161bba4d68b438f9fa7f09dcb750a223804c300c68d214a5e0be16251fba8d"
+        },
+        {
+          "path": "extracted/big-lama/config.yaml",
+          "bytes": 3947,
+          "sha256": "4fdeed49926e13b101c4dd9e193acec9e58677dfdb4ba49dd6a3a8927964e2a7"
+        },
+        {
+          "path": "extracted/big-lama/models/best.ckpt",
+          "bytes": 410046389,
+          "sha256": "fccb7adffd53ec0974ee5503c3731c2c2f1e7e07856fd9228cdcc0b46fd5d423"
+        }
+      ]
+    },
+    "powerpaint": {
+      "repository": "JunhaoZhuang/PowerPaint-v2-1",
+      "revision": "5ae2be3ac38b162df209b7ad5de036d339081e33",
+      "files": [
+        {
+          "path": "PowerPaint_Brushnet/diffusion_pytorch_model.safetensors",
+          "bytes": 3544366408,
+          "sha256": "530f2886ef5bcdf199269ec344155a517639ba64219b85eeb23fd86aab93147f",
+          "publisher_sha256": "530f2886ef5bcdf199269ec344155a517639ba64219b85eeb23fd86aab93147f"
+        },
+        {
+          "path": "PowerPaint_Brushnet/pytorch_model.bin",
+          "bytes": 492401329,
+          "sha256": "73709b4360ca06ef990a67d090e8d81a4310943d67a88845653fc4e9f7f26b65",
+          "publisher_sha256": "73709b4360ca06ef990a67d090e8d81a4310943d67a88845653fc4e9f7f26b65"
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/feature_extractor/preprocessor_config.json",
+          "bytes": 468,
+          "sha256": "5df7e578c37e907a431daf47fd592fc49fa50d23ed4c41285a0a34a58a9d2e06",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/model_index.json",
+          "bytes": 629,
+          "sha256": "fad1e899c73b281617bbd71c5a2c4cd48ff0b4aecb87b9fcc505f3f0d01fb465",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/safety_checker/config.json",
+          "bytes": 692,
+          "sha256": "a968f8e9be9348c59931c3865214083a13831b6b4e27060572e772ae9b5137c3",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/safety_checker/pytorch_model.bin",
+          "bytes": 1216059369,
+          "sha256": "afa7ebf10b23008ecbb81111e9cc8818443e1302a0defaa0a6cbd8cfe310b278",
+          "publisher_sha256": "afa7ebf10b23008ecbb81111e9cc8818443e1302a0defaa0a6cbd8cfe310b278"
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/scheduler/scheduler_config.json",
+          "bytes": 379,
+          "sha256": "5b2ecb7c5ffe47b9f6c701c1e08355bbdc3e5a2554e3c021afebcbaeade106f6",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/text_encoder/config.json",
+          "bytes": 560,
+          "sha256": "8d0235715cdd6e7d462d9af4ed17758f72929eed171a5119ab5d014965a10310",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/text_encoder/pytorch_model.bin",
+          "bytes": 492304313,
+          "sha256": "ccf6d26500a883b3e7227d2f10292bee7fe078f26cb1afef46eee26252805f0b",
+          "publisher_sha256": "ccf6d26500a883b3e7227d2f10292bee7fe078f26cb1afef46eee26252805f0b"
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/tokenizer/merges.txt",
+          "bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/tokenizer/special_tokens_map.json",
+          "bytes": 588,
+          "sha256": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/tokenizer/tokenizer_config.json",
+          "bytes": 705,
+          "sha256": "6bdcee9ccce2a16ca2b4c0c5ed00b42c50ea225f4472a8c4c1e963a2902c2881",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/tokenizer/vocab.json",
+          "bytes": 1059962,
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/unet/config.json",
+          "bytes": 1784,
+          "sha256": "60095133023e7535eb92a334c86d5a1d17d11b0038df02cd81cde88f9ed58a0d",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/unet/diffusion_pytorch_model.bin",
+          "bytes": 3438354725,
+          "sha256": "c8dac118ff5749ca65298f1546ec23d3fec876cded41f9559fcd863e30d969f4",
+          "publisher_sha256": "c8dac118ff5749ca65298f1546ec23d3fec876cded41f9559fcd863e30d969f4"
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/vae/config.json",
+          "bytes": 606,
+          "sha256": "f4cbaf7e77439edf3860f15622d0c3db6e7c5ce3c716de8eca585d8a7d938425",
+          "publisher_sha256": null
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/vae/diffusion_pytorch_model.bin",
+          "bytes": 334707473,
+          "sha256": "9428a7d3cab924439bbba9f2c3e5128d466f9dffd9c12ed7098ae288a5bfe8bd",
+          "publisher_sha256": "9428a7d3cab924439bbba9f2c3e5128d466f9dffd9c12ed7098ae288a5bfe8bd"
+        }
+      ]
+    }
+  },
+  "privacy": "Owner image/mask/results remain local;only hashes and compute metrics committed"
+}

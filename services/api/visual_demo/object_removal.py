@@ -6,6 +6,7 @@ import re
 import subprocess
 import threading
 import uuid
+from typing import Literal
 
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
@@ -27,6 +28,19 @@ class RemoveRequest(BaseModel):
     segmentation_id: str
     selected_ids: list[StrictInt] = Field(min_length=1, max_length=64)
     grow: int = Field(default=5, ge=0, le=20, strict=True)
+    model: Literal['sd-controlnet','lama','powerpaint'] = 'sd-controlnet'
+
+
+def model_registry(root):
+    source = Path(__file__).resolve().parents[3]
+    registry = read_json(source / 'configs/removal_models.json')['models']
+    records=[]
+    for item in registry:
+        executable = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
+        available = item['enabled'] and (root / item['environment'] / executable).is_file() and (root / item['manifest']).is_file()
+        records.append({'id':item['id'],'name':item['name'],'available':bool(available),
+            'note': 'Ready' if available else 'Not enabled or local runtime/weights unavailable'})
+    return records
 
 
 class ObjectJobs:
@@ -54,9 +68,13 @@ class ObjectJobs:
                 write_json(path, value)
 
     def submit(self, operation, request):
-        interpreter = self.store.root / ('.venv-defurnish/Scripts/python.exe' if os.name == 'nt' else '.venv-defurnish/bin/python')
+        model = request.get('model','sd-controlnet') if operation=='remove' else 'sd-controlnet'
+        environment = {'sd-controlnet':'.venv-defurnish','lama':'.venv-lama','powerpaint':'.venv-powerpaint'}[model]
+        interpreter = self.store.root / environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         if not interpreter.is_file():
             raise HTTPException(503, 'Isolated defurnishing environment is missing')
+        if operation=='remove' and model!='sd-controlnet' and not next(m['available'] for m in model_registry(self.store.root) if m['id']==model):
+            raise HTTPException(503, 'Removal model is not enabled or weights are unavailable')
         try:
             if operation == 'segment':
                 self.store.input(request['input_id'])
@@ -111,6 +129,10 @@ def register(app, store, runner, static):
     @app.get('/phase1c')
     def page():
         return FileResponse(static / 'phase1c/index.html')
+
+    @app.get('/api/phase1c/models')
+    def models():
+        return model_registry(store.root)
 
     @app.post('/api/phase1c/segment', status_code=202)
     def segment(body: SegmentRequest):

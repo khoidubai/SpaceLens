@@ -325,3 +325,23 @@ decisions require evidence from the technical survey and owner acceptance.
 - Consequence:survey does not authorize installing all candidates or replacing
   live1C. Preserve baseline runtime/settings and require actual memory/quality
   evidence for promotion. See PHASE1C_INPAINTING.md and source-audit.json.
+
+## ADR-0019 — Measured1C removal adapters and conditional promotion
+
+- Date:2026-12-14 Asia/Taipei. Status:owner-authorized pilots executed.
+- Decision:independent LaMa/PowerPaint environments and pinned pristine official
+  sources. Strict pretrained loading,original learned PowerPaint task tokens,
+  enabled safety checker and explicit component CPU offload. Keep original
+  SD-ControlNet runtime/default and all1A/1B behavior unchanged.
+- Evidence:6successful matched runs on frozen owner/official Desk image+mask20;
+  no OOM,actual GPU allocation/times and outside-mask preservation verified.
+  One original LaMa load failure is retained. No fake model or unrestricted
+  pickle workaround. Original legacy metadata explicitly allowlisted.
+- Promote LaMa only as an experimental optional1C model:TV removed but surrounding
+  poster texture extends incorrectly. PowerPaint fits8GB but synthesizes unwanted
+  contents on Desk;keep disabled in registry pending quality review. Memory
+  feasibility is separate from quality acceptance;no accuracy without reference.
+- Working mask expansion20px is identical within each case;512px native profiles
+  differ in architecture/task prompts. Do not present timings as repeated speed
+  rankings or claim full-room restoration. Owner result images remain local.
+- See PHASE1C_003.md,phase1c-003/validation.json and latest handoff.

@@ -58,6 +58,11 @@ accuracy requires a documented reference/alignment protocol. GPU work is sequent
 
 ## Shared working rules
 
+Owner authorizes PHASE1C-003:execute LaMa and PowerPaint v2-1 in separate
+environments,on matched real inputs and radius20masks,measure actual VRAM/time,
+and expose viable models in1C after quality review. Preserve1A/1B,existing
+environments and historical outputs. No other surveyed model or training implied.
+
 Owner authorizes PHASE1C-001: separate single-image DINO/SAM2.1 instance selection
 and selected-mask SD1.5/ControlNet inpainting page. Reuse verified isolated
 defurnishing runtime;no3D required. Inspect actual masks/results;recognition is

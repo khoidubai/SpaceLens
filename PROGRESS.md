@@ -2,6 +2,24 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1C-003 executed LaMa and PowerPaint v2.1 in two new independent environments.
+Six real matched runs: latest owner's working image/mask20 and public Desk TV,
+each against SD-ControlNet,LaMa and PowerPaint. Owner case inference/worker/peak
+allocated:LaMa0.340s/6.057s/0.3203GiB;PowerPaint19.869s/39.396s/4.4038GiB.
+No OOM;strict pretrained restoration and identical frozen hashes verified.
+One initial LaMa restricted-loading failure retained;real metadata allowlist
+resolved it without unrestricted pickle or dummy classes. PowerPaint's learned
+tokens,legacy position buffer and explicit CPU offload preserved. No training.
+LaMa optionally enabled as experimental in1C;SD remains default. PowerPaint
+memory fits but public TV result generates object-like contents,so quality
+promotion held. LaMa removes TV but extends poster texture;no accuracy claim.
+Browser actual upload/29proposals/LaMa20px removal/downloads/EN-VI PASS;2new
+artifact checks preserve all outside-mask pixels.64Python/13Node tests PASS.
+1A/1B sources/configs/environments unchanged;one loopback server on8765.
+Private captures/results local only;portable hashes/metrics in phase1c-003.
+See research/experiments/PHASE1C_003.md and PHASE1C-003-windows-01.md.
+Next:owner reviews masks/results;PowerPaint remains held pending better evidence.
+
 PHASE1C-002 survey completed after owner reports expansion20px helps. Current
 1280->512resize means20working pixels become about8model pixels. Propose mask
 brush/relative dilation,context ROI and bounded feathering as separate experiments.

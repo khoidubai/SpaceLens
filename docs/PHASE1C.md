@@ -6,6 +6,14 @@ existing reconstruction/proposal page. No room geometry or dimensions are inferr
 
 ## Use
 
+Latest model update:PHASE1C-003 adds a removal-model selector. SD-ControlNet
+remains default;LaMa is selectable as experimental. PowerPaint v2.1 fits the
+tested8GB profiles but is disabled pending quality review. Refresh this page
+after updating server/source. Model choice applies after segmentation;it does
+not change the detector or SAM masks. Both new runtimes are separate;setup and
+real matched20px measurements are in
+[PHASE1C_003](../research/experiments/PHASE1C_003.md).
+
 1. Upload one JPEG/PNG. Existing upload limits apply:20MiB,50MP,minimum32px,
    aspect ratio1:2–2:1. Convert phone HEIC to JPEG first.
 2. Click Detect & segment. GroundingDINO proposes objects;SAM2.1 creates a
@@ -32,14 +40,18 @@ There is no claim to detect every object or automatically empty an entire room.
 
 ## Runtime and interfaces
 
-Reuses verified local GroundingDINO-Tiny,SAM2.1-Hiera-Tiny and SD1.5-inpainting
-with Canny ControlNet from `.venv-defurnish`. No downloads,new dependencies or
-training. SegFormer union masks used in older3D pilots are not used for instance
+The original/default path reuses verified local GroundingDINO-Tiny,SAM2.1-Hiera-Tiny and SD1.5-inpainting
+with Canny ControlNet from `.venv-defurnish`. PHASE1C-003 separately adds the
+two runtimes documented above;no training. SegFormer union masks used in older3D pilots are not used for instance
 selection here. Component pins/licenses/Windows lock remain in
 `configs/defurnishing.json`, `environments/windows/defurnishing/` and prior survey.
 
 `POST /api/phase1c/segment`:input_id,threshold(.1–.8),optional categories.
 `POST /api/phase1c/remove`:completed segmentation_id,selected_ids,grow(0–20).
+Optional `model` is `sd-controlnet` (legacy default),`lama`,or `powerpaint`.
+`GET /api/phase1c/models` reports current registry/local availability. Disabled
+or unavailable candidates cannot be submitted. New adapters use their own
+interpreters and verified manifests;no change to the SD inference branch.
 Both return202 durable job IDs. Poll `GET /api/phase1c/jobs/{id}` for status,
 objects and measurements. Artifact route serves only a fixed image/JSON allowlist.
 Shared in-process GPU lock and cross-process lease serialize inference with Lab
@@ -53,6 +65,12 @@ and historical profiles remain unchanged for old callers. Inferred filling may
 still redraw unwanted objects. Initial25step pilot is retained separately.
 
 ## Actual validation snapshot
+
+The following snapshot is historical PHASE1C-001. Later PHASE1C-003 measured
+six matched real runs and separately completed browser LaMa selection,20px
+removal and both downloads. Public TV output improves removal with LaMa but
+continues poster texture incorrectly;PowerPaint invents contents. No model
+recovers verified hidden architecture. See the newer report above.
 
 RTX4060 Laptop8GB,Windows11,Python3.12.10.8actual GPU jobs on one official Desk
 photograph:3segmentations and5removals. Official4032x3024 input became1280x960.

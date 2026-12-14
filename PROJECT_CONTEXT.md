@@ -1,5 +1,15 @@
 # Project context
 
+- Latest1C execution (PHASE1C-003,owner authorized):LaMa and PowerPaint v2.1
+  both ran on RTX4060 Laptop8GB in independent environments,on identical real
+  images/masks20px,plus SD reference. Measured peaks0.3203–0.3628GiB LaMa and
+  4.4038–4.4505GiB PowerPaint;no OOM.1C now has a model selector with SD default
+  and experimental LaMa enabled. PowerPaint is disabled pending quality review:
+  its Desk result invents object-like contents. LaMa also has texture artifacts.
+  Owner image payloads remain local;no ground-truth accuracy.1A/1B unchanged.
+  See PHASE1C_003.md,ADR-0019 and latest handoff. This supersedes the earlier
+  survey-only/pause statements for these two explicitly authorized pilots.
+
 - Latest1C survey (PHASE1C-002):owner reports20px mask expansion improves their
   result. Proposed new comparisons:LaMa and PowerPaint v2-1 first,ObjectClear
   conditionally for higher-memory SDXL/effect removal. Pins/HEAD checks recorded;

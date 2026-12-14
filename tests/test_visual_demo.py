@@ -69,6 +69,14 @@ class VisualDemoTests(unittest.TestCase):
         finally:
             self.app.state.runner.gpu_lock.release()
 
+    def test_phase1c_removal_registry_is_explicit_and_missing_models_disabled(self):
+        entries=self.client.get('/api/phase1c/models').json()
+        self.assertEqual({m['id'] for m in entries},{'sd-controlnet','lama','powerpaint'})
+        self.assertTrue(all(not m['available'] for m in entries))
+        response=self.client.post('/api/phase1c/remove',json={
+            'segmentation_id':'a'*32,'selected_ids':[1],'grow':20,'model':'../unapproved'})
+        self.assertEqual(response.status_code,422)
+
     def test_manual_room_editor_is_separate_from_reconstruction(self):
         for url in ['/', '/room-editor']:
             response = self.client.get(url)
