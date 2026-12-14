@@ -2,6 +2,16 @@
 
 ## Actual pilot status — 14 December 2026
 
+Latest: [MVInpainter-F256 pilot](../research/experiments/PHASE1B_004.md) has
+actually run2/4/8view profiles in a separate native environment. No OOM;
+peak allocated3.9259–5.2610GiB. Official selective shoe removal is promising;
+full-furniture Desk results and consistency improvements are mixed. Edited first
+view is fixed. Real comparison images/metrics and appearance-only GLBs are saved.
+Prototype improvements are useful evidence while complete-room acceptance stays
+open.1A/app/old1B remain unchanged. Next: cleaner anchors/masks and overlapping
+captures; see PHASE1B-004 handoff. No new inference button is added by this trial.
+
+Previous core pilot:
 The owner-approved core pretrained stack has now run in an isolated native
 Windows runtime. Memory feasibility passed on RTX4060 8GB; empty-room quality
 failed. **Conditional1B integration is held**, so the page below remains the old
@@ -41,7 +51,8 @@ Acceptance requires a real furnished scene, actual furniture removal in3D,
 architecture retained and coherent during orbit, unresolved/inferred surfaces
 visible for review, and editable exports. Raw inference, successful UI tests or
 a user-dimensioned rectangular shell alone are insufficient. No quality/runtime
-measurements for this corrected pipeline exist yet.
+measurements establish complete-room correctness yet; partial execution metrics
+are available in the linked pilot reports.
 
 Next is acceptance and execution of a surveyed implementation plan for semantic
 separation,3D removal and structural completion. No additional architecture is

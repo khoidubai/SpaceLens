@@ -2,6 +2,32 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1B-004 completed the owner's MVInpainter trial. Independent native
+`.venv-mvinpainter`, pinned full F256/RAFT weights verified;4real GPU runs plus
+2matched SD256 baselines.2views peak allocated3.9259GiB,4views4.3716GiB,
+8views5.2610GiB (whole-board sampled7.0781GiB); no OOM. MV inference12.541–16.785s,
+worker31.715–59.607s; these are individual appearance trials excluding prior
+reconstruction/reference generation, not complete empty-room latency.
+
+Official sample: shoes removed across target views with generally coherent rug
+continuation; useful selective-removal prototype. Desk: furniture-like forms
+remain; matched256 photometric discrepancy worsens forward55.390->62.013 and
+improves reverse62.360->44.857. This proxy is not accuracy. First edited anchor
+is fixed and already flawed on Desk. No full-room quality claim or new geometry.
+Actual paired screenshots/contact sheets and Desk GLB/PLY exports are local;
+portable hashes/metrics in phase1b-004/validation.json. Preserved two failed
+inference attempts and documented native import/PyTorch compatibility fixes.
+
+Validation:60Python tests PASS,4actual artifact validations/2matched comparisons
+PASS,dependency check/repo guard/diff check PASS. Live1A and existing1B HTTP200
+byte-identical; all application and baseline paths unchanged versus base54f480c.
+No service restart/UI integration. Corrected1B remains unfinished; prototype
+progress remains valuable. Next PHASE1B-005: clean reference/masks and controlled
+overlapping captures, then larger furniture targets and3D validation. See
+research/experiments/PHASE1B_004.md and PHASE1B-004-windows-01.md for resume steps.
+
+### Previous core-stack pilot
+
 PHASE1B-003: owner accepted approved core stack for actual execution. Separate
 native `.venv-defurnish` installed/locked; pretrained files SHA verified, inference
 offline.2mask-only+4full sequential GPU pilots on official House,Office,paired Desk.

@@ -260,3 +260,26 @@ decisions require evidence from the technical survey and owner acceptance.
 - Revisit: PHASE1B-004 method review,then actual coherent3D quality evidence;
   only then conditional UI integration/E2E. New architecture/training requires
   its own survey/authorization. See PHASE1B_003.md and PHASE1B-003-windows-01.md.
+
+## ADR-0015 — Isolated MVInpainter pilot and incremental quality evidence
+
+- Date:2026-12-14 Asia/Taipei. Status: owner-authorized pilot executed.
+- Context: owner requests actual MVInpainter tests,measured VRAM and preserved1A,
+  and values partial research improvement despite imperfect empty-room outputs.
+- Decision: execute official pinned F256/RAFT in a new independent native env;
+  record necessary compatibility copies/hashes and strict pretrained restoration.
+  Compare identical Desk views/masks/fixed edited references against prior output
+  and a real matched256 SD-ControlNet baseline without forced texture reprojection.
+  Test official4/8view removal samples separately,with explicit provenance.
+- Evidence:4successful2/4/8view profiles,peak allocated3.9259/4.3716/5.2610GiB;
+  2matched baselines,2preserved failed attempts,60passing tests. Author-sample shoes
+  remove coherently;Desk removal remains poor and consistency proxy is mixed.
+  See PHASE1B_004.md and immutable payload hashes in phase1b-004/validation.json.
+- Consequences: partial improvements are publishable prototype observations;
+  distinguish selective removal,memory feasibility,consistency proxies and final
+  whole-room quality. No ground-truth accuracy. Fixed reference is an explicit
+  input,not an automatically solved clean room. Appearance GLBs reuse old partial
+  inferred geometry; they do not establish new MV geometry. Keep1A/app and baseline
+  environments unchanged. No silent OOM fallback or training introduced.
+- Next: cleaner anchors,reviewable masks and overlapping captures before expanding
+  removal area and validating3D architecture. Corrected1B acceptance stays open.

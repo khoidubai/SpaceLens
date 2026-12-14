@@ -93,6 +93,12 @@ ControlNet GPU feasibility runs, actual memory/timing and conditional1B integrat
 if viable. Preserve1A and all baseline runtimes. This explicit instruction
 supersedes the survey-only restriction for these components, not new training.
 
+Owner now authorizes a separate MVInpainter-F pretrained pilot (PHASE1B-004),
+actual RTX4060 memory/time and matched-view comparison with prior results.
+Assess incremental improvement as well as limitations; full-room completion is
+not the only useful research result. Keep1A and baseline environments unchanged.
+No training or automatic promotion of a partial image result to verified3D.
+
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
   Machine labels describe execution capability, not separate long-lived forks.
 - Never work directly on `main` after bootstrap. Do not force-push a branch

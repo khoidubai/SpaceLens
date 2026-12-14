@@ -1,0 +1,42 @@
+{
+  "schema_version": "spacelens.mvinpainter-config/1.0",
+  "source_repository": "https://github.com/ewrfcas/MVInpainter.git",
+  "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+  "weights_repository": "ewrfcas/MVInpainter",
+  "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+  "files": [
+    {
+      "path": "mvinpainter_f_256.zip",
+      "size": 4464945535,
+      "lfs": {
+        "sha256": "1213340cbfa9d3e36701b48dc55717ddc1f9cb2795bd7e9af94c92e861120073",
+        "size": 4464945535,
+        "pointerSize": 135
+      }
+    },
+    {
+      "path": "raft_8x2_100k_mixed_368x768.pth",
+      "size": 63286168,
+      "lfs": {
+        "sha256": "aa69222a8ebecef5a588ad01fa83391617e5bdb63c8d75bb2779e93ea9f6dec8",
+        "size": 63286168,
+        "pointerSize": 133
+      }
+    }
+  ],
+  "base_sd_path": "models/defurnishing/inpaint",
+  "source_local": ".cache/vendor/MVInpainter",
+  "checkpoint_local": "models/mvinpainter",
+  "profile": {
+    "id": "mv-f256-eight-view-fp16-official-room-v1",
+    "image_size": 256,
+    "frame_count": 8,
+    "inference_steps": 50,
+    "guidance_scale": 1.0,
+    "seed": 42,
+    "precision": "fp16",
+    "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+    "reference_policy": "official author-provided edited first-view reference; not ground truth",
+    "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+  }
+}

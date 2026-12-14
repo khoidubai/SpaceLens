@@ -1,0 +1,23 @@
+# Separate native Python3.12 inference compatibility runtime; no training stack.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+diffusers==0.29.2
+transformers==4.37.0
+accelerate==0.30.1
+peft==0.8.2
+huggingface-hub==0.34.4
+safetensors==0.7.0
+numpy==1.26.4
+scipy==1.15.3
+opencv-python==4.11.0.86
+Pillow==11.3.0
+einops==0.8.1
+omegaconf==2.3.0
+easydict==1.13
+psutil==7.1.3
+mmcv==1.7.2
+mmflow==0.5.2
+yapf==0.40.1
+setuptools==75.8.0
+wheel==0.48.0

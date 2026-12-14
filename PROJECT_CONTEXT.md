@@ -16,6 +16,15 @@
   full-profile peak allocated<=3.2436GiB; memory fits, but generated room quality
   failed. No conditional1B integration/app change;1A remains intact. Corrected1B
   is still unfinished. See research/experiments/PHASE1B_003.md,ADR-0014 and handoff.
+- Latest execution, PHASE1B-004: owner-approved isolated MVInpainter-F256 native
+  compatibility port ran2/4/8 genuine views on RTX4060 Laptop8GB. Peak allocated
+  3.9259/4.3716/5.2610GiB; no OOM. Author-sample shoe removal is promising across
+  views; difficult Desk furniture removal/consistency improvements are mixed.
+  First edited view is held fixed, not ground truth. Actual comparison images,
+  timings, failure records and appearance-only reused-geometry GLBs exist.
+  See PHASE1B_004.md, phase1b-004/validation.json and ADR-0015. No app/1A/1B changes.
+  Prototype gains are useful evidence; complete empty-room reconstruction remains
+  unfinished. Next: cleaner anchors/masks and controlled overlapping captures.
 - Goal: research a mobile capture, 3D reconstruction and interactive interior
   design workflow, with reproducible evaluation and a usable mobile client.
 - Windows responsibilities: GPU computing, training, computer vision,

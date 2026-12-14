@@ -1,0 +1,2091 @@
+{
+  "task": "PHASE1B-004",
+  "ground_truth_available": false,
+  "accuracy": null,
+  "runs": {
+    "desk-forward-003": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "completed_appearance_pilot",
+      "started_utc": "2026-12-14T04:02:54.145267+00:00",
+      "case": "desk",
+      "view_order": [
+        0,
+        1
+      ],
+      "config_sha256": "c39ae420449f2c31ddbd48c23921d7ea3b6ee4709ca04c85b5e11c246dfdee13",
+      "profile": {
+        "id": "mv-f256-two-view-fp16-v1",
+        "image_size": 256,
+        "frame_count": 2,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "prior SD-ControlNet generated view0, held fixed; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": false,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 3.9345663000131026,
+          "total_seconds": 3.939799400017364,
+          "gpu_peak_allocated_bytes": 102523904,
+          "gpu_peak_reserved_bytes": 130023424
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "completed",
+          "inference_seconds": 16.785314200009452,
+          "loading_and_verification_seconds": 12.015676399983931,
+          "total_seconds": 28.935511799994856,
+          "gpu_peak_allocated_bytes": 4215352832,
+          "gpu_peak_reserved_bytes": 4471128064
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/source-rgb.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/source-rgb.png"
+      ],
+      "masks": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/furniture-mask.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/furniture-mask.png"
+      ],
+      "reference": "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/empty-rgb.png",
+      "pytorch_compatibility": {
+        "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+        "path": "models/animatediff/animatediff_unet_models.py",
+        "original_sha256": "a2443d245563e03899814dd656b7ab4fb3c2f06430fcf63ec53f38e21ba2d942",
+        "modified_sha256": "4f0c0d56463e7ee87364ed0d5920f431370f55f40bcdaa3dd71fcdbba9e97df4",
+        "change": "Clone RHS of two overlapping token shifts to preserve intended copy semantics on PyTorch2.7"
+      },
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "input_transforms": [
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+          "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+        },
+        {
+          "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+          "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+        }
+      ],
+      "reference_sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        1,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "scheduler": {
+        "prediction_type": "epsilon",
+        "beta_schedule": "scaled_linear",
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "clip_sample": false,
+        "steps_offset": 1
+      },
+      "safety_flags": [
+        false,
+        false
+      ],
+      "worker_peak_rss_bytes": 4304859136,
+      "sampled_board_peak_used_bytes": 4932501504,
+      "board_sample_count": 89,
+      "total_worker_seconds": 59.60709269999643,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead",
+      "comparison": {
+        "comparison": {
+          "prior_sd512_with_reprojection": {
+            "visible_removed_support_pixels": 30004,
+            "reprojection_rgb_mae_0_255": 1.1407145713904814,
+            "median_pixel_rgb_mae": 0.0
+          },
+          "matched_sd256_no_reprojection": {
+            "visible_removed_support_pixels": 30004,
+            "reprojection_rgb_mae_0_255": 55.39039239212549,
+            "median_pixel_rgb_mae": 49.0
+          },
+          "mv256_no_reprojection": {
+            "visible_removed_support_pixels": 30004,
+            "reprojection_rgb_mae_0_255": 62.01322045949429,
+            "median_pixel_rgb_mae": 53.333333333333336
+          }
+        },
+        "geometry": {
+          "triangles": 159906,
+          "inferred_triangles": 67370,
+          "vertices": 84962,
+          "point_count": 342897,
+          "glb_bytes": 4214236,
+          "ply_bytes": 5486595
+        },
+        "scope": "Same actual two views,masks,fixed edited anchor; matchedSD andMV256,no explicit texture warp. Prior512 output additionally used depth reprojection.",
+        "limitations": [
+          "Predicted uncalibrated poses/depth and view-dependent lighting confound photometric discrepancy",
+          "Lower discrepancy can result from blur; this is not accuracy or proof of furniture removal",
+          "Anchor image is generated prior output,not an empty ground-truth reference",
+          "GLB preserves prior partial completed geometry; MVInpainter does not reconstruct new geometry"
+        ],
+        "original_pixels_preserved_outside_target_mask": true,
+        "calibrated_dimensions": null,
+        "artifacts": [
+          {
+            "path": "comparison.png",
+            "bytes": 1361862,
+            "sha256": "4935e21451ae90a2af78a09df7494629730ec763117e7476d0ecd8f4c7165238"
+          },
+          {
+            "path": "empty.glb",
+            "bytes": 4214236,
+            "sha256": "977e522bd06c6076e39fee2578d926d4577376f13757467280662a175713f638"
+          },
+          {
+            "path": "empty.ply",
+            "bytes": 5486595,
+            "sha256": "6ab411ac9653b4706264ca4621adc04e3233876014d12059237cab112a13cab5"
+          },
+          {
+            "path": "flows.npy",
+            "bytes": 786560,
+            "sha256": "414daa12e52301f4b7974cac18368d8d65ccedca93b2e2b43ee5e3d4bb74d321"
+          },
+          {
+            "path": "generated-00.png",
+            "bytes": 93715,
+            "sha256": "8b1de7378fdddd8c00ba89d66134b1ed1cd1c35cac22219485f6b7f5e5833bd8"
+          },
+          {
+            "path": "generated-01.png",
+            "bytes": 110904,
+            "sha256": "3a21e6f63af63d9065dec0d37ab2a7132671958149257d82f185a14773b2ea6f"
+          },
+          {
+            "path": "input-00.png",
+            "bytes": 77134,
+            "sha256": "37175761056c33210d1818e943f92bcd5323e73a98217a6d5748e9514738cabc"
+          },
+          {
+            "path": "input-01.png",
+            "bytes": 84126,
+            "sha256": "6c4e0414d25cb88005e864552c5f469582ad31610af070227abab3fac1063b3d"
+          },
+          {
+            "path": "mask-00.png",
+            "bytes": 1593,
+            "sha256": "9e3955a9ccca0eafd2011c6f1fd82f6d38b4acd03e97d7eb08641d0270761a41"
+          },
+          {
+            "path": "mask-01.png",
+            "bytes": 1193,
+            "sha256": "8b9fd7630f1196c45c1f7d97a28ed05fcbbe4c9282c7d15a14d2073fc6929478"
+          },
+          {
+            "path": "metrics.json",
+            "bytes": 5849,
+            "sha256": "433ee127c663b9e82a8613ec91e0a962f986cbb1028a654e1163c192bf8279b0"
+          },
+          {
+            "path": "output-00.png",
+            "bytes": 287026,
+            "sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc"
+          },
+          {
+            "path": "output-01.png",
+            "bytes": 304879,
+            "sha256": "8f8718c3484db722f1dd39e0ea7539829c2cccf3bdbda4420f2a71d6ed653622"
+          },
+          {
+            "path": "progress.json",
+            "bytes": 75,
+            "sha256": "a42a102e51356268f41c524c8367f1359da7aa8d1fde2aeb4f999e437a681f56"
+          },
+          {
+            "path": "reference.png",
+            "bytes": 78244,
+            "sha256": "a2c503fe893f120062d7b7a5c7090f78ec10d2f9bdf0174debc583558133983e"
+          }
+        ]
+      },
+      "matched_baseline": {
+        "status": "completed_matched_baseline",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 14.212867099995492,
+            "loading_and_verification_seconds": 5.340490200003842,
+            "total_seconds": 19.57152739999583,
+            "gpu_peak_allocated_bytes": 3357307392,
+            "gpu_peak_reserved_bytes": 3474980864
+          }
+        ],
+        "profile": {
+          "id": "sd-controlnet-matched256-50step-referencefixed-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 256,
+          "steps": 50,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "reference_sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc",
+        "input_hashes": [
+          {
+            "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+            "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+          },
+          {
+            "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+            "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+          }
+        ],
+        "appearance_worker_seconds": 55.46451560000423,
+        "scope": "Baseline at256,50steps,one target; fixed reference,no cross-view reprojection; includes loading/hash validation,excludes imports"
+      },
+      "artifact_manifest": [
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/comparison.json",
+          "bytes": 3667,
+          "sha256": "0881b8a0a95658866832cc52650fc53a58a403ea8983b5b44a084d168f5be489"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/comparison.png",
+          "bytes": 1361862,
+          "sha256": "4935e21451ae90a2af78a09df7494629730ec763117e7476d0ecd8f4c7165238"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/empty.glb",
+          "bytes": 4214236,
+          "sha256": "977e522bd06c6076e39fee2578d926d4577376f13757467280662a175713f638"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/empty.ply",
+          "bytes": 5486595,
+          "sha256": "6ab411ac9653b4706264ca4621adc04e3233876014d12059237cab112a13cab5"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/flows.npy",
+          "bytes": 786560,
+          "sha256": "414daa12e52301f4b7974cac18368d8d65ccedca93b2e2b43ee5e3d4bb74d321"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/generated-00.png",
+          "bytes": 93715,
+          "sha256": "8b1de7378fdddd8c00ba89d66134b1ed1cd1c35cac22219485f6b7f5e5833bd8"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/generated-01.png",
+          "bytes": 110904,
+          "sha256": "3a21e6f63af63d9065dec0d37ab2a7132671958149257d82f185a14773b2ea6f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/input-00.png",
+          "bytes": 77134,
+          "sha256": "37175761056c33210d1818e943f92bcd5323e73a98217a6d5748e9514738cabc"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/input-01.png",
+          "bytes": 84126,
+          "sha256": "6c4e0414d25cb88005e864552c5f469582ad31610af070227abab3fac1063b3d"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/mask-00.png",
+          "bytes": 1593,
+          "sha256": "9e3955a9ccca0eafd2011c6f1fd82f6d38b4acd03e97d7eb08641d0270761a41"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/mask-01.png",
+          "bytes": 1193,
+          "sha256": "8b9fd7630f1196c45c1f7d97a28ed05fcbbe4c9282c7d15a14d2073fc6929478"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/metrics.json",
+          "bytes": 5849,
+          "sha256": "433ee127c663b9e82a8613ec91e0a962f986cbb1028a654e1163c192bf8279b0"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/output-00.png",
+          "bytes": 287026,
+          "sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/output-01.png",
+          "bytes": 304879,
+          "sha256": "8f8718c3484db722f1dd39e0ea7539829c2cccf3bdbda4420f2a71d6ed653622"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/progress.json",
+          "bytes": 75,
+          "sha256": "a42a102e51356268f41c524c8367f1359da7aa8d1fde2aeb4f999e437a681f56"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-forward-003/reference.png",
+          "bytes": 78244,
+          "sha256": "a2c503fe893f120062d7b7a5c7090f78ec10d2f9bdf0174debc583558133983e"
+        }
+      ]
+    },
+    "desk-reverse-001": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "completed_appearance_pilot",
+      "started_utc": "2026-12-14T04:05:41.006618+00:00",
+      "case": "desk",
+      "view_order": [
+        1,
+        0
+      ],
+      "config_sha256": "c39ae420449f2c31ddbd48c23921d7ea3b6ee4709ca04c85b5e11c246dfdee13",
+      "profile": {
+        "id": "mv-f256-two-view-fp16-v1",
+        "image_size": 256,
+        "frame_count": 2,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "prior SD-ControlNet generated view0, held fixed; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": true,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 2.881253400002606,
+          "total_seconds": 2.8934931000112556,
+          "gpu_peak_allocated_bytes": 102523904,
+          "gpu_peak_reserved_bytes": 130023424
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "completed",
+          "inference_seconds": 15.752286000002641,
+          "loading_and_verification_seconds": 10.46227540000109,
+          "total_seconds": 26.37214170000516,
+          "gpu_peak_allocated_bytes": 4215352832,
+          "gpu_peak_reserved_bytes": 4471128064
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/source-rgb.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/source-rgb.png"
+      ],
+      "masks": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/furniture-mask.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/furniture-mask.png"
+      ],
+      "reference": "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/empty-rgb.png",
+      "pytorch_compatibility": {
+        "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+        "path": "models/animatediff/animatediff_unet_models.py",
+        "original_sha256": "a2443d245563e03899814dd656b7ab4fb3c2f06430fcf63ec53f38e21ba2d942",
+        "modified_sha256": "4f0c0d56463e7ee87364ed0d5920f431370f55f40bcdaa3dd71fcdbba9e97df4",
+        "change": "Clone RHS of two overlapping token shifts to preserve intended copy semantics on PyTorch2.7"
+      },
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "reference_original_size": [
+        518,
+        392
+      ],
+      "input_transforms": [
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+          "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+        },
+        {
+          "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+          "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+        }
+      ],
+      "reference_sha256": "1e5cf097c8b2865e3526d34e39dfe5c056ba808f2f63c0f509ab92a8cae47542",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        1,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "scheduler": {
+        "prediction_type": "epsilon",
+        "beta_schedule": "scaled_linear",
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "clip_sample": false,
+        "steps_offset": 1
+      },
+      "safety_flags": [
+        false,
+        false
+      ],
+      "worker_peak_rss_bytes": 3984236544,
+      "sampled_board_peak_used_bytes": 5302648832,
+      "board_sample_count": 81,
+      "total_worker_seconds": 54.78092079999624,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead",
+      "comparison": {
+        "comparison": {
+          "prior_sd512_with_reprojection": {
+            "visible_removed_support_pixels": 15359,
+            "reprojection_rgb_mae_0_255": 6.757037133493934,
+            "median_pixel_rgb_mae": 0.0
+          },
+          "matched_sd256_no_reprojection": {
+            "visible_removed_support_pixels": 15359,
+            "reprojection_rgb_mae_0_255": 62.359572020747876,
+            "median_pixel_rgb_mae": 58.666666666666664
+          },
+          "mv256_no_reprojection": {
+            "visible_removed_support_pixels": 15359,
+            "reprojection_rgb_mae_0_255": 44.85660958829785,
+            "median_pixel_rgb_mae": 36.666666666666664
+          }
+        },
+        "geometry": {
+          "triangles": 159906,
+          "inferred_triangles": 67370,
+          "vertices": 84962,
+          "point_count": 342897,
+          "glb_bytes": 4221656,
+          "ply_bytes": 5486595
+        },
+        "scope": "Same actual two views,masks,fixed edited anchor; matchedSD andMV256,no explicit texture warp. Prior512 output additionally used depth reprojection.",
+        "limitations": [
+          "Predicted uncalibrated poses/depth and view-dependent lighting confound photometric discrepancy",
+          "Lower discrepancy can result from blur; this is not accuracy or proof of furniture removal",
+          "Anchor image is generated prior output,not an empty ground-truth reference",
+          "GLB preserves prior partial completed geometry; MVInpainter does not reconstruct new geometry"
+        ],
+        "original_pixels_preserved_outside_target_mask": true,
+        "calibrated_dimensions": null,
+        "artifacts": [
+          {
+            "path": "comparison.png",
+            "bytes": 1275270,
+            "sha256": "edcd81f4adf97900197053b93b7aa7c19eeea605d182c57481904d0e24ec1401"
+          },
+          {
+            "path": "empty.glb",
+            "bytes": 4221656,
+            "sha256": "2662660934e71cf0c694a00be4b889ffe008366d2de15f6dd7132f7e61899576"
+          },
+          {
+            "path": "empty.ply",
+            "bytes": 5486595,
+            "sha256": "1b64f8957719fe81a0aa6569d7eeb94e880af62d7b6985f3548459f338050526"
+          },
+          {
+            "path": "flows.npy",
+            "bytes": 786560,
+            "sha256": "a4c15ac18d26d8eb5b456c848fbf39b5fa384fd1bf42d1b6cb312eeb0e4ca914"
+          },
+          {
+            "path": "generated-00.png",
+            "bytes": 108004,
+            "sha256": "795022ce0b0e7abe4e4fc568c4f3f1f4f37514e0bb2859b6a3a2e39a3ff7fdea"
+          },
+          {
+            "path": "generated-01.png",
+            "bytes": 98825,
+            "sha256": "bccf15125680f2b5ed59961028fad78d7645aa7479ae7712d0392e46ee848ccd"
+          },
+          {
+            "path": "input-00.png",
+            "bytes": 84126,
+            "sha256": "6c4e0414d25cb88005e864552c5f469582ad31610af070227abab3fac1063b3d"
+          },
+          {
+            "path": "input-01.png",
+            "bytes": 77134,
+            "sha256": "37175761056c33210d1818e943f92bcd5323e73a98217a6d5748e9514738cabc"
+          },
+          {
+            "path": "mask-00.png",
+            "bytes": 1193,
+            "sha256": "8b9fd7630f1196c45c1f7d97a28ed05fcbbe4c9282c7d15a14d2073fc6929478"
+          },
+          {
+            "path": "mask-01.png",
+            "bytes": 1593,
+            "sha256": "9e3955a9ccca0eafd2011c6f1fd82f6d38b4acd03e97d7eb08641d0270761a41"
+          },
+          {
+            "path": "metrics.json",
+            "bytes": 5899,
+            "sha256": "5ea09d3b2c127f94fcd15bada965830d4090477df4858a0e612994828b957a1a"
+          },
+          {
+            "path": "output-00.png",
+            "bytes": 325540,
+            "sha256": "1e5cf097c8b2865e3526d34e39dfe5c056ba808f2f63c0f509ab92a8cae47542"
+          },
+          {
+            "path": "output-01.png",
+            "bytes": 273787,
+            "sha256": "8410ff328b056e28ccacb80fce3378f52bb96238b1668a3e41106fddaf371b3e"
+          },
+          {
+            "path": "progress.json",
+            "bytes": 74,
+            "sha256": "7283911bb9288ecd537553da94621d55cc13921992d9256279434ffb81de7270"
+          },
+          {
+            "path": "reference.png",
+            "bytes": 88968,
+            "sha256": "cce19836cdc3b9be3a665fe0dcdbb0bc66a3ea4ac084ea95d32265394c55ddd9"
+          }
+        ]
+      },
+      "matched_baseline": {
+        "status": "completed_matched_baseline",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 5.51770579998265,
+            "loading_and_verification_seconds": 2.7239697999903,
+            "total_seconds": 8.244545499997912,
+            "gpu_peak_allocated_bytes": 3357307392,
+            "gpu_peak_reserved_bytes": 3474980864
+          }
+        ],
+        "profile": {
+          "id": "sd-controlnet-matched256-50step-referencefixed-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 256,
+          "steps": 50,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "reference_sha256": "1e5cf097c8b2865e3526d34e39dfe5c056ba808f2f63c0f509ab92a8cae47542",
+        "input_hashes": [
+          {
+            "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+            "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+          },
+          {
+            "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+            "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+          }
+        ],
+        "appearance_worker_seconds": 11.976701600011438,
+        "scope": "Baseline at256,50steps,one target; fixed reference,no cross-view reprojection; includes loading/hash validation,excludes imports"
+      },
+      "artifact_manifest": [
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/comparison.json",
+          "bytes": 3681,
+          "sha256": "23985491a0a3456dcfa977a01f3086dcb98c2d597738fa16610fd6111d601106"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/comparison.png",
+          "bytes": 1275270,
+          "sha256": "edcd81f4adf97900197053b93b7aa7c19eeea605d182c57481904d0e24ec1401"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/empty.glb",
+          "bytes": 4221656,
+          "sha256": "2662660934e71cf0c694a00be4b889ffe008366d2de15f6dd7132f7e61899576"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/empty.ply",
+          "bytes": 5486595,
+          "sha256": "1b64f8957719fe81a0aa6569d7eeb94e880af62d7b6985f3548459f338050526"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/flows.npy",
+          "bytes": 786560,
+          "sha256": "a4c15ac18d26d8eb5b456c848fbf39b5fa384fd1bf42d1b6cb312eeb0e4ca914"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/generated-00.png",
+          "bytes": 108004,
+          "sha256": "795022ce0b0e7abe4e4fc568c4f3f1f4f37514e0bb2859b6a3a2e39a3ff7fdea"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/generated-01.png",
+          "bytes": 98825,
+          "sha256": "bccf15125680f2b5ed59961028fad78d7645aa7479ae7712d0392e46ee848ccd"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/input-00.png",
+          "bytes": 84126,
+          "sha256": "6c4e0414d25cb88005e864552c5f469582ad31610af070227abab3fac1063b3d"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/input-01.png",
+          "bytes": 77134,
+          "sha256": "37175761056c33210d1818e943f92bcd5323e73a98217a6d5748e9514738cabc"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/mask-00.png",
+          "bytes": 1193,
+          "sha256": "8b9fd7630f1196c45c1f7d97a28ed05fcbbe4c9282c7d15a14d2073fc6929478"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/mask-01.png",
+          "bytes": 1593,
+          "sha256": "9e3955a9ccca0eafd2011c6f1fd82f6d38b4acd03e97d7eb08641d0270761a41"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/metrics.json",
+          "bytes": 5899,
+          "sha256": "5ea09d3b2c127f94fcd15bada965830d4090477df4858a0e612994828b957a1a"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/output-00.png",
+          "bytes": 325540,
+          "sha256": "1e5cf097c8b2865e3526d34e39dfe5c056ba808f2f63c0f509ab92a8cae47542"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/output-01.png",
+          "bytes": 273787,
+          "sha256": "8410ff328b056e28ccacb80fce3378f52bb96238b1668a3e41106fddaf371b3e"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/progress.json",
+          "bytes": 74,
+          "sha256": "7283911bb9288ecd537553da94621d55cc13921992d9256279434ffb81de7270"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/desk-reverse-001/reference.png",
+          "bytes": 88968,
+          "sha256": "cce19836cdc3b9be3a665fe0dcdbb0bc66a3ea4ac084ea95d32265394c55ddd9"
+        }
+      ]
+    },
+    "official-room4-001": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "completed_appearance_pilot",
+      "started_utc": "2026-12-14T04:06:38.394862+00:00",
+      "case": "official-room",
+      "view_order": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "config_sha256": "e3b9553a178046eea645c4535d42f183d0ba0fdbf31e9425194b281210d61db6",
+      "profile": {
+        "id": "mv-f256-four-view-fp16-official-room-v1",
+        "image_size": 256,
+        "frame_count": 4,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "official author-provided edited first-view reference; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": false,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 3.0752521000104025,
+          "total_seconds": 3.123013299977174,
+          "gpu_peak_allocated_bytes": 202710016,
+          "gpu_peak_reserved_bytes": 239075328
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "completed",
+          "inference_seconds": 15.601039600005606,
+          "loading_and_verification_seconds": 11.44710690001375,
+          "total_seconds": 27.19365060000564,
+          "gpu_peak_allocated_bytes": 4693995008,
+          "gpu_peak_reserved_bytes": 5198839808
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4667.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4679.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4808.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4820.png"
+      ],
+      "masks": [
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4667.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4679.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4808.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4820.png"
+      ],
+      "reference": ".cache/vendor/MVInpainter/demo/removal/room/inpainted/DSCF4667_inpainted.png",
+      "pytorch_compatibility": {
+        "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+        "path": "models/animatediff/animatediff_unet_models.py",
+        "original_sha256": "a2443d245563e03899814dd656b7ab4fb3c2f06430fcf63ec53f38e21ba2d942",
+        "modified_sha256": "4f0c0d56463e7ee87364ed0d5920f431370f55f40bcdaa3dd71fcdbba9e97df4",
+        "change": "Clone RHS of two overlapping token shifts to preserve intended copy semantics on PyTorch2.7"
+      },
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "reference_original_size": [
+        512,
+        512
+      ],
+      "reference_resampling": "Explicit uniform resize of higher-resolution supplied reference to first-view coordinates",
+      "input_transforms": [
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "767996982244f39e39f5195d52f224dd43c3d85d887e065a58cfd2b55f6783d5",
+          "mask": "1af833e3050a73b9d51f457258b7118488e5e5909fa0b00a47b115978e6a57d0"
+        },
+        {
+          "image": "655c0c26be58288c7ca88278c219b6a378c35449e5cfca12d8fac96541574df7",
+          "mask": "02152601d85a2d80ac92cbae74c75c1d29308b3e1fc2d69380559e14979b330b"
+        },
+        {
+          "image": "8c3d48d3b50132d651ac707ac976e55366439aec58758083996675a3a7d3ecda",
+          "mask": "74dcc66641ecc81a28143ae797691d0a0357efa4db2b3faa804375a8c05c2c7b"
+        },
+        {
+          "image": "468a670a99995ebd8d12887de9bf9b2f7e6ef0bf0ee418442669a42e4ac2b86f",
+          "mask": "b17593e984a85562b3acdf48a1bc7c1ff301a3188d9a336968db71466443711a"
+        }
+      ],
+      "reference_sha256": "6a6f417603c8cf315e666cf7f6c29f0e98ccd3a57320c1b5b6ed147938c0b7b8",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        3,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "scheduler": {
+        "prediction_type": "epsilon",
+        "beta_schedule": "scaled_linear",
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "clip_sample": false,
+        "steps_offset": 1
+      },
+      "safety_flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "worker_peak_rss_bytes": 4253253632,
+      "sampled_board_peak_used_bytes": 6034554880,
+      "board_sample_count": 82,
+      "total_worker_seconds": 56.037019300012616,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead",
+      "artifact_manifest": [
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/contact-sheet.png",
+          "bytes": 546010,
+          "sha256": "e2eeb56d552e435edd43fd8360dc948cb3019a96c63543289bde5a329e7c8324"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/flows.npy",
+          "bytes": 2359424,
+          "sha256": "a72d2bfdbda28c429b5867edab7cea2aaf2d278428fe5591f1eed8afb302bdcb"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/generated-00.png",
+          "bytes": 110432,
+          "sha256": "bed983f3300637a20104d7e96494dd73f0217fbee9d482eae23e781799cf5957"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/generated-01.png",
+          "bytes": 96741,
+          "sha256": "289c614598d453513733e68c7cc2fdbe1c51d3d5c46aa88f85e4e337f3bcc0f5"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/generated-02.png",
+          "bytes": 101916,
+          "sha256": "207b92fc896fb31e264a4d741005f239ccc4f331dfeaa423353a9211ebbd62f9"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/generated-03.png",
+          "bytes": 100715,
+          "sha256": "586eb2b2f4e7a83791e1d680c61725f00f3a59a2af078eed2ad0795e6834c69d"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/input-00.png",
+          "bytes": 104523,
+          "sha256": "19cd11c601f62a2e1f4e75796cd99591d89dddd0e8408947f57a6d4754b18bbb"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/input-01.png",
+          "bytes": 89148,
+          "sha256": "85c1940ce33d242b145b479f21d2124b841a289a6a9b831c98b067619da3ba09"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/input-02.png",
+          "bytes": 96120,
+          "sha256": "d40c38a9e6de77026005ce27d34def25ed9205786c8202ff3d209674b33766ef"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/input-03.png",
+          "bytes": 92815,
+          "sha256": "da60924f52b0e68e3a38c57505cbfda77db7723a03667b377c1876006a84a610"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/mask-00.png",
+          "bytes": 494,
+          "sha256": "e22075f421ba6f6122c6b3dcdcc75bc7f3ac944b1927cf80f689c9d056dc1893"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/mask-01.png",
+          "bytes": 545,
+          "sha256": "c16869984bef6c4988d94a759b0e237e9330a9ed2d2d4e744fc1d8d8b6c2eaa2"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/mask-02.png",
+          "bytes": 410,
+          "sha256": "162feedb2f757a40c6efe78e2b900f21736625528b73aaf6f9867734182ab795"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/mask-03.png",
+          "bytes": 486,
+          "sha256": "a353c8aeea78ba1fd94eba8bd720ccfb71aa50e50f1f4d2463d9410de0c7a9fc"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/metrics.json",
+          "bytes": 7032,
+          "sha256": "c8eec58a0f93eec5e893d57a00a238ba7a8a18c1626f70d65317be3668d7866f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/output-00.png",
+          "bytes": 109273,
+          "sha256": "d0b56c6cb11531bfb383c81876e30debc0aac972a9ae17304320d83973587603"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/output-01.png",
+          "bytes": 88861,
+          "sha256": "9887ba3aa74df2bfb738baef83d953f4eada408615a698d2e9b875c95cbf8c94"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/output-02.png",
+          "bytes": 95053,
+          "sha256": "a36e4b4704e59a12c022761ca545eff2bc3cb6c255e9c013fdfb60567882ca26"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/output-03.png",
+          "bytes": 92281,
+          "sha256": "10e388a02de6e9d5ef4273f2c918a902645438d826caf2cf11398ff31508822a"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/progress.json",
+          "bytes": 75,
+          "sha256": "49e3099d9f342fb9c376ef6793c31a99398e3f8978c293bc78455b3889166053"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room4-001/reference.png",
+          "bytes": 109273,
+          "sha256": "d0b56c6cb11531bfb383c81876e30debc0aac972a9ae17304320d83973587603"
+        }
+      ]
+    },
+    "official-room8-001": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "completed_appearance_pilot",
+      "started_utc": "2026-12-14T04:09:31.277526+00:00",
+      "case": "official-room",
+      "view_order": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ],
+      "config_sha256": "d229ebe396fa6306e5613eaad176e030118f8b2f06ae8f1a62d5902129f24605",
+      "profile": {
+        "id": "mv-f256-eight-view-fp16-official-room-v1",
+        "image_size": 256,
+        "frame_count": 8,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "official author-provided edited first-view reference; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": false,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 1.5807209000049625,
+          "total_seconds": 1.629042600019602,
+          "gpu_peak_allocated_bytes": 326177792,
+          "gpu_peak_reserved_bytes": 402653184
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "completed",
+          "inference_seconds": 12.540547699987656,
+          "loading_and_verification_seconds": 4.178396400006022,
+          "total_seconds": 16.83528539998224,
+          "gpu_peak_allocated_bytes": 5648921088,
+          "gpu_peak_reserved_bytes": 6624903168
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4667.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4673.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4679.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4685.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4808.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4814.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4820.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/images/DSCF4826.png"
+      ],
+      "masks": [
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4667.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4673.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4679.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4685.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4808.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4814.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4820.png",
+        ".cache/vendor/MVInpainter/demo/removal/room/masks/DSCF4826.png"
+      ],
+      "reference": ".cache/vendor/MVInpainter/demo/removal/room/inpainted/DSCF4667_inpainted.png",
+      "pytorch_compatibility": {
+        "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+        "path": "models/animatediff/animatediff_unet_models.py",
+        "original_sha256": "a2443d245563e03899814dd656b7ab4fb3c2f06430fcf63ec53f38e21ba2d942",
+        "modified_sha256": "4f0c0d56463e7ee87364ed0d5920f431370f55f40bcdaa3dd71fcdbba9e97df4",
+        "change": "Clone RHS of two overlapping token shifts to preserve intended copy semantics on PyTorch2.7"
+      },
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "reference_original_size": [
+        512,
+        512
+      ],
+      "reference_resampling": "Explicit uniform resize of higher-resolution supplied reference to first-view coordinates",
+      "input_transforms": [
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            256,
+            256
+          ],
+          "content_box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "767996982244f39e39f5195d52f224dd43c3d85d887e065a58cfd2b55f6783d5",
+          "mask": "1af833e3050a73b9d51f457258b7118488e5e5909fa0b00a47b115978e6a57d0"
+        },
+        {
+          "image": "f2cb5e65278bc29e1d6cf5ef4403f36e0e7c37805dd735ec9db5fce36eccd73d",
+          "mask": "2c3835f1af2bd1006a29a09ca3688df77903f0522a8e29318a4d66063402dd36"
+        },
+        {
+          "image": "655c0c26be58288c7ca88278c219b6a378c35449e5cfca12d8fac96541574df7",
+          "mask": "02152601d85a2d80ac92cbae74c75c1d29308b3e1fc2d69380559e14979b330b"
+        },
+        {
+          "image": "4f2a84b17335b039ab6045e7fc8ab688ad315969ada7c8dd24b5f8d2b0410110",
+          "mask": "903a35eb141cf615889037899c420d1f900929627fe5bb9f46dfd534cc8244fd"
+        },
+        {
+          "image": "8c3d48d3b50132d651ac707ac976e55366439aec58758083996675a3a7d3ecda",
+          "mask": "74dcc66641ecc81a28143ae797691d0a0357efa4db2b3faa804375a8c05c2c7b"
+        },
+        {
+          "image": "dafacf027bcbc4d97148108f9f723ed36c5b72326d641dd2e8af4083cbc1314d",
+          "mask": "3c4034f0b42065b4a54903a2f1da60b17c54e402b7ec9bbaeb9287a46751f8d9"
+        },
+        {
+          "image": "468a670a99995ebd8d12887de9bf9b2f7e6ef0bf0ee418442669a42e4ac2b86f",
+          "mask": "b17593e984a85562b3acdf48a1bc7c1ff301a3188d9a336968db71466443711a"
+        },
+        {
+          "image": "495eea65ecc70bc1134678a42dc5248cf0fea5614453957f8c3f406337e1e69e",
+          "mask": "9ba501cddfd97fa843b478cbb1970fb577e6f0ecc738013a85425e07228b5487"
+        }
+      ],
+      "reference_sha256": "6a6f417603c8cf315e666cf7f6c29f0e98ccd3a57320c1b5b6ed147938c0b7b8",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        7,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "scheduler": {
+        "prediction_type": "epsilon",
+        "beta_schedule": "scaled_linear",
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "clip_sample": false,
+        "steps_offset": 1
+      },
+      "safety_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "worker_peak_rss_bytes": 4479664128,
+      "sampled_board_peak_used_bytes": 7600078848,
+      "board_sample_count": 53,
+      "total_worker_seconds": 31.715020600007847,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead",
+      "artifact_manifest": [
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/contact-sheet.png",
+          "bytes": 988740,
+          "sha256": "964ff5a3483fa74e2ebffada13c1ef73aa5448843cfcab9a56638a6177f4a803"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/flows.npy",
+          "bytes": 5505152,
+          "sha256": "2e62c2e0f6395bdc45d6fe6cda030e5981430dea0e9570d3fac27a6d449f7460"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-00.png",
+          "bytes": 110528,
+          "sha256": "e3b5e97d2680dafc1ea70c1b25c54352ada8b119b6c17d7765fef92ba9da9531"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-01.png",
+          "bytes": 98640,
+          "sha256": "cec3e1cba4f58604c46b949de3b7ffbd28182c9b139f5b76e5b11a1a21ebe785"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-02.png",
+          "bytes": 96915,
+          "sha256": "ee2779fd1c76e9ecb095a1168dfcb9b626f41148e1d89be0b8b48070c18d2205"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-03.png",
+          "bytes": 107659,
+          "sha256": "9f0ecd59752a901c2aa2eec54d9060441534b83bce96b4d3d664301c45396f5f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-04.png",
+          "bytes": 101810,
+          "sha256": "a5227bc4a0043e30bd33652415bc2ed6412a344e6b04b098bc9a29b669199f97"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-05.png",
+          "bytes": 95694,
+          "sha256": "5f859eb6ad24866bfc86a2c3544841e024df513453eb82a90e11cdf1d6e5471d"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-06.png",
+          "bytes": 99544,
+          "sha256": "0e2b55f63ea8536289ec7833ade3e9545d70f88e827cbafbb133f138a0778b91"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/generated-07.png",
+          "bytes": 101338,
+          "sha256": "a17ba1bcb4f6041a84297c0547d31559aabdd38acef4d3f009a680845b464b07"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-00.png",
+          "bytes": 104523,
+          "sha256": "19cd11c601f62a2e1f4e75796cd99591d89dddd0e8408947f57a6d4754b18bbb"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-01.png",
+          "bytes": 90703,
+          "sha256": "447b26310d15145b7a3dc2e3e17683071b7c2eae5c4fb89358b8fb273efb50be"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-02.png",
+          "bytes": 89148,
+          "sha256": "85c1940ce33d242b145b479f21d2124b841a289a6a9b831c98b067619da3ba09"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-03.png",
+          "bytes": 100912,
+          "sha256": "3230323d2745bbb4ed3699e00dd8cdef44dea446dd958940f3c18f5052b5e72a"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-04.png",
+          "bytes": 96120,
+          "sha256": "d40c38a9e6de77026005ce27d34def25ed9205786c8202ff3d209674b33766ef"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-05.png",
+          "bytes": 88191,
+          "sha256": "d2713f0d2179ae482c9552c42748b20c404b6dd9d83ce7f0b1d583757e34b69f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-06.png",
+          "bytes": 92815,
+          "sha256": "da60924f52b0e68e3a38c57505cbfda77db7723a03667b377c1876006a84a610"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/input-07.png",
+          "bytes": 94231,
+          "sha256": "5ea8437a5c9a38c4ee19641e5f22595a9ffa68463364cf855ebc65c68a41633f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-00.png",
+          "bytes": 494,
+          "sha256": "e22075f421ba6f6122c6b3dcdcc75bc7f3ac944b1927cf80f689c9d056dc1893"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-01.png",
+          "bytes": 526,
+          "sha256": "7bc5766ac563ec78da64032e7c1c62734607ae90ae379e5e4ca96cf100c6d94a"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-02.png",
+          "bytes": 545,
+          "sha256": "c16869984bef6c4988d94a759b0e237e9330a9ed2d2d4e744fc1d8d8b6c2eaa2"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-03.png",
+          "bytes": 493,
+          "sha256": "a60a74bf3e6132eded2618c5c17bd3fa5aa44bb7c3782b9ea4c52a9c03178a83"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-04.png",
+          "bytes": 410,
+          "sha256": "162feedb2f757a40c6efe78e2b900f21736625528b73aaf6f9867734182ab795"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-05.png",
+          "bytes": 548,
+          "sha256": "872ba2c637672a72f6dde4c5f2c53d729adbfce2fd5cfc3fc935ea869230d264"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-06.png",
+          "bytes": 486,
+          "sha256": "a353c8aeea78ba1fd94eba8bd720ccfb71aa50e50f1f4d2463d9410de0c7a9fc"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/mask-07.png",
+          "bytes": 486,
+          "sha256": "9a941d58f1dd5643a05e59c7cb8345eaab61885f95f4200c349033fbb0b6951f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/metrics.json",
+          "bytes": 9083,
+          "sha256": "c86b3281a8534e8452a273769b32884185386085630a97261b4e5323adc425b7"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-00.png",
+          "bytes": 109273,
+          "sha256": "d0b56c6cb11531bfb383c81876e30debc0aac972a9ae17304320d83973587603"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-01.png",
+          "bytes": 90016,
+          "sha256": "9809d5111d6c747cfe81d52b2f1577f428f2fefbcd1b5ab6a788bec7a4e64dde"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-02.png",
+          "bytes": 88863,
+          "sha256": "a0fc327cb3a7ecd85a9bfc3f7a2605651567fec053840fb5266fb252815614ea"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-03.png",
+          "bytes": 100675,
+          "sha256": "f08ce0e3873cd35938cf9c29a566dfb1cefaa0eeaab173897a49d1f147cc5f97"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-04.png",
+          "bytes": 95051,
+          "sha256": "6b22acebb4070f99e31e1a63440611faa2e37598ab4b1195fe0d6ad0ac2cf43f"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-05.png",
+          "bytes": 87664,
+          "sha256": "96217eeb24caf3ea2c6e6f35e6ce7e8868c4cecc04dbb0fa0e7e1ab156fadecb"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-06.png",
+          "bytes": 91906,
+          "sha256": "66b1c67eb45592cff3703f446da881c06d5ad276aa1b13cc8d26ae112a8fa333"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/output-07.png",
+          "bytes": 93550,
+          "sha256": "2a31479bda4648efae4475419c56336276c54f78b6513357624cc1629b2b1fe0"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/progress.json",
+          "bytes": 75,
+          "sha256": "3e74cb0a50e33ca401c3a0107dfd910e61a4a5ed13402e3d62af93dd88553974"
+        },
+        {
+          "path": "artifacts/phase1b/mvinpainter-pilots/official-room8-001/reference.png",
+          "bytes": 109273,
+          "sha256": "d0b56c6cb11531bfb383c81876e30debc0aac972a9ae17304320d83973587603"
+        }
+      ]
+    }
+  },
+  "failures": {
+    "desk-forward-001": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "failed",
+      "started_utc": "2026-12-14T03:59:40.251333+00:00",
+      "case": "desk",
+      "view_order": [
+        0,
+        1
+      ],
+      "config_sha256": "c39ae420449f2c31ddbd48c23921d7ea3b6ee4709ca04c85b5e11c246dfdee13",
+      "profile": {
+        "id": "mv-f256-two-view-fp16-v1",
+        "image_size": 256,
+        "frame_count": 2,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "prior SD-ControlNet generated view0, held fixed; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": false,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 3.7284988000174053,
+          "total_seconds": 3.731589700008044,
+          "gpu_peak_allocated_bytes": 102523904,
+          "gpu_peak_reserved_bytes": 130023424
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "failed",
+          "inference_seconds": 0.0,
+          "total_seconds": 10.202095999993617,
+          "gpu_peak_allocated_bytes": 3732647936,
+          "gpu_peak_reserved_bytes": 3745513472,
+          "error": "KeyError: 'beta_schedule'"
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/source-rgb.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/source-rgb.png"
+      ],
+      "masks": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/furniture-mask.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/furniture-mask.png"
+      ],
+      "reference": "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/empty-rgb.png",
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "input_transforms": [
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+          "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+        },
+        {
+          "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+          "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+        }
+      ],
+      "reference_sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        1,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "error": "KeyError: 'beta_schedule'",
+      "worker_peak_rss_bytes": 4006457344,
+      "sampled_board_peak_used_bytes": 4600102912,
+      "board_sample_count": 55,
+      "total_worker_seconds": 38.05611519998638,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead"
+    },
+    "desk-forward-002": {
+      "schema_version": "spacelens.mvinpainter-run/1.0",
+      "status": "failed",
+      "started_utc": "2026-12-14T04:01:28.177156+00:00",
+      "case": "desk",
+      "view_order": [
+        0,
+        1
+      ],
+      "config_sha256": "c39ae420449f2c31ddbd48c23921d7ea3b6ee4709ca04c85b5e11c246dfdee13",
+      "profile": {
+        "id": "mv-f256-two-view-fp16-v1",
+        "image_size": 256,
+        "frame_count": 2,
+        "inference_steps": 50,
+        "guidance_scale": 1.0,
+        "seed": 42,
+        "precision": "fp16",
+        "image_policy": "aspect-preserving letterbox, original unmasked pixels retained",
+        "reference_policy": "prior SD-ControlNet generated view0, held fixed; not ground truth",
+        "flow_policy": "official pretrained MMFlow RAFT with official MVInpainter modified decoder"
+      },
+      "reverse": false,
+      "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "stages": [
+        {
+          "stage": "Official RAFT optical flow",
+          "status": "completed",
+          "inference_seconds": 3.1194067999895196,
+          "total_seconds": 3.1313638999999966,
+          "gpu_peak_allocated_bytes": 102523904,
+          "gpu_peak_reserved_bytes": 130023424
+        },
+        {
+          "stage": "MVInpainter-F256",
+          "status": "failed",
+          "inference_seconds": 0.0,
+          "loading_and_verification_seconds": 11.471372800006066,
+          "total_seconds": 12.147387600009097,
+          "gpu_peak_allocated_bytes": 4008875008,
+          "gpu_peak_reserved_bytes": 4053794816,
+          "error": "RuntimeError: unsupported operation: some elements of the input tensor and the written-to tensor refer to a single memory location. Please clone() the tensor before performing the operation."
+        }
+      ],
+      "accuracy": {
+        "ground_truth_available": false,
+        "value": null
+      },
+      "scope": "Multi-view appearance inference; reference is fixed. No new geometry inference or calibrated room dimensions.",
+      "software": {
+        "torch": "2.7.1+cu128",
+        "diffusers": "0.29.2",
+        "transformers": "4.37.0",
+        "peft": "0.8.2",
+        "mmflow": "0.5.2",
+        "mmcv": "1.7.2"
+      },
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "source_inputs": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/source-rgb.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/source-rgb.png"
+      ],
+      "masks": [
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/furniture-mask.png",
+        "artifacts/phase1b/defurnish-pilots/desk-full-001/views/01/furniture-mask.png"
+      ],
+      "reference": "artifacts/phase1b/defurnish-pilots/desk-full-001/views/00/empty-rgb.png",
+      "mmflow_import_adaptation": [
+        {
+          "path": "models/__init__.py",
+          "original_sha256": "4475e88ab96562d2abc96cec834ffa9b31c2381a0f149eeb19f91fedc0748844",
+          "modified_sha256": "de5aa58bf49422c4057ecc86c65e48823b97c4cc86fa3a2869bb787b9030352c"
+        },
+        {
+          "path": "models/encoders/__init__.py",
+          "original_sha256": "390e515c1b45a2ab082c7153c9f2f942a915236330e9901a663634df7ea2603a",
+          "modified_sha256": "05e0725973c8f5e6a80d88ebca0bdadd1b7b36fd174fa059e736b9fdbbc6b510"
+        },
+        {
+          "path": "models/decoders/__init__.py",
+          "original_sha256": "b59056cb70ebf0cd4de82714c685c95860dafa5f7d84e8b1dd5931c2a4fa6aec",
+          "modified_sha256": "cdaceddbca3cfc46534518eb00a4ab662c82aae153fd420009e8ed08ff9ac3ea"
+        },
+        {
+          "path": "models/flow_estimators/__init__.py",
+          "original_sha256": "c7af766bf59941113b0eecd9ceec01da356b7b3e11555213d06ec55688f2dcb3",
+          "modified_sha256": "e4cbde3bfe43207bbcc3de429b89f8a6546384dd4850632fdfdf61dcd6022fe5"
+        },
+        {
+          "path": "ops/builder.py",
+          "original_sha256": "8a5ff3a1c53e069629127038f29f36f34cac5fe7a2ab426bc96e3a845e5ad85e",
+          "modified_sha256": "6a0efddfb457b97a6c6ba507430e30094df5f754ac752366104c7388bd89e993"
+        }
+      ],
+      "input_transforms": [
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        },
+        {
+          "original_size": [
+            518,
+            392
+          ],
+          "content_box": [
+            0,
+            31,
+            256,
+            225
+          ],
+          "canvas_size": 256
+        }
+      ],
+      "input_hashes": [
+        {
+          "image": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+          "mask": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+        },
+        {
+          "image": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+          "mask": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+        }
+      ],
+      "reference_sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc",
+      "extracted_checkpoint_sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+      "flow_shape": [
+        1,
+        3,
+        1,
+        256,
+        256
+      ],
+      "strict_checkpoint_loading": "<All keys matched successfully>",
+      "scheduler": {
+        "prediction_type": "epsilon",
+        "beta_schedule": "scaled_linear",
+        "beta_start": 0.00085,
+        "beta_end": 0.012,
+        "clip_sample": false,
+        "steps_offset": 1
+      },
+      "error": "RuntimeError: unsupported operation: some elements of the input tensor and the written-to tensor refer to a single memory location. Please clone() the tensor before performing the operation.",
+      "worker_peak_rss_bytes": 4102295552,
+      "sampled_board_peak_used_bytes": 4955570176,
+      "board_sample_count": 57,
+      "total_worker_seconds": 39.90116649999982,
+      "timing_scope": "Process imports,model/checkpoint verification+loading,optical flow,inpainting,image exports; excludes prior reconstruction/segmentation/reference generation and comparison/GLB export",
+      "board_scope": "Whole GPU incl desktop/background;0.5s sampling plus query overhead"
+    }
+  },
+  "checks": [
+    {
+      "run": "desk-forward-003",
+      "status": "PASS",
+      "checks": [
+        "distinct unchanged real inputs",
+        "strict pretrained state",
+        "finite real flow",
+        "correct image coordinates",
+        "unchanged unmasked target pixels",
+        "safety flags clear",
+        "matched reference/inputs",
+        "real finite GLB geometry and triangle count"
+      ]
+    },
+    {
+      "run": "desk-reverse-001",
+      "status": "PASS",
+      "checks": [
+        "distinct unchanged real inputs",
+        "strict pretrained state",
+        "finite real flow",
+        "correct image coordinates",
+        "unchanged unmasked target pixels",
+        "safety flags clear",
+        "matched reference/inputs",
+        "real finite GLB geometry and triangle count"
+      ]
+    },
+    {
+      "run": "official-room4-001",
+      "status": "PASS",
+      "checks": [
+        "distinct unchanged real inputs",
+        "strict pretrained state",
+        "finite real flow",
+        "correct image coordinates",
+        "unchanged unmasked target pixels",
+        "safety flags clear",
+        "actual input/output contact sheet"
+      ]
+    },
+    {
+      "run": "official-room8-001",
+      "status": "PASS",
+      "checks": [
+        "distinct unchanged real inputs",
+        "strict pretrained state",
+        "finite real flow",
+        "correct image coordinates",
+        "unchanged unmasked target pixels",
+        "safety flags clear",
+        "actual input/output contact sheet"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "configs/mvinpainter-room4.json",
+      "sha256": "e3b9553a178046eea645c4535d42f183d0ba0fdbf31e9425194b281210d61db6"
+    },
+    {
+      "path": "configs/mvinpainter-room8.json",
+      "sha256": "d229ebe396fa6306e5613eaad176e030118f8b2f06ae8f1a62d5902129f24605"
+    },
+    {
+      "path": "configs/mvinpainter.json",
+      "sha256": "c39ae420449f2c31ddbd48c23921d7ea3b6ee4709ca04c85b5e11c246dfdee13"
+    },
+    {
+      "path": "environments/windows/mvinpainter/requirements.lock",
+      "sha256": "0e78fa4333adfe0602e39e25e86ebe0d853297e6e98869f970d940d4b23f1665"
+    },
+    {
+      "path": "ml/defurnishing/mmflow_compat.py",
+      "sha256": "eff1671a0f57cadd56224e04c75bf01782691a3dbd89c59b1bdcb563ce043c17"
+    },
+    {
+      "path": "ml/defurnishing/mvinpainter.py",
+      "sha256": "38d1a698137f5c46980cc85b3097dd5124dabc67b6955f856ba7253189521745"
+    },
+    {
+      "path": "scripts/compare_mvinpainter.py",
+      "sha256": "5efe26ed1c56948223447073656f3eedcf788449825a32546b6338fafda9d0c0"
+    },
+    {
+      "path": "scripts/mvinpainter_matched_baseline.py",
+      "sha256": "0174572d39b3ec08843633838fe42b8c4a07a45265e125e78d8874a6e57abaab"
+    },
+    {
+      "path": "scripts/prepare_mvinpainter.py",
+      "sha256": "adcfaa7c8f1bc74c1bb7071bfd8ec58a79169ea671db8f86c5bffc021ca87ba9"
+    },
+    {
+      "path": "scripts/run_mvinpainter.py",
+      "sha256": "3e9ba41ff702c05f7450bea7d5944c29258ac523263f357984b40565d0f2b496"
+    },
+    {
+      "path": "scripts/validate_mvinpainter_pilot.py",
+      "sha256": "7fd6cadd4414a6bc418b200d2d76a63833d377d0217ced467a8de1b95b090c82"
+    }
+  ],
+  "weights_manifest": {
+    "source_revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+    "weights_revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+    "files": [
+      {
+        "path": "mvinpainter_f_256.zip",
+        "sha256": "1213340cbfa9d3e36701b48dc55717ddc1f9cb2795bd7e9af94c92e861120073",
+        "size_bytes": 4464945535
+      },
+      {
+        "path": "extracted/mvinpainter_f_256/best/pytorch_model/mp_rank_00_model_states.pt",
+        "sha256": "5b7ad435660092c19b2e82ec5d058b5df6c93232f68f062d63b3ed7427799164",
+        "size_bytes": 4840815815
+      },
+      {
+        "path": "extracted/mvinpainter_f_256/config.yaml",
+        "sha256": "1c5f878569ec959af646eefea9a85bdd7b80f1cad1530c6df24f0298ccd50542",
+        "size_bytes": 1749
+      },
+      {
+        "path": "extracted/mvinpainter_f_256/dl3dv.yaml",
+        "sha256": "f45e84aa17a0f424e9910a06205cc2f473d4fb6c88091d484f67eb3fc4072367",
+        "size_bytes": 413
+      },
+      {
+        "path": "extracted/mvinpainter_f_256/real10k.yaml",
+        "sha256": "26faebd41a4018f07e9be6b868535da0d80455f154832b29468282af66a80285",
+        "size_bytes": 421
+      },
+      {
+        "path": "extracted/mvinpainter_f_256/scannet++.yaml",
+        "sha256": "4b5ba29215145e02a6a0e4785fcd52953ece4ad356b7e5c7f1940b5c326a4b24",
+        "size_bytes": 422
+      },
+      {
+        "path": "raft_8x2_100k_mixed_368x768.pth",
+        "sha256": "aa69222a8ebecef5a588ad01fa83391617e5bdb63c8d75bb2779e93ea9f6dec8",
+        "size_bytes": 63286168
+      }
+    ]
+  }
+}
