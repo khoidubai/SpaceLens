@@ -1,0 +1,16 @@
+# Separate native Windows Python3.12 runtime; never install into a baseline env.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+transformers==4.57.3
+diffusers==0.35.2
+accelerate==1.12.0
+huggingface-hub==0.36.0
+safetensors==0.7.0
+numpy==1.26.4
+scipy==1.15.3
+opencv-python==4.11.0.86
+Pillow==11.3.0
+trimesh==4.10.0
+psutil==7.1.3
+jsonschema==4.25.1

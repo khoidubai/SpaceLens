@@ -1,5 +1,14 @@
 # Phase 1B — Photo-derived empty-room reconstruction
 
+## Actual pilot status — 14 December 2026
+
+The owner-approved core pretrained stack has now run in an isolated native
+Windows runtime. Memory feasibility passed on RTX4060 8GB; empty-room quality
+failed. **Conditional1B integration is held**, so the page below remains the old
+proposal helper. No1A/app/static behavior changed. See
+[measured report](../research/experiments/PHASE1B_003.md) for actual times,VRAM,
+exports,quality failures and exact resume steps. Corrected1B is not complete.
+
 ## Corrected target — 14 December 2026, Asia/Taipei
 
 The owner corrected the scope: photograph a furnished room, potentially from

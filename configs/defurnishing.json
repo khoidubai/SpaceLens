@@ -1,0 +1,54 @@
+{
+  "schema_version": "spacelens.defurnishing-config/1.0",
+  "models": {
+    "dino": {
+      "repository": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "license_metadata": "apache-2.0",
+      "local_path": "models/defurnishing/dino"
+    },
+    "sam": {
+      "repository": "facebook/sam2.1-hiera-tiny",
+      "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "license_metadata": "apache-2.0",
+      "local_path": "models/defurnishing/sam"
+    },
+    "semantic": {
+      "repository": "nvidia/segformer-b2-finetuned-ade-512-512",
+      "revision": "de01bae28967510f9ddd496c60a969357195400c",
+      "license_metadata": "other",
+      "local_path": "models/defurnishing/semantic"
+    },
+    "inpaint": {
+      "repository": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "license_metadata": "creativeml-openrail-m",
+      "local_path": "models/defurnishing/inpaint"
+    },
+    "control": {
+      "repository": "lllyasviel/control_v11p_sd15_canny",
+      "revision": "115a470d547982438f70198e353a921996e2e819",
+      "license_metadata": "openrail",
+      "local_path": "models/defurnishing/control"
+    }
+  },
+  "profile": {
+    "id": "native-fp16-512-v1",
+    "max_views": 4,
+    "segmentation_size": 512,
+    "detection_size": 640,
+    "box_threshold": 0.3,
+    "text_threshold": 0.25,
+    "max_boxes": 24,
+    "diffusion_long_edge": 512,
+    "steps": 25,
+    "seed": 42,
+    "guidance_scale": 7.5,
+    "controlnet_conditioning_scale": 1.0,
+    "model_cpu_offload": true,
+    "plane_threshold": 0.04,
+    "plane_min_support": 100,
+    "max_planes_per_category": 4,
+    "mesh_stride": 2
+  }
+}

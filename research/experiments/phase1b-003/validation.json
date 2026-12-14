@@ -1,0 +1,2490 @@
+{
+  "task": "PHASE1B-003",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "source_base_commit": "77dda1c82f41c69439fb0944918fd7cac300a114",
+  "execution_source": "uncommitted task source; final shared branch supplied by handoff",
+  "new_environment": ".venv-defurnish",
+  "payload_root": "artifacts/phase1b/defurnish-pilots",
+  "models": [
+    {
+      "repository": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "license_metadata": "apache-2.0",
+      "local_path": "models/defurnishing/dino",
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 2580,
+          "sha256": "cf46f74c7b6850f1d5cbe406028324d8798148726016d46a69a365b4a2d3e89f",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "added_tokens.json",
+          "size_bytes": 82,
+          "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 1644,
+          "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "model.safetensors",
+          "size_bytes": 689359096,
+          "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+          "publisher_lfs_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size_bytes": 457,
+          "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size_bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size_bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size_bytes": 1237,
+          "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "vocab.txt",
+          "size_bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "publisher_lfs_sha256": null
+        }
+      ]
+    },
+    {
+      "repository": "facebook/sam2.1-hiera-tiny",
+      "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "license_metadata": "apache-2.0",
+      "local_path": "models/defurnishing/sam",
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 19965,
+          "sha256": "dfa401b1b9358b9650ae487dd2f2bb336fd745c3609e3244adf2e97a22343857",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 5695,
+          "sha256": "860aff9751b139d83a4ad7df1e5535416fded533e0ead02625edbefcb9953cce",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "model.safetensors",
+          "size_bytes": 155908064,
+          "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
+          "publisher_lfs_sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size_bytes": 683,
+          "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "processor_config.json",
+          "size_bytes": 95,
+          "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size_bytes": 705,
+          "sha256": "9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95",
+          "publisher_lfs_sha256": null
+        }
+      ]
+    },
+    {
+      "repository": "nvidia/segformer-b2-finetuned-ade-512-512",
+      "revision": "de01bae28967510f9ddd496c60a969357195400c",
+      "license_metadata": "other",
+      "local_path": "models/defurnishing/semantic",
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 3090,
+          "sha256": "7b532a0053fc1769553386090fbc928ed8d0f5b5d5b20cfa8f51e46f56ef3c6d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 6885,
+          "sha256": "ee7400840fdb1e5045f0b2eba78bf053df8e33a309c4acec31705a48c8cc5c00",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size_bytes": 271,
+          "sha256": "8039d1d210abaa7117ad78e58cdfd6141a2ec72c03dae891b3cd76737e422c6c",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size_bytes": 110000905,
+          "sha256": "187ca07bea003a5717c63d04ea90b07f33cd033c0ebf44b4b89fce5070d6c8f3",
+          "publisher_lfs_sha256": "187ca07bea003a5717c63d04ea90b07f33cd033c0ebf44b4b89fce5070d6c8f3"
+        }
+      ]
+    },
+    {
+      "repository": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "license_metadata": "creativeml-openrail-m",
+      "local_path": "models/defurnishing/inpaint",
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 15107,
+          "sha256": "6f5758cfeabddb509b09399d6f0879056c5fd0002d7d9849bc183a6de9a98ab0",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 748,
+          "sha256": "669f6581087fac5b16c44e42c58b359a35eadf2af5691d7945480bd7ceac8e6d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "feature_extractor/preprocessor_config.json",
+          "size_bytes": 342,
+          "sha256": "2a1da83b5e1032aaeef397552ddb408dca0d8cd1dc58f61bf6abf38d6f33a0a2",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "model_index.json",
+          "size_bytes": 548,
+          "sha256": "636d700de8970a70f02b91d433ad949dc2ceb750f39ba0cf2cf39ef0b0b9d1e4",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "safety_checker/config.json",
+          "size_bytes": 4777,
+          "sha256": "d69bd41b02b5e8f4d3b148871ce03b1eaf108467ee3c505fe67b5b814ca3109e",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "safety_checker/model.fp16.safetensors",
+          "size_bytes": 608018440,
+          "sha256": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511",
+          "publisher_lfs_sha256": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511"
+        },
+        {
+          "path": "scheduler/scheduler_config.json",
+          "size_bytes": 313,
+          "sha256": "8b457848b74deeeab2a967b75048dd2cb6f393cfc17751eca1b5ec655cff0183",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "text_encoder/config.json",
+          "size_bytes": 617,
+          "sha256": "845df614cb9327ae7bbea027316246fae917827407da6df13572e41b5f93b4cc",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "text_encoder/model.fp16.safetensors",
+          "size_bytes": 246144864,
+          "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "publisher_lfs_sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e"
+        },
+        {
+          "path": "tokenizer/merges.txt",
+          "size_bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer/special_tokens_map.json",
+          "size_bytes": 472,
+          "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size_bytes": 806,
+          "sha256": "00439066fcba73de57644cf41e4e3b9f2dbb09d7f3fc2005898ba52399045882",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer/vocab.json",
+          "size_bytes": 1059962,
+          "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "unet/config.json",
+          "size_bytes": 748,
+          "sha256": "669f6581087fac5b16c44e42c58b359a35eadf2af5691d7945480bd7ceac8e6d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "size_bytes": 1719154104,
+          "sha256": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9",
+          "publisher_lfs_sha256": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9"
+        },
+        {
+          "path": "vae/config.json",
+          "size_bytes": 552,
+          "sha256": "4cd0ce4803567837175fbb8412689fe77d069c1ef8171beb83979db309a8bad5",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "size_bytes": 167335342,
+          "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+          "publisher_lfs_sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      ]
+    },
+    {
+      "repository": "lllyasviel/control_v11p_sd15_canny",
+      "revision": "115a470d547982438f70198e353a921996e2e819",
+      "license_metadata": "openrail",
+      "local_path": "models/defurnishing/control",
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 16599,
+          "sha256": "93ce5062d26a7ea3e9ac6377a153ba7afbadd338ecffadc4ccb3106767cc381d",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 996,
+          "sha256": "8f13c37bac4c495785d6b5edcd604c013776690794d2dddff7579bbc70960801",
+          "publisher_lfs_sha256": null
+        },
+        {
+          "path": "diffusion_pytorch_model.fp16.safetensors",
+          "size_bytes": 722598642,
+          "sha256": "9ed3a7f834aca0d2b26f9c7f186b3ee29465de1d13e152459e8c9cbb25a0c0bc",
+          "publisher_lfs_sha256": "9ed3a7f834aca0d2b26f9c7f186b3ee29465de1d13e152459e8c9cbb25a0c0bc"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "house-masks-001",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/house-masks-001",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "masks_only",
+        "started_utc": "2026-12-14T03:22:06.342039+00:00",
+        "source_run_id": "baseline-houseindoor",
+        "profile": {
+          "id": "native-fp16-512-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 25,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.2737926999980118,
+            "loading_and_verification_seconds": 0.2461048999975901,
+            "total_seconds": 0.5210668000217993,
+            "gpu_peak_allocated_bytes": 635975680,
+            "gpu_peak_reserved_bytes": 1157627904
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.4882823000079952,
+            "loading_and_verification_seconds": 2.876711000018986,
+            "total_seconds": 3.369500300002983,
+            "gpu_peak_allocated_bytes": 1588827648,
+            "gpu_peak_reserved_bytes": 1879048192
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 1.4074528999917675,
+            "loading_and_verification_seconds": 0.2254547999764327,
+            "total_seconds": 1.6340391999983694,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 22.88784479998867,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce",
+            "depth.npy": "205d9d47511015c184fb28ae0c8547355accffd200b32b59784cdc7d0a89344f",
+            "pointmap.npy": "07b3a4433035fd5aa0e203f4bad8ebbff7a36f8fa4bdfecdf16ff4d1e45f11be",
+            "geometry_mask.npy": "9e3a73a6f80cc96020a44aae9cfe436050344194affb5d05d4ea18f4a850ec14",
+            "camera.json": "b42c5b47ef6449499b4a2ba4da735d72c203d234fab99d6e8328bc973871df00"
+          }
+        ],
+        "view_count": 1,
+        "furniture_pixels": [
+          216524
+        ],
+        "gpu_board_peak_used_bytes": 1975517184,
+        "worker_peak_rss_bytes": 2050711552,
+        "board_sample_count": 17,
+        "total_processing_seconds": 32.21899590000976,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "Segmentation-only functional pilot; not empty3D output.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false
+    },
+    {
+      "id": "desk-masks-001",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/desk-masks-001",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "masks_only",
+        "started_utc": "2026-12-14T03:24:15.517833+00:00",
+        "source_run_id": "0488216acbed442b972f5f125e220d37",
+        "profile": {
+          "id": "native-fp16-512-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 25,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.3564343000180088,
+            "loading_and_verification_seconds": 0.2556234000076074,
+            "total_seconds": 0.6132530999893788,
+            "gpu_peak_allocated_bytes": 608581632,
+            "gpu_peak_reserved_bytes": 807403520
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.7461707000038587,
+            "loading_and_verification_seconds": 1.167655700002797,
+            "total_seconds": 1.9178029999893624,
+            "gpu_peak_allocated_bytes": 1486640128,
+            "gpu_peak_reserved_bytes": 1761607680
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 2.370233099994948,
+            "loading_and_verification_seconds": 0.21319000000949018,
+            "total_seconds": 2.5844458999927156,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 2.4513508999953046,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+            "depth.npy": "1361a64f883bcf9f335c7b1e55829244ee46b0b122eee09a929dc6da80362818",
+            "pointmap.npy": "f83fe515ce40932abca8a81eac0456a54bf19cbcfe84971a73b6ee46d9f0db6a",
+            "geometry_mask.npy": "78944e56464101d7bfd9e0067d4ae2b96cd802de86c89d74484c7e86c15bcebc",
+            "camera.json": "e3ac2c87239d25d750f4a25e9bbfeadb46718f8807f6fe0511a19d817225e181"
+          },
+          {
+            "input_rgb.png": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+            "depth.npy": "afc700254d2f5ba3d8e54d22475a601d2d581e545a57e4c7ff3b0afff5471644",
+            "pointmap.npy": "3702f97ea5ef87666e1bf504a188531a25ced6a8f251a1ea15e1db2ad3e0dfbe",
+            "geometry_mask.npy": "5fea93b2b1c21b7a9467873d2ad62fc17f90485c904d0b1519a09c7052844b7a",
+            "camera.json": "d1b08122932fd5caad8484c8c67c16cad28a86bd0e4dda19909d3c799f0cd243"
+          }
+        ],
+        "view_count": 2,
+        "furniture_pixels": [
+          85746,
+          116583
+        ],
+        "gpu_board_peak_used_bytes": 2656043008,
+        "worker_peak_rss_bytes": 2057744384,
+        "board_sample_count": 15,
+        "total_processing_seconds": 11.135291599988705,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "Two genuine views, segmentation-only functional pilot.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false
+    },
+    {
+      "id": "house-full-001",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/house-full-001",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "completed_experimental_partial",
+        "started_utc": "2026-12-14T03:25:39.766352+00:00",
+        "source_run_id": "baseline-houseindoor",
+        "profile": {
+          "id": "native-fp16-512-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 25,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.32165089997579344,
+            "loading_and_verification_seconds": 0.24409609998110682,
+            "total_seconds": 0.5668377999973018,
+            "gpu_peak_allocated_bytes": 635975680,
+            "gpu_peak_reserved_bytes": 1157627904
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.5465688000258524,
+            "loading_and_verification_seconds": 1.1279777999734506,
+            "total_seconds": 1.677932700025849,
+            "gpu_peak_allocated_bytes": 1588827648,
+            "gpu_peak_reserved_bytes": 1879048192
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 1.452778800012311,
+            "loading_and_verification_seconds": 0.20659420001902618,
+            "total_seconds": 1.6606752000225242,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          },
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 5.730927600001451,
+            "loading_and_verification_seconds": 2.763991999992868,
+            "total_seconds": 8.498907200002577,
+            "gpu_peak_allocated_bytes": 3466092032,
+            "gpu_peak_reserved_bytes": 3695181824
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 2.1117743000213522,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce",
+            "depth.npy": "205d9d47511015c184fb28ae0c8547355accffd200b32b59784cdc7d0a89344f",
+            "pointmap.npy": "07b3a4433035fd5aa0e203f4bad8ebbff7a36f8fa4bdfecdf16ff4d1e45f11be",
+            "geometry_mask.npy": "9e3a73a6f80cc96020a44aae9cfe436050344194affb5d05d4ea18f4a850ec14",
+            "camera.json": "b42c5b47ef6449499b4a2ba4da735d72c203d234fab99d6e8328bc973871df00"
+          }
+        ],
+        "view_count": 1,
+        "planes": [
+          {
+            "id": 1,
+            "category": "wall",
+            "center": [
+              -1.06539785861969,
+              -0.18239657580852509,
+              1.8752474784851074
+            ],
+            "normal": [
+              -0.9433240327658048,
+              -0.028165242759831566,
+              0.33067580544505953
+            ],
+            "basis": [
+              [
+                0.31634224172678355,
+                -0.37755334993007705,
+                0.8702764239342866
+              ],
+              [
+                0.10033621133834135,
+                0.9255593914259941,
+                0.3650650046737035
+              ]
+            ],
+            "bounds": [
+              [
+                -1.5076194796298026,
+                -1.413663338774509
+              ],
+              [
+                3.4527130986831165,
+                1.66462676314698
+              ]
+            ],
+            "sample_support": 4749,
+            "median_residual": 0.007946636503071109,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 2,
+            "category": "wall",
+            "center": [
+              1.190140724182129,
+              -1.1753708124160767,
+              4.386664390563965
+            ],
+            "normal": [
+              0.31951431339448916,
+              -0.06905828632958044,
+              0.9450616681599515
+            ],
+            "basis": [
+              [
+                -0.9301477629615758,
+                0.16757391699923285,
+                0.3267171887108339
+              ],
+              [
+                0.1809302147061806,
+                0.9834378147248337,
+                0.010692145510584283
+              ]
+            ],
+            "bounds": [
+              [
+                -2.302316362957928,
+                -0.7865722072091909
+              ],
+              [
+                1.7544670586274385,
+                1.8345667235936027
+              ]
+            ],
+            "sample_support": 821,
+            "median_residual": 0.016595626180654136,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 3,
+            "category": "wall",
+            "center": [
+              2.768746495246887,
+              -0.3975755423307419,
+              3.552865982055664
+            ],
+            "normal": [
+              -0.9830912925591355,
+              0.10940466936479559,
+              0.1468404876578263
+            ],
+            "basis": [
+              [
+                -0.15019086393296846,
+                -0.9405017473537391,
+                -0.3047936475972442
+              ],
+              [
+                -0.1047578869845942,
+                0.3216940806818556,
+                -0.9410306602703118
+              ]
+            ],
+            "bounds": [
+              [
+                -1.318478056293181,
+                -0.8917857315907689
+              ],
+              [
+                1.2886578313635693,
+                1.1437394925183666
+              ]
+            ],
+            "sample_support": 170,
+            "median_residual": 0.01341443979009847,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 4,
+            "category": "floor",
+            "center": [
+              1.9692828059196472,
+              1.1749215722084045,
+              3.850877523422241
+            ],
+            "normal": [
+              0.0006020208345696583,
+              0.9999983873004379,
+              -0.0016920305665232283
+            ],
+            "basis": [
+              [
+                0.880880533758439,
+                -0.0013312108913585696,
+                -0.4733367861502107
+              ],
+              [
+                -0.4733382752497016,
+                -0.0012055181815436855,
+                -0.8808799145794797
+              ]
+            ],
+            "bounds": [
+              [
+                -0.9149574294481159,
+                -0.4735664561111712
+              ],
+              [
+                0.7333882128031415,
+                0.4810965876866871
+              ]
+            ],
+            "sample_support": 1346,
+            "median_residual": 0.002289666383023529,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 5,
+            "category": "ceiling",
+            "center": [
+              0.6916074454784393,
+              -1.3336262702941895,
+              2.672556161880493
+            ],
+            "normal": [
+              0.015984572822105265,
+              0.9987290541053148,
+              0.04779926691485925
+            ],
+            "basis": [
+              [
+                -0.9771977242245455,
+                0.02572729267168289,
+                -0.21076696653449856
+              ],
+              [
+                -0.21172883885305674,
+                -0.04334031492373702,
+                0.9763669985718728
+              ]
+            ],
+            "bounds": [
+              [
+                -2.827617302355753,
+                -1.456639072547748
+              ],
+              [
+                2.5643397842912696,
+                2.390139222543945
+              ]
+            ],
+            "sample_support": 5986,
+            "median_residual": 0.008097621168604421,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          }
+        ],
+        "geometry_support": [
+          {
+            "removed_pixels": 216524,
+            "inferred_pixels": 139255,
+            "unresolved_removed_pixels": 77269,
+            "preserved_predicted_pixels": 176518
+          }
+        ],
+        "structural_completion_seconds": 0.28897069999948144,
+        "geometry": {
+          "triangles": 151120,
+          "inferred_triangles": 65928,
+          "vertices": 78888,
+          "point_count": 315773,
+          "glb_bytes": 3897360,
+          "ply_bytes": 5052611
+        },
+        "texture_reprojected_pixels": [
+          0
+        ],
+        "geometry_and_texture_export_seconds": 0.2249735000077635,
+        "post_unload_allocated_bytes": 100663296,
+        "post_unload_reserved_bytes": 109051904,
+        "gpu_board_peak_used_bytes": 4630511616,
+        "worker_peak_rss_bytes": 5676634112,
+        "board_sample_count": 29,
+        "total_processing_seconds": 18.875474700005725,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "FAIL quality: generated chair/objects and visibly warped texture; unresolved hidden support.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false,
+      "verification": {
+        "functional_export_checks": "PASS",
+        "quality_gate": "NOT_ESTABLISHED_BY_THIS_CHECK",
+        "source_immutable": true,
+        "original_pixels_preserved_outside_mask": true,
+        "unknown_dimensions_remain_null": true,
+        "mesh_geometry_count": 2,
+        "triangles": 151120,
+        "point_count": 315773,
+        "artifacts": [
+          {
+            "path": "empty.glb",
+            "size_bytes": 3897360,
+            "sha256": "507b6d3335a9d9de644cd76f833104c909caa0a6188390a02be991ffcf380707"
+          },
+          {
+            "path": "empty.ply",
+            "size_bytes": 5052611,
+            "sha256": "83d3d58b17cfff0c4f3c4124bdbe0cdce51e10bd50aebf800687921a4c8f23bb"
+          },
+          {
+            "path": "metrics.json",
+            "size_bytes": 8757,
+            "sha256": "80b637ab5f8ebf882b21448f2ceefca6111e993bd77c98790d3270574a505ed1"
+          },
+          {
+            "path": "progress.json",
+            "size_bytes": 105,
+            "sha256": "7fd3aaded6785b514e413ac9814493a99d7806e66d06d6e09c25d3f02b87faca"
+          },
+          {
+            "path": "results.zip",
+            "size_bytes": 8414868,
+            "sha256": "d0301e5804d9ee710b3e3494fd65e84d661897d4f2bcd3fc816898a5b44c17f3"
+          },
+          {
+            "path": "room.json",
+            "size_bytes": 6307,
+            "sha256": "68442440fcbe40dc7cc46407cbbc904a2e58cce78c995a794cf7664b67b42db6"
+          },
+          {
+            "path": "views/00/completed-depth.npy",
+            "size_bytes": 1572992,
+            "sha256": "6088f306f026d6c4bcd27e26e6b37cd73837b9f10e7cca583037c8490f2ce0ee"
+          },
+          {
+            "path": "views/00/completed-valid.npy",
+            "size_bytes": 393344,
+            "sha256": "ecf6d155c3a7f2e691a42b61c782c6c65da6c131872999060dab1104cd86916c"
+          },
+          {
+            "path": "views/00/detections.json",
+            "size_bytes": 5753,
+            "sha256": "754304fbbad0cebadde30bad03709170d70099b41b10417a23418c3936697e4a"
+          },
+          {
+            "path": "views/00/empty-rgb.png",
+            "size_bytes": 503928,
+            "sha256": "dddbeaf5c1098d557e2723760928d8a5538a4c8c2f50151778f45b1840257d23"
+          },
+          {
+            "path": "views/00/furniture-mask.png",
+            "size_bytes": 4238,
+            "sha256": "b016fe8bdebcd753a5d893eccc6bc9d1c24916a9b98ef8ab3d641f003d2c3f11"
+          },
+          {
+            "path": "views/00/inferred-mask.png",
+            "size_bytes": 4968,
+            "sha256": "714b5f0b0eb337c6ec40b59c6846a721defdab2a180ac52d547fe82798021620"
+          },
+          {
+            "path": "views/00/inferred.npy",
+            "size_bytes": 393344,
+            "sha256": "47c23301750a6276f7bc17a0ef92b35aee7860147ae984ad36ebc16a31ffbbba"
+          },
+          {
+            "path": "views/00/mask-overlay.png",
+            "size_bytes": 498757,
+            "sha256": "cae40b1f1ffe78e7292504c4be7cb79828d01d49206b2a89172faa1b65b173be"
+          },
+          {
+            "path": "views/00/semantics.png",
+            "size_bytes": 8170,
+            "sha256": "17908bab458f716fd2196faed1c7b77ec4e45dbe42602ae97b2738f61ae48edb"
+          },
+          {
+            "path": "views/00/source-rgb.png",
+            "size_bytes": 615623,
+            "sha256": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce"
+          },
+          {
+            "path": "views/00/structure-edges.png",
+            "size_bytes": 5853,
+            "sha256": "1336ef25e3284447ae2e8e9ca86f165970633b8e3785e39763e3634777ab749b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "house-full-002",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/house-full-002",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "completed_experimental_partial",
+        "started_utc": "2026-12-14T03:27:21.923265+00:00",
+        "source_run_id": "baseline-houseindoor",
+        "profile": {
+          "id": "native-fp16-512-guidance10-control15-v2",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 40,
+          "seed": 73,
+          "guidance_scale": 10.0,
+          "controlnet_conditioning_scale": 1.5,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "4cca9c78b3d056ed250a76b443220177fe686ffa5524b6a2fa5d0c012c95b021",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.26779819998773746,
+            "loading_and_verification_seconds": 0.2462070000183303,
+            "total_seconds": 0.5152035000210162,
+            "gpu_peak_allocated_bytes": 635975680,
+            "gpu_peak_reserved_bytes": 1157627904
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.47468749998370185,
+            "loading_and_verification_seconds": 1.1138350999972317,
+            "total_seconds": 1.5918921999982558,
+            "gpu_peak_allocated_bytes": 1588827648,
+            "gpu_peak_reserved_bytes": 1879048192
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 1.393954200000735,
+            "loading_and_verification_seconds": 0.19968520000111312,
+            "total_seconds": 1.5947908000089228,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          },
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 7.11626989999786,
+            "loading_and_verification_seconds": 2.7344854999973904,
+            "total_seconds": 9.863168300013058,
+            "gpu_peak_allocated_bytes": 3466092032,
+            "gpu_peak_reserved_bytes": 3695181824
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 2.2862694999785163,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce",
+            "depth.npy": "205d9d47511015c184fb28ae0c8547355accffd200b32b59784cdc7d0a89344f",
+            "pointmap.npy": "07b3a4433035fd5aa0e203f4bad8ebbff7a36f8fa4bdfecdf16ff4d1e45f11be",
+            "geometry_mask.npy": "9e3a73a6f80cc96020a44aae9cfe436050344194affb5d05d4ea18f4a850ec14",
+            "camera.json": "b42c5b47ef6449499b4a2ba4da735d72c203d234fab99d6e8328bc973871df00"
+          }
+        ],
+        "view_count": 1,
+        "planes": [
+          {
+            "id": 1,
+            "category": "wall",
+            "center": [
+              -1.071029007434845,
+              -0.17788836359977722,
+              1.8615657091140747
+            ],
+            "normal": [
+              -0.9432526522901735,
+              -0.027442608576054683,
+              0.3309400809543842
+            ],
+            "basis": [
+              [
+                -0.31622774938391396,
+                0.3784259922467087,
+                -0.8699389512555917
+              ],
+              [
+                0.1013629343849982,
+                0.9252246600835042,
+                0.365629435229478
+              ]
+            ],
+            "bounds": [
+              [
+                -3.506769985553503,
+                -1.4268317668915973
+              ],
+              [
+                1.5052631058730308,
+                1.7196429751502484
+              ]
+            ],
+            "sample_support": 4720,
+            "median_residual": 0.00802450953002767,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 2,
+            "category": "wall",
+            "center": [
+              1.143568515777588,
+              -1.1698188781738281,
+              4.401049613952637
+            ],
+            "normal": [
+              0.3179277448252843,
+              -0.06866313198587304,
+              0.945625361005192
+            ],
+            "basis": [
+              [
+                0.9305808351144468,
+                -0.16832820660946252,
+                -0.32509217797009643
+              ],
+              [
+                0.1814972682659653,
+                0.9833366611519841,
+                0.010380387587156314
+              ]
+            ],
+            "bounds": [
+              [
+                -1.676364644154664,
+                -0.7612217582746932
+              ],
+              [
+                2.3556067599887944,
+                1.866931179262927
+              ]
+            ],
+            "sample_support": 843,
+            "median_residual": 0.015664981355925107,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 3,
+            "category": "wall",
+            "center": [
+              2.770763874053955,
+              0.020981401205062866,
+              3.5702879428863525
+            ],
+            "normal": [
+              -0.9590453180807048,
+              0.06755191982792708,
+              0.27507965390962796
+            ],
+            "basis": [
+              [
+                -0.13576258957645942,
+                -0.9619528399321096,
+                -0.23709756012671912
+              ],
+              [
+                0.2485972589128312,
+                -0.26473283112245577,
+                0.9317273909180281
+              ]
+            ],
+            "bounds": [
+              [
+                -0.930333719079501,
+                -1.121052448408169
+              ],
+              [
+                2.036189384027632,
+                0.9104033686667943
+              ]
+            ],
+            "sample_support": 133,
+            "median_residual": 0.0332255235696674,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 4,
+            "category": "wall",
+            "center": [
+              2.5203689336776733,
+              -1.0649749040603638,
+              3.9939093589782715
+            ],
+            "normal": [
+              0.27539767637894336,
+              -0.007126314978271653,
+              0.9613039766275335
+            ],
+            "basis": [
+              [
+                -0.944194895430867,
+                -0.18996756917819602,
+                0.2690879449228846
+              ],
+              [
+                -0.18069897422888961,
+                0.9817645024624578,
+                0.05904525736474797
+              ]
+            ],
+            "bounds": [
+              [
+                -1.2548875930344594,
+                -0.9671852449393266
+              ],
+              [
+                3.35891376359001,
+                2.756155855024773
+              ]
+            ],
+            "sample_support": 110,
+            "median_residual": 0.013104580419972714,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 5,
+            "category": "floor",
+            "center": [
+              1.9692828059196472,
+              1.1749215722084045,
+              3.850877523422241
+            ],
+            "normal": [
+              0.0006020208345696583,
+              0.9999983873004379,
+              -0.0016920305665232283
+            ],
+            "basis": [
+              [
+                0.880880533758439,
+                -0.0013312108913585696,
+                -0.4733367861502107
+              ],
+              [
+                -0.4733382752497016,
+                -0.0012055181815436855,
+                -0.8808799145794797
+              ]
+            ],
+            "bounds": [
+              [
+                -0.9149574294481159,
+                -0.4735664561111712
+              ],
+              [
+                0.7333882128031415,
+                0.4810965876866871
+              ]
+            ],
+            "sample_support": 1346,
+            "median_residual": 0.002289666383023529,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 6,
+            "category": "ceiling",
+            "center": [
+              0.58739173412323,
+              -1.3338582515716553,
+              2.6752820014953613
+            ],
+            "normal": [
+              -0.01559559363747438,
+              -0.9987394209497868,
+              -0.04771107313800149
+            ],
+            "basis": [
+              [
+                0.9688994448314204,
+                -0.026880914021092134,
+                0.24599041092440074
+              ],
+              [
+                -0.24696283782071268,
+                -0.042390865788228926,
+                0.96809729430118
+              ]
+            ],
+            "bounds": [
+              [
+                -2.49270359628536,
+                -1.5445262211072674
+              ],
+              [
+                2.969694610204173,
+                2.411858329799965
+              ]
+            ],
+            "sample_support": 5979,
+            "median_residual": 0.008974082308566155,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          }
+        ],
+        "geometry_support": [
+          {
+            "removed_pixels": 216524,
+            "inferred_pixels": 157892,
+            "unresolved_removed_pixels": 58632,
+            "preserved_predicted_pixels": 176518
+          }
+        ],
+        "structural_completion_seconds": 0.26542670000344515,
+        "geometry": {
+          "triangles": 159924,
+          "inferred_triangles": 74732,
+          "vertices": 83533,
+          "point_count": 334410,
+          "glb_bytes": 4060560,
+          "ply_bytes": 5350803
+        },
+        "texture_reprojected_pixels": [
+          0
+        ],
+        "geometry_and_texture_export_seconds": 0.1951141000026837,
+        "post_unload_allocated_bytes": 100663296,
+        "post_unload_reserved_bytes": 109051904,
+        "gpu_board_peak_used_bytes": 4625268736,
+        "worker_peak_rss_bytes": 5962268672,
+        "board_sample_count": 31,
+        "total_processing_seconds": 19.847203799989074,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "FAIL quality: strong texture distortion/residual content; geometry changed too because profile seed affects RANSAC.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false,
+      "verification": {
+        "functional_export_checks": "PASS",
+        "quality_gate": "NOT_ESTABLISHED_BY_THIS_CHECK",
+        "source_immutable": true,
+        "original_pixels_preserved_outside_mask": true,
+        "unknown_dimensions_remain_null": true,
+        "mesh_geometry_count": 2,
+        "triangles": 159924,
+        "point_count": 334410,
+        "artifacts": [
+          {
+            "path": "empty.glb",
+            "size_bytes": 4060560,
+            "sha256": "0e1ad12606fe2ac84b2ef7ddfa345d36d0a4e4fc1455fbde09643e1ba4c1f294"
+          },
+          {
+            "path": "empty.ply",
+            "size_bytes": 5350803,
+            "sha256": "e305fe27af0a2b938f0edd7a59489a3c6f77a23c5ed3b62c61fbd7e7a0114475"
+          },
+          {
+            "path": "metrics.json",
+            "size_bytes": 9727,
+            "sha256": "6aba8977cf5633eb9a48b5188a7fd2c372d70e115350c89c792b2c28505aaf2c"
+          },
+          {
+            "path": "progress.json",
+            "size_bytes": 105,
+            "sha256": "508e1e097b28c87def1b9c433d46995bcba559909f3e8ea62a893c51f9cda1b3"
+          },
+          {
+            "path": "results.zip",
+            "size_bytes": 8716875,
+            "sha256": "75e4c926b4b1623b2c05f7db41f935db249436c328288fb2ff4407b355101545"
+          },
+          {
+            "path": "room.json",
+            "size_bytes": 7254,
+            "sha256": "fb1249dd20c8d5b738c0262bc5f7f2b66a40315887a39ea842b84eb139dc9de7"
+          },
+          {
+            "path": "views/00/completed-depth.npy",
+            "size_bytes": 1572992,
+            "sha256": "c7b290a49c61ee6928d85c678eddce806b8eba0484b81affa235a91af810d214"
+          },
+          {
+            "path": "views/00/completed-valid.npy",
+            "size_bytes": 393344,
+            "sha256": "97b17f27f0701bf927ba973cbb8e9a3b049bfde011058306ee6bb5cdfcceaf51"
+          },
+          {
+            "path": "views/00/detections.json",
+            "size_bytes": 5753,
+            "sha256": "754304fbbad0cebadde30bad03709170d70099b41b10417a23418c3936697e4a"
+          },
+          {
+            "path": "views/00/empty-rgb.png",
+            "size_bytes": 468580,
+            "sha256": "bf9556cb6f61bef2d2b9317bf4b5477af1927d512207ab049770cb07406f1911"
+          },
+          {
+            "path": "views/00/furniture-mask.png",
+            "size_bytes": 4238,
+            "sha256": "b016fe8bdebcd753a5d893eccc6bc9d1c24916a9b98ef8ab3d641f003d2c3f11"
+          },
+          {
+            "path": "views/00/inferred-mask.png",
+            "size_bytes": 4985,
+            "sha256": "32c07ea9b012ea1b67539f743e645ec4b3cae1eaf12c077507bd5c531669ca2c"
+          },
+          {
+            "path": "views/00/inferred.npy",
+            "size_bytes": 393344,
+            "sha256": "a243df3b2edce9f19a33630748863245f99cc75b527538f54831175832d6ffe0"
+          },
+          {
+            "path": "views/00/mask-overlay.png",
+            "size_bytes": 498757,
+            "sha256": "cae40b1f1ffe78e7292504c4be7cb79828d01d49206b2a89172faa1b65b173be"
+          },
+          {
+            "path": "views/00/semantics.png",
+            "size_bytes": 8170,
+            "sha256": "17908bab458f716fd2196faed1c7b77ec4e45dbe42602ae97b2738f61ae48edb"
+          },
+          {
+            "path": "views/00/source-rgb.png",
+            "size_bytes": 615623,
+            "sha256": "aae7f11c1751a1ccce2ddedac0459b3cf1b0431c67876bb6e831f944b333dbce"
+          },
+          {
+            "path": "views/00/structure-edges.png",
+            "size_bytes": 7800,
+            "sha256": "f71220106f6c3b44459e19e4e1443da7df23344fd686ccb2ae34380ec7dfad58"
+          }
+        ]
+      }
+    },
+    {
+      "id": "desk-full-001",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/desk-full-001",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "completed_experimental_partial",
+        "started_utc": "2026-12-14T03:27:43.255590+00:00",
+        "source_run_id": "0488216acbed442b972f5f125e220d37",
+        "profile": {
+          "id": "native-fp16-512-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 25,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.3013920000230428,
+            "loading_and_verification_seconds": 0.23934559998451732,
+            "total_seconds": 0.5418484999972861,
+            "gpu_peak_allocated_bytes": 608581632,
+            "gpu_peak_reserved_bytes": 807403520
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.6403899000142701,
+            "loading_and_verification_seconds": 1.1113954999891575,
+            "total_seconds": 1.755229899979895,
+            "gpu_peak_allocated_bytes": 1486640128,
+            "gpu_peak_reserved_bytes": 1761607680
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 2.393829000007827,
+            "loading_and_verification_seconds": 0.20752220001304522,
+            "total_seconds": 2.6025978999969084,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          },
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 10.092853799986187,
+            "loading_and_verification_seconds": 2.7645352999970783,
+            "total_seconds": 12.862518899986753,
+            "gpu_peak_allocated_bytes": 3482817024,
+            "gpu_peak_reserved_bytes": 3711959040
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 2.0405761000001803,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79",
+            "depth.npy": "1361a64f883bcf9f335c7b1e55829244ee46b0b122eee09a929dc6da80362818",
+            "pointmap.npy": "f83fe515ce40932abca8a81eac0456a54bf19cbcfe84971a73b6ee46d9f0db6a",
+            "geometry_mask.npy": "78944e56464101d7bfd9e0067d4ae2b96cd802de86c89d74484c7e86c15bcebc",
+            "camera.json": "e3ac2c87239d25d750f4a25e9bbfeadb46718f8807f6fe0511a19d817225e181"
+          },
+          {
+            "input_rgb.png": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0",
+            "depth.npy": "afc700254d2f5ba3d8e54d22475a601d2d581e545a57e4c7ff3b0afff5471644",
+            "pointmap.npy": "3702f97ea5ef87666e1bf504a188531a25ced6a8f251a1ea15e1db2ad3e0dfbe",
+            "geometry_mask.npy": "5fea93b2b1c21b7a9467873d2ad62fc17f90485c904d0b1519a09c7052844b7a",
+            "camera.json": "d1b08122932fd5caad8484c8c67c16cad28a86bd0e4dda19909d3c799f0cd243"
+          }
+        ],
+        "view_count": 2,
+        "planes": [
+          {
+            "id": 1,
+            "category": "wall",
+            "center": [
+              -1.0492805242403487,
+              -0.8537190556536721,
+              3.3395907878875732
+            ],
+            "normal": [
+              0.8775147684479444,
+              0.0491012176802777,
+              -0.4770292460406011
+            ],
+            "basis": [
+              [
+                -0.4691778278731641,
+                0.2936725556433585,
+                -0.8328436803471095
+              ],
+              [
+                0.09919675895900067,
+                0.9546441748024301,
+                0.2807392073220576
+              ]
+            ],
+            "bounds": [
+              [
+                -4.265903524995931,
+                -1.7994594107782818
+              ],
+              [
+                2.737825474674507,
+                2.351391647417749
+              ]
+            ],
+            "sample_support": 2809,
+            "median_residual": 0.01725244319281443,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 2,
+            "category": "wall",
+            "center": [
+              2.6008601188792158,
+              -1.9848166512335748,
+              4.878082275390625
+            ],
+            "normal": [
+              0.5200316876266513,
+              -0.1814569705209298,
+              0.8346498737276267
+            ],
+            "basis": [
+              [
+                0.8510076210115852,
+                0.026367756372720375,
+                -0.524490963129081
+              ],
+              [
+                -0.07316469670803585,
+                -0.9830453241195113,
+                -0.16813333364442007
+              ]
+            ],
+            "bounds": [
+              [
+                -1.628370712019346,
+                -1.2003209737584546
+              ],
+              [
+                1.5848131443124278,
+                0.8539102310056308
+              ]
+            ],
+            "sample_support": 1388,
+            "median_residual": 0.008965765447302824,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 3,
+            "category": "wall",
+            "center": [
+              1.2903470397128283,
+              -1.7835430502880323,
+              5.4887001514434814
+            ],
+            "normal": [
+              -0.4116740357676038,
+              0.17114389395075835,
+              -0.8951168950691218
+            ],
+            "basis": [
+              [
+                0.9100839735278307,
+                0.025836102529241955,
+                -0.4136177667048321
+              ],
+              [
+                -0.0476618233244188,
+                -0.984907235920962,
+                -0.1663913676484502
+              ]
+            ],
+            "bounds": [
+              [
+                -1.6427034192457857,
+                -2.537888839455029
+              ],
+              [
+                2.6302678288089893,
+                1.4822131521489108
+              ]
+            ],
+            "sample_support": 738,
+            "median_residual": 0.05060742170516175,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 4,
+            "category": "wall",
+            "center": [
+              4.338756782845506,
+              -1.6624047665219042,
+              3.5426217339735118
+            ],
+            "normal": [
+              -0.6190410028462882,
+              0.16439401206983817,
+              -0.7679601848993503
+            ],
+            "basis": [
+              [
+                -0.7386190402327767,
+                0.21043518183993382,
+                0.6404365289781699
+              ],
+              [
+                -0.26688977162992644,
+                -0.9636864858653857,
+                0.008843458585294228
+              ]
+            ],
+            "bounds": [
+              [
+                -4.263883989824731,
+                -2.507310162057144
+              ],
+              [
+                5.039188797391159,
+                1.429519804356478
+              ]
+            ],
+            "sample_support": 677,
+            "median_residual": 0.04454352035176366,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 5,
+            "category": "floor",
+            "center": [
+              1.0434792637979937,
+              1.4164322614660765,
+              2.951406717300415
+            ],
+            "normal": [
+              0.0034794558660324166,
+              0.994247793254407,
+              0.10704774166519249
+            ],
+            "basis": [
+              [
+                0.9038199680200523,
+                -0.04893290172016723,
+                0.42510591214128796
+              ],
+              [
+                -0.4278987716681464,
+                -0.09527274918876771,
+                0.898791268575138
+              ]
+            ],
+            "bounds": [
+              [
+                -3.5962217344257508,
+                -1.1162954754874739
+              ],
+              [
+                3.7146599618311633,
+                2.5843988404016063
+              ]
+            ],
+            "sample_support": 5684,
+            "median_residual": 0.006750075283467088,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 6,
+            "category": "floor",
+            "center": [
+              1.153522193447074,
+              0.701626002789036,
+              1.9996911883354187
+            ],
+            "normal": [
+              0.8796597316942423,
+              0.035360179612193676,
+              -0.4742872696303445
+            ],
+            "basis": [
+              [
+                -0.4730096481484856,
+                -0.038965561634216384,
+                -0.8801951816301747
+              ],
+              [
+                0.049604729553335836,
+                -0.9986147118405196,
+                0.017550729375639174
+              ]
+            ],
+            "bounds": [
+              [
+                -2.0542608132827684,
+                -0.9133047593031705
+              ],
+              [
+                1.5887987737594598,
+                0.3328857237046554
+              ]
+            ],
+            "sample_support": 170,
+            "median_residual": 0.06346627063927683,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 7,
+            "category": "ceiling",
+            "center": [
+              2.800524490417814,
+              -2.108673724588173,
+              2.039807112855012
+            ],
+            "normal": [
+              0.031565715045273474,
+              0.9879219605551487,
+              0.15170301739435443
+            ],
+            "basis": [
+              [
+                0.42948248959447044,
+                0.12364553428690406,
+                -0.8945706081593793
+              ],
+              [
+                -0.9025233497064862,
+                0.09339155049455672,
+                -0.4203922234423545
+              ]
+            ],
+            "bounds": [
+              [
+                -4.8999591370496205,
+                -4.5161981651475385
+              ],
+              [
+                4.867803810576202,
+                2.4723847875582643
+              ]
+            ],
+            "sample_support": 4645,
+            "median_residual": 0.013718770626592935,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 8,
+            "category": "ceiling",
+            "center": [
+              1.2057727575431365,
+              -2.4820370674120724,
+              4.204843997955322
+            ],
+            "normal": [
+              -0.005262915677242006,
+              -0.9906864214589046,
+              -0.13606144220727645
+            ],
+            "basis": [
+              [
+                -0.6485829245452469,
+                -0.10018100370525906,
+                0.7545223366375189
+              ],
+              [
+                -0.7611258054401443,
+                0.09221811553895853,
+                -0.6420150523621192
+              ]
+            ],
+            "bounds": [
+              [
+                -9.903838135202431,
+                -1.8179709609839965
+              ],
+              [
+                3.8906591237042907,
+                2.022724403180724
+              ]
+            ],
+            "sample_support": 1061,
+            "median_residual": 0.011878058478860476,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 9,
+            "category": "ceiling",
+            "center": [
+              4.306899538590454,
+              -1.8210495712560295,
+              -0.6946735779985787
+            ],
+            "normal": [
+              -0.03064298543090216,
+              -0.9917083232930207,
+              -0.12480227944724143
+            ],
+            "basis": [
+              [
+                0.3635726042713722,
+                0.10524888286250123,
+                -0.9256012284345391
+              ],
+              [
+                0.9310617427792928,
+                -0.0737378747153819,
+                0.35733283779306513
+              ]
+            ],
+            "bounds": [
+              [
+                -8.650764267507174,
+                -3.1334066238873635
+              ],
+              [
+                4.691796040880007,
+                5.615425244064465
+              ]
+            ],
+            "sample_support": 223,
+            "median_residual": 0.02329507190511504,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          }
+        ],
+        "geometry_support": [
+          {
+            "removed_pixels": 85746,
+            "inferred_pixels": 83457,
+            "unresolved_removed_pixels": 2289,
+            "preserved_predicted_pixels": 112854
+          },
+          {
+            "removed_pixels": 116583,
+            "inferred_pixels": 63445,
+            "unresolved_removed_pixels": 53138,
+            "preserved_predicted_pixels": 83141
+          }
+        ],
+        "structural_completion_seconds": 0.412224800005788,
+        "geometry": {
+          "triangles": 159906,
+          "inferred_triangles": 67370,
+          "vertices": 84962,
+          "point_count": 342897,
+          "glb_bytes": 4234896,
+          "ply_bytes": 5486595
+        },
+        "texture_reprojected_pixels": [
+          0,
+          29400
+        ],
+        "geometry_and_texture_export_seconds": 0.21161629998823628,
+        "post_unload_allocated_bytes": 100663296,
+        "post_unload_reserved_bytes": 100663296,
+        "gpu_board_peak_used_bytes": 4643094528,
+        "worker_peak_rss_bytes": 6091911168,
+        "board_sample_count": 38,
+        "total_processing_seconds": 23.847807099984493,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "FAIL quality: residual contents, texture tears/inconsistency between real views, partial geometry.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false,
+      "verification": {
+        "functional_export_checks": "PASS",
+        "quality_gate": "NOT_ESTABLISHED_BY_THIS_CHECK",
+        "source_immutable": true,
+        "original_pixels_preserved_outside_mask": true,
+        "unknown_dimensions_remain_null": true,
+        "mesh_geometry_count": 4,
+        "triangles": 159906,
+        "point_count": 342897,
+        "artifacts": [
+          {
+            "path": "empty.glb",
+            "size_bytes": 4234896,
+            "sha256": "c9f3bf416ed7ec80254a63c644e77dbef56ebea2e06b4360058546b629f71340"
+          },
+          {
+            "path": "empty.ply",
+            "size_bytes": 5486595,
+            "sha256": "156e2ef3c1cb0396f24c75de2b584459d7c979ccdf6ad7a81fe3d5226a7eefde"
+          },
+          {
+            "path": "metrics.json",
+            "size_bytes": 13198,
+            "sha256": "4b5b27bc71a503be410d98b9bb871b4be9daf2bf0539e7fc1656955a5abc55c9"
+          },
+          {
+            "path": "progress.json",
+            "size_bytes": 105,
+            "sha256": "f2c27f4f566186630c7b93a5bec9acc444f4fe7de3fcd1b5243ddb1a9f822b71"
+          },
+          {
+            "path": "results.zip",
+            "size_bytes": 10057757,
+            "sha256": "566b19537e39f887fa84d492144bfab158b5d18492490700a72582e91af4de70"
+          },
+          {
+            "path": "room.json",
+            "size_bytes": 10273,
+            "sha256": "e0a0bed93c8a808aa6d6657575bc1418468cd12465e36dfaa6583d471ff5d54f"
+          },
+          {
+            "path": "views/00/completed-depth.npy",
+            "size_bytes": 812352,
+            "sha256": "9c3cde0caf214d2a84db30615ec958cf55a5ee9e3c57d67376cb22c3a91f978a"
+          },
+          {
+            "path": "views/00/completed-valid.npy",
+            "size_bytes": 203184,
+            "sha256": "544c7a456694854343f123c6b154a65a834ca39fdd85a303189dfa028a93d3da"
+          },
+          {
+            "path": "views/00/detections.json",
+            "size_bytes": 5791,
+            "sha256": "a1824d23dc87ddd2e9b07b93c28079d6dccf97a277b0c45a57f7433df54a92c1"
+          },
+          {
+            "path": "views/00/empty-rgb.png",
+            "size_bytes": 287026,
+            "sha256": "50150aa66820bf0d589f9da574ece5249148bbb5a8d9a353795489c7860566bc"
+          },
+          {
+            "path": "views/00/furniture-mask.png",
+            "size_bytes": 3373,
+            "sha256": "8256c6e84b3c91007f1358a6e8ef651a1d893ea8264e90bc78192c0cdcb5aeb1"
+          },
+          {
+            "path": "views/00/inferred-mask.png",
+            "size_bytes": 3511,
+            "sha256": "c9433f1eed7352f357f4034e25e7cf906d9c331d6df357816294b59e24185331"
+          },
+          {
+            "path": "views/00/inferred.npy",
+            "size_bytes": 203184,
+            "sha256": "67927d117cea3c9a683e434a8fc66574fb5ae4dc7f1a28eae9edbc831ba8bf28"
+          },
+          {
+            "path": "views/00/mask-overlay.png",
+            "size_bytes": 237135,
+            "sha256": "4c089ed9d8037ff9527c9b9631fcb837c9a1a817a7385d27680e6ae3a6e26a59"
+          },
+          {
+            "path": "views/00/semantics.png",
+            "size_bytes": 5230,
+            "sha256": "f99478185a3ae5a5d1cedb349f3bd33ba1f81603ac38605ed530d4debdfb12d0"
+          },
+          {
+            "path": "views/00/source-rgb.png",
+            "size_bytes": 268279,
+            "sha256": "240f2a7af3150f6b4f77759c10ea8b254ea64291d4c08dedb84e695bcf605b79"
+          },
+          {
+            "path": "views/00/structure-edges.png",
+            "size_bytes": 7864,
+            "sha256": "24c4740e2f90c0c096f15bab2eddf2e03ab20b296b26de13437d1489d529bf8b"
+          },
+          {
+            "path": "views/01/completed-depth.npy",
+            "size_bytes": 812352,
+            "sha256": "b30df49d7bff84574c763431e4fb563c0035d82ed4add77e3da166342bcc76d0"
+          },
+          {
+            "path": "views/01/completed-valid.npy",
+            "size_bytes": 203184,
+            "sha256": "36c03257178c0fca7d12b43153beca636ae59d0dd34fd9c24c7cd446e7ece257"
+          },
+          {
+            "path": "views/01/detections.json",
+            "size_bytes": 5070,
+            "sha256": "bfaac32ec2290425375879fe5ca3bcf71bda940339810748ef965881c87202e8"
+          },
+          {
+            "path": "views/01/empty-rgb.png",
+            "size_bytes": 325540,
+            "sha256": "1e5cf097c8b2865e3526d34e39dfe5c056ba808f2f63c0f509ab92a8cae47542"
+          },
+          {
+            "path": "views/01/furniture-mask.png",
+            "size_bytes": 2576,
+            "sha256": "7eca28b1d36fd6c1ceef91f06a23e830705ed8286e0a386f97cd3ee2ce1b3d4b"
+          },
+          {
+            "path": "views/01/inferred-mask.png",
+            "size_bytes": 3030,
+            "sha256": "ab478bdf0b2db7b094bcfd1f241c041a28c4ae0195775301154c4bb1b9e744b3"
+          },
+          {
+            "path": "views/01/inferred.npy",
+            "size_bytes": 203184,
+            "sha256": "a4d5e25c46b94e58715e2bc093efa9c0e52dd9b4e245acef390731d0be71851c"
+          },
+          {
+            "path": "views/01/mask-overlay.png",
+            "size_bytes": 248053,
+            "sha256": "3cca47d7eb27cde8b05568505beadfc1dc18b09f91d4ffd6ca74acab18e9845c"
+          },
+          {
+            "path": "views/01/semantics.png",
+            "size_bytes": 5899,
+            "sha256": "262e128cc2cd4b4b564dcb36a19e850610e0f84bc5b79ec7c1fca89c99f41910"
+          },
+          {
+            "path": "views/01/source-rgb.png",
+            "size_bytes": 294330,
+            "sha256": "b6905888bac6bb1f7311bb7e40f33c8bcc968d9d7aabbd1ec0a73f3c47c770e0"
+          },
+          {
+            "path": "views/01/structure-edges.png",
+            "size_bytes": 6715,
+            "sha256": "6964aa4d8bfb7ba56fe5abfb1d8df9da36a70af43e70519ebf6504efa1f3f76c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-full-001",
+      "artifact_directory": "artifacts/phase1b/defurnish-pilots/office-full-001",
+      "metrics": {
+        "schema_version": "spacelens.defurnishing-run/1.0",
+        "status": "completed_experimental_partial",
+        "started_utc": "2026-12-14T03:28:35.563779+00:00",
+        "source_run_id": "4e0093fd5b824efbaf11b4bff18d794c",
+        "profile": {
+          "id": "native-fp16-512-v1",
+          "max_views": 4,
+          "segmentation_size": 512,
+          "detection_size": 640,
+          "box_threshold": 0.3,
+          "text_threshold": 0.25,
+          "max_boxes": 24,
+          "diffusion_long_edge": 512,
+          "steps": 25,
+          "seed": 42,
+          "guidance_scale": 7.5,
+          "controlnet_conditioning_scale": 1.0,
+          "model_cpu_offload": true,
+          "plane_threshold": 0.04,
+          "plane_min_support": 100,
+          "max_planes_per_category": 4,
+          "mesh_stride": 2
+        },
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "stages": [
+          {
+            "stage": "SegFormer architecture semantics",
+            "status": "completed",
+            "inference_seconds": 0.2623393000103533,
+            "loading_and_verification_seconds": 0.24060520000057295,
+            "total_seconds": 0.5040904000052251,
+            "gpu_peak_allocated_bytes": 632420352,
+            "gpu_peak_reserved_bytes": 1157627904
+          },
+          {
+            "stage": "GroundingDINO furniture detection",
+            "status": "completed",
+            "inference_seconds": 0.4764242000237573,
+            "loading_and_verification_seconds": 1.12165049999021,
+            "total_seconds": 1.6013172000239138,
+            "gpu_peak_allocated_bytes": 1597221888,
+            "gpu_peak_reserved_bytes": 1889533952
+          },
+          {
+            "stage": "SAM2.1 furniture masks",
+            "status": "completed",
+            "inference_seconds": 1.3953852999839,
+            "loading_and_verification_seconds": 0.2086610000114888,
+            "total_seconds": 1.60527450000518,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          },
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 5.31878339999821,
+            "loading_and_verification_seconds": 2.750897599995369,
+            "total_seconds": 8.074040600011358,
+            "gpu_peak_allocated_bytes": 3465272832,
+            "gpu_peak_reserved_bytes": 3697278976
+          }
+        ],
+        "accuracy": {
+          "ground_truth_available": false,
+          "value": null
+        },
+        "software": {
+          "torch": "2.7.1+cu128",
+          "transformers": "4.57.3",
+          "diffusers": "0.35.2",
+          "numpy": "1.26.4"
+        },
+        "queue_and_import_seconds": 2.0957185000006575,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "input_artifact_sha256": [
+          {
+            "input_rgb.png": "837d60710b7b20c20dee450c5d635fcc6607a36ff73a852f700ae179dc3f2cde",
+            "depth.npy": "f5fc92543680c70dfbd9ce6a6bdfc4bb96d222c8cc4438dfbdf46f6f352a2d5b",
+            "pointmap.npy": "df0f4d2cdada4bcf514f14a11473959daad90905d5aa1a0a3cc2be1774366773",
+            "geometry_mask.npy": "fe62ca12dbf192da588b684627092fd69be08249ddc6a914e35a1317e7cb720a",
+            "camera.json": "6e4aa3cc0db8e4bbcd0765027b94b9c3b7cc9b004ebb59b9ee34e2a646c31382"
+          }
+        ],
+        "view_count": 1,
+        "planes": [
+          {
+            "id": 1,
+            "category": "wall",
+            "center": [
+              1.6434929370880127,
+              0.2618192434310913,
+              2.6253433227539062
+            ],
+            "normal": [
+              0.9542600359315669,
+              0.10081522136725585,
+              -0.2814677156701205
+            ],
+            "basis": [
+              [
+                0.17975516185697815,
+                -0.9457372390197951,
+                0.2706827599182965
+              ],
+              [
+                -0.2389055579296058,
+                -0.30889701499348565,
+                -0.920601308123369
+              ]
+            ],
+            "bounds": [
+              [
+                -1.3606406866927445,
+                -1.2556996446434057
+              ],
+              [
+                1.8230374096810087,
+                0.8992982761929089
+              ]
+            ],
+            "sample_support": 2101,
+            "median_residual": 0.036999202200185294,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 2,
+            "category": "wall",
+            "center": [
+              1.1775642037391663,
+              -0.1606343910098076,
+              3.408268451690674
+            ],
+            "normal": [
+              0.12949145335840498,
+              -0.2066080333527862,
+              0.9698170363842976
+            ],
+            "basis": [
+              [
+                -0.9346156666193414,
+                -0.35216008290976164,
+                0.04976777787558619
+              ],
+              [
+                -0.3312484252291804,
+                0.9128506978466323,
+                0.2387008257717268
+              ]
+            ],
+            "bounds": [
+              [
+                -1.783329375812555,
+                -1.0457827355002127
+              ],
+              [
+                4.003637731455262,
+                1.0969154349817147
+              ]
+            ],
+            "sample_support": 1062,
+            "median_residual": 0.05836108729993771,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 3,
+            "category": "wall",
+            "center": [
+              1.4610986709594727,
+              -0.8296566009521484,
+              3.3691275119781494
+            ],
+            "normal": [
+              -0.20563210957666958,
+              0.2061126291337576,
+              -0.9566781170396961
+            ],
+            "basis": [
+              [
+                -0.9624055999030628,
+                -0.21985547609847822,
+                0.1594961783389724
+              ],
+              [
+                0.17745674624052582,
+                -0.953509912764981,
+                -0.24357329384118465
+              ]
+            ],
+            "bounds": [
+              [
+                -0.9254620385388824,
+                -0.738716058568366
+              ],
+              [
+                2.0049390425780356,
+                0.6239173338788311
+              ]
+            ],
+            "sample_support": 1059,
+            "median_residual": 0.05669027633861344,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 4,
+            "category": "wall",
+            "center": [
+              -1.8858699798583984,
+              -0.5620680451393127,
+              3.2185044288635254
+            ],
+            "normal": [
+              0.9854310847868633,
+              -0.06876187623897234,
+              -0.1555550754938007
+            ],
+            "basis": [
+              [
+                -0.11222120154361687,
+                -0.950146415538755,
+                -0.29090924867209467
+              ],
+              [
+                0.12779663164533214,
+                -0.30412759397159606,
+                0.9440203533426359
+              ]
+            ],
+            "bounds": [
+              [
+                -1.7597724149610092,
+                -0.61987619069712
+              ],
+              [
+                1.1434797874482596,
+                0.85569982397094
+              ]
+            ],
+            "sample_support": 1139,
+            "median_residual": 0.01514257154038252,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 5,
+            "category": "floor",
+            "center": [
+              -0.8535786271095276,
+              1.0161948204040527,
+              2.779573440551758
+            ],
+            "normal": [
+              -0.0064921865183621376,
+              0.957850451932293,
+              0.2871939470937933
+            ],
+            "basis": [
+              [
+                0.9995878285524322,
+                -0.001815388804026291,
+                0.028650957633620067
+              ],
+              [
+                -0.02796470139379415,
+                -0.287261581309774,
+                0.9574438674822475
+              ]
+            ],
+            "bounds": [
+              [
+                -1.6515947541170017,
+                -0.6665595983680545
+              ],
+              [
+                3.352146675650433,
+                1.188199477704434
+              ]
+            ],
+            "sample_support": 5663,
+            "median_residual": 0.007283891860857358,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          },
+          {
+            "id": 6,
+            "category": "floor",
+            "center": [
+              0.24944515526294708,
+              0.9382866024971008,
+              2.636831045150757
+            ],
+            "normal": [
+              0.03261468640135325,
+              -0.9994664330333836,
+              -0.0017695961308312746
+            ],
+            "basis": [
+              [
+                0.9936041680045907,
+                0.032614795508090114,
+                -0.1081065790683903
+              ],
+              [
+                0.10810661198486447,
+                0.001767584082960183,
+                0.9941377349701916
+              ]
+            ],
+            "bounds": [
+              [
+                -1.3972525047496773,
+                -0.617070134697387
+              ],
+              [
+                0.47334304833902097,
+                0.4411886616412079
+              ]
+            ],
+            "sample_support": 265,
+            "median_residual": 0.006261339600800039,
+            "support": "model-predicted visible semantic geometry; unverified",
+            "extension": "inferred bounded plane; bounds expanded25% from sampled support"
+          }
+        ],
+        "geometry_support": [
+          {
+            "removed_pixels": 229050,
+            "inferred_pixels": 179769,
+            "unresolved_removed_pixels": 49281,
+            "preserved_predicted_pixels": 160387
+          }
+        ],
+        "structural_completion_seconds": 0.29996619999292307,
+        "geometry": {
+          "triangles": 159352,
+          "inferred_triangles": 84222,
+          "vertices": 84588,
+          "point_count": 340156,
+          "glb_bytes": 4156868,
+          "ply_bytes": 5442739
+        },
+        "texture_reprojected_pixels": [
+          0
+        ],
+        "geometry_and_texture_export_seconds": 0.2046838999958709,
+        "post_unload_allocated_bytes": 100663296,
+        "post_unload_reserved_bytes": 109051904,
+        "gpu_board_peak_used_bytes": 4629463040,
+        "worker_peak_rss_bytes": 5968375808,
+        "board_sample_count": 28,
+        "total_processing_seconds": 17.936025399976643,
+        "timing_scope": "Worker imports, GPU queue, hash verification, loading, inference, completion and exports; excludes original reconstruction and final ZIP writing",
+        "board_memory_scope": "Sampled whole GPU incl desktop/background; not isolated PyTorch allocation"
+      },
+      "qualitative_review": "FAIL quality: remaining/hallucinated objects and strong appearance distortion.",
+      "accuracy_evaluated": false,
+      "eligible_for_1b_integration": false,
+      "verification": {
+        "functional_export_checks": "PASS",
+        "quality_gate": "NOT_ESTABLISHED_BY_THIS_CHECK",
+        "source_immutable": true,
+        "original_pixels_preserved_outside_mask": true,
+        "unknown_dimensions_remain_null": true,
+        "mesh_geometry_count": 2,
+        "triangles": 159352,
+        "point_count": 340156,
+        "artifacts": [
+          {
+            "path": "empty.glb",
+            "size_bytes": 4156868,
+            "sha256": "4e53aa6842ba3b5cb833d0e94db0234bea7c33fa1bba9ac1bb666f65837d9b43"
+          },
+          {
+            "path": "empty.ply",
+            "size_bytes": 5442739,
+            "sha256": "5f6fc9832329ba7695c9aeeb847cad029c63d8bc7c5d6ce9ce3d8a3ec83fd9b9"
+          },
+          {
+            "path": "metrics.json",
+            "size_bytes": 9708,
+            "sha256": "84e80450865c5eec2b91447d3b5b0eecca7756fe089cdd6dbeb0bfa4b53332f9"
+          },
+          {
+            "path": "progress.json",
+            "size_bytes": 105,
+            "sha256": "aa636c731f09c898e16006f57589c72251de4572773724f15d34b225973ee4dd"
+          },
+          {
+            "path": "results.zip",
+            "size_bytes": 9214597,
+            "sha256": "456de5808a762d2c3d89f11d1c7c8d3a8ccdc676ad0d031edd18d732adc53c31"
+          },
+          {
+            "path": "room.json",
+            "size_bytes": 7266,
+            "sha256": "96a68d1fddaf8d788b9e777cfdb947243adaa5bbdafabbad40a09505e0068216"
+          },
+          {
+            "path": "views/00/completed-depth.npy",
+            "size_bytes": 1566848,
+            "sha256": "5a38d3c621a170f36e7f6b6273cb18a1730caa470d9e30b3976c4452685e789a"
+          },
+          {
+            "path": "views/00/completed-valid.npy",
+            "size_bytes": 391808,
+            "sha256": "e7b378dfa8893204776039e7716293c875f82fb305d990737eb2ff8d43e0a5d5"
+          },
+          {
+            "path": "views/00/detections.json",
+            "size_bytes": 5739,
+            "sha256": "12c243f0e766cb50164e90431e98d62101b6866773c4acd919cfaa3354733955"
+          },
+          {
+            "path": "views/00/empty-rgb.png",
+            "size_bytes": 550642,
+            "sha256": "afc8a12204ae0aeb7a5ef692ab31ff2c3eb6ee0312c0a066bcaac83ba1d04c60"
+          },
+          {
+            "path": "views/00/furniture-mask.png",
+            "size_bytes": 5231,
+            "sha256": "dd3d32d40635e3662794e5ee51110b889baa0864317f2dd0c1fb4a63b5ed0843"
+          },
+          {
+            "path": "views/00/inferred-mask.png",
+            "size_bytes": 6280,
+            "sha256": "a4307738ee832473c42c4ff06d08c20a2ca6b7255de5a71308c24e93dcdd404e"
+          },
+          {
+            "path": "views/00/inferred.npy",
+            "size_bytes": 391808,
+            "sha256": "19fa92cefea3866371d7af93fe47cd694094c2d8c3f142778d7766653964af3f"
+          },
+          {
+            "path": "views/00/mask-overlay.png",
+            "size_bytes": 497428,
+            "sha256": "f68f9b224863067cec24696d80e1b2793e0e16a7b8b2d619bff1a4a6436b5408"
+          },
+          {
+            "path": "views/00/semantics.png",
+            "size_bytes": 11527,
+            "sha256": "2a127f98a67c32a29b6aa6b8c6fbbb8fc1c6c383dcdca2f577e2e2fcc4382afb"
+          },
+          {
+            "path": "views/00/source-rgb.png",
+            "size_bytes": 609797,
+            "sha256": "837d60710b7b20c20dee450c5d635fcc6607a36ff73a852f700ae179dc3f2cde"
+          },
+          {
+            "path": "views/00/structure-edges.png",
+            "size_bytes": 7113,
+            "sha256": "d5bea5f4f3c90d15cbf993c097c3d4d466f23e3de690143eb3cf2f49daf77879"
+          }
+        ]
+      }
+    }
+  ],
+  "integration_gate": {
+    "memory_feasibility": "PASS for recorded profiles only",
+    "quality": "FAIL",
+    "one_b_enabled": false,
+    "one_a_changed": false
+  },
+  "limitations": [
+    "Three official scenes only; no owner capture or aligned empty ground truth",
+    "Four-view execution not measured",
+    "Processing times exclude original reconstruction and finalZIP; individual runs are not a controlled model ranking"
+  ],
+  "post_worker_gpu_snapshot": {
+    "total_mib": 8188,
+    "used_mib": 736,
+    "scope": "wholeGPU incl desktop; not a per-process peak"
+  }
+}

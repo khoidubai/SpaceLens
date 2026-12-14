@@ -239,3 +239,24 @@ decisions require evidence from the technical survey and owner acceptance.
 - Revisit: owner stack acceptance, successful download/hash/import/GPU pilots,
   genuine room/reference captures and completion-quality evidence. See
   research/survey/PHASE1B_PRETRAINED.md and PHASE1B-002-windows-01.md.
+
+## ADR-0014 — Execute approved8GB pilot, hold integration on quality failure
+
+- Date: 2026-12-14 Asia/Taipei. Status: approved execution performed; integration held.
+- Context: owner accepts surveyed core stack for actual isolated GPU tests and
+  authorizes1B integration only if viable, preserving1A. Supersedes ADR-0013's
+  survey-only restriction for those components, not new models/training.
+- Decision: isolated native runtime,exact checkpoint/dependency pins,offline
+  sequential inference under existing host GPU lease,immutable raw inputs,
+  explicit separate v1/v2 configurations and observed/inferred export provenance.
+- Evidence:2mask-only+4full actual pilots; all full profiles fit<=3.2436GiB peak
+  allocated, no OOM,18-24s added processing excluding raw reconstruction/ZIP.
+  GLB/PLY/ZIP/source-preservation checks pass; room-quality review fails on
+  residual/generated contents,warping,seams and holes. No fabricated accuracy.
+- Consequence: do not wire this into1B as a working empty-room generator.
+  Keep app,1A,baseline environments and running service unchanged. Preserve pilot
+  evidence and report ready_for_handoff with unmet quality/integration criteria.
+  Generic inpainting plus this bounded-plane prototype has not solved the target.
+- Revisit: PHASE1B-004 method review,then actual coherent3D quality evidence;
+  only then conditional UI integration/E2E. New architecture/training requires
+  its own survey/authorization. See PHASE1B_003.md and PHASE1B-003-windows-01.md.

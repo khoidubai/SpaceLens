@@ -12,6 +12,8 @@ Keep the manual1A page open alongside1B for comparison; transfer preserves it.
 Owner correction (14 December 2026): intended1B reconstructs a furnished room
 and removes furniture to produce an empty architectural3D room. That target
 is not implemented; the existing helper does not perform object removal.
+The [actual isolated defurnishing pilot](research/experiments/PHASE1B_003.md)
+fits the tested8GB profiles but fails empty-room quality; it is not enabled in1B.
 
 The new main page [SpaceLens Room Studio](http://127.0.0.1:8765/) creates an
 editable rectangular room from user-entered dimensions. Add/edit/delete doors,

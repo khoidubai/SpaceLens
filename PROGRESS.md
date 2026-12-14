@@ -2,6 +2,25 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1B-003: owner accepted approved core stack for actual execution. Separate
+native `.venv-defurnish` installed/locked; pretrained files SHA verified, inference
+offline.2mask-only+4full sequential GPU pilots on official House,Office,paired Desk.
+House v1/v2 defurnishing18.875475/19.847204s,Desk2views23.847807s,Office17.936025s;
+max stage PyTorch allocated3.2436GiB, no OOM. Times exclude original reconstruction
+and finalZIP. Full texturedGLB/PLY/roomJSON/masks/images/metrics/ZIP exported;
+four independent source-preservation/export checks PASS. See PHASE1B_003.md and
+phase1b-003/validation.json for exact stages,scope,profiles and payload hashes.
+
+Quality FAIL: generated/residual furniture,distorted texture,inconsistent views
+and unsupported hidden geometry. No aligned reference/accuracy. Conditional1B
+integration is HELD; no app/1A/1B/static code change or service restart.1A served
+byte-identical HTML; baseline configuration/locks/source unchanged. Task remains
+ready_for_handoff,corrected1B unfinished. Next PHASE1B-004: method review on actual
+failure evidence before another architecture/training; only integrate after a
+coherent empty3D result passes. Handoff PHASE1B-003-windows-01.md.
+
+### Prior survey state
+
 PHASE1B-002 pretrained survey complete: official source revisions, license
 metadata, checkpoints and six pinned weight HEAD200 responses audited. No new
 weights downloaded, environments installed, GPU inference or app changes.

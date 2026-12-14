@@ -5,6 +5,11 @@ room -> automatically completed, textured empty3D room. Preserve1A independently
 This supersedes the earlier proposal to stop at a simple-material shell. Optional
 correction is useful, but entering every dimension is not the generation method.
 
+Subsequent execution: owner approved the core stack and actual isolated GPU
+pilots were performed. Memory passed,empty-room quality failed; integration held.
+See [PHASE1B_003.md](../experiments/PHASE1B_003.md). The survey below records the
+pre-execution assessment and must not be read as the latest execution status.
+
 ## Recommendation and evidence boundary
 
 No inspected complete pipeline is verified to run this entire task on the owner's

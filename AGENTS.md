@@ -87,6 +87,12 @@ license/8GB feasibility survey and an integration proposal. Keep1A unchanged.
 See research/survey/PHASE1B_PRETRAINED.md: source availability and HEAD checks do
 not prove GPU execution. Proposed components are not installed/approved by survey.
 
+Owner accepts the proposed core stack for PHASE1B-003: isolated pretrained
+SegFormer-B2,GroundingDINO-Tiny,SAM2.1-Tiny,SD1.5-inpainting plus one Canny
+ControlNet GPU feasibility runs, actual memory/timing and conditional1B integration
+if viable. Preserve1A and all baseline runtimes. This explicit instruction
+supersedes the survey-only restriction for these components, not new training.
+
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
   Machine labels describe execution capability, not separate long-lived forks.
 - Never work directly on `main` after bootstrap. Do not force-push a branch
