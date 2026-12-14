@@ -1,5 +1,9 @@
 # Project context
 
+- Owner paused further development/model experiments on14December2026. Current
+  deliverable is a results/visual-asset handoff for another AI to author10–12slides;
+  see PRESENTATION-002. Await subsequent instruction before resuming coding.
+
 - Name: **SpaceLens — Low-Cost Mobile-Based 3D Room Reconstruction and Interactive
   Interior Design**.
 - Phase: Phase1A manual editor implemented. The separate proposal/review helper

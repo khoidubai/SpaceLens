@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "zip_bytes": 4813071,
+  "zip_sha256": "5d1a02e6060e2d2f5317af7ecbcd6b2bfceb690dc61dd4e1159711e4d98e6ffe",
+  "verified_assets_including_brief": 12,
+  "assets": [
+    {
+      "path": "AI_SLIDE_HANDOFF_2026-12-14.md",
+      "sha256": "8a134996ae2ac18452a75e4f7da1cd17e3b07f1e74b01bced961429668e3a970",
+      "bytes": 9024
+    },
+    {
+      "path": "benchmark-ui.png",
+      "sha256": "8549d1620f49321a05995b2fd05762a305f6c1149618f1261ad25d1c6a1a383c",
+      "bytes": 149228
+    },
+    {
+      "path": "depth-00.png",
+      "sha256": "22a63e8416334fd1909c7a2e26e0eff8d75c275784f16e6b073f0b35298ad794",
+      "bytes": 13815
+    },
+    {
+      "path": "desk-forward-comparison.png",
+      "sha256": "4935e21451ae90a2af78a09df7494629730ec763117e7476d0ecd8f4c7165238",
+      "bytes": 1361862
+    },
+    {
+      "path": "desk-reverse-comparison.png",
+      "sha256": "edcd81f4adf97900197053b93b7aa7c19eeea605d182c57481904d0e24ec1401",
+      "bytes": 1275270
+    },
+    {
+      "path": "history-ui.png",
+      "sha256": "c9ca3c9d916491ab3b9c39218a0c7a426d96a0412c886f67d231c76a648a9251",
+      "bytes": 88325
+    },
+    {
+      "path": "model-status.png",
+      "sha256": "18010560368866f652ea0205a46c37311643d62ddd114215b042faaf9e3b737b",
+      "bytes": 100045
+    },
+    {
+      "path": "official-room4-contact-sheet.png",
+      "sha256": "e2eeb56d552e435edd43fd8360dc948cb3019a96c63543289bde5a329e7c8324",
+      "bytes": 546010
+    },
+    {
+      "path": "official-room8-contact-sheet.png",
+      "sha256": "964ff5a3483fa74e2ebffada13c1ef73aa5448843cfcab9a56638a6177f4a803",
+      "bytes": 988740
+    },
+    {
+      "path": "playground-ui.png",
+      "sha256": "737e62656d225f1355de57904b442dd153cf63aa0b3e4424faab06e795251ce1",
+      "bytes": 81605
+    },
+    {
+      "path": "points.png",
+      "sha256": "5ce4bf4d8918b777bf60e444c6001ee14945511da284ec4e316e898165bace62",
+      "bytes": 154321
+    },
+    {
+      "path": "rgb-00.png",
+      "sha256": "bf9627f4a242484dd66130db4febc12a64f2570e8144d3ab8780a3e9589d4f94",
+      "bytes": 85435
+    }
+  ],
+  "new_browser_captures": false,
+  "new_model_runs": false
+}

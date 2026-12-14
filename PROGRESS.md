@@ -2,6 +2,12 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+Owner paused development/model experiments. PRESENTATION-002 supplies a12-slide
+English results brief and local ZIP with11existing actual visual assets,brief and
+SHA256 manifest. No new deck/browser capture;fresh1A/1B capture instructions are
+included. Existing owner presentation preserved. See presentation authoring brief
+and PRESENTATION-002 handoff. Further implementation awaits owner instruction.
+
 PHASE1B-004 completed the owner's MVInpainter trial. Independent native
 `.venv-mvinpainter`, pinned full F256/RAFT weights verified;4real GPU runs plus
 2matched SD256 baselines.2views peak allocated3.9259GiB,4views4.3716GiB,

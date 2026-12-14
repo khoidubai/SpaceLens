@@ -30,6 +30,10 @@ task/branch; split independent work into separate IDs.
 | PHASE1B-005 | todo | unassigned | TBD | Controlled quality iteration: clean edited reference,reviewable masks and genuine overlapping captures; compare selective removal/consistency before expanding furniture area and3D completion. Preserve1A/raw evidence; no unapproved training. Owner capture can follow later. |
 | SCOPE-001 | done | windows/codex | docs/windows/phase1b-corrected-scope | Corrected1B scope/acceptance and shared-memory handoff only; no application/model changes. See SCOPE-001-windows-01.md. |
 
+PRESENTATION-002: done,windows/codex,`codex/progress-slide-handoff`. Owner paused
+development;12-slide English brief and actual asset ZIP prepared for another AI.
+No new model run/deck/browser capture;see PRESENTATION-002-windows-01.md.
+
 Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
 setup dependency, not evidence that local infrastructure failed. Windows and
