@@ -6,6 +6,11 @@
   exists, but does not satisfy the owner's corrected Phase1B target: furnished
   room photos -> reconstruction -> furniture removal -> empty architectural3D
   room (ADR-0012, 2026-12-14). Corrected1B is not implemented.
+- Current scoped survey: PHASE1B-002 completed source/weight access audit and
+  integration proposal (ADR-0013). Owner requires automatic completed/textured
+  empty3D output, not only a simple-material shell. No inspected complete stack
+  is verified on this8GB GPU; no new model inference or installation occurred.
+  See research/survey/PHASE1B_PRETRAINED.md and its pinned metadata audit.
 - Goal: research a mobile capture, 3D reconstruction and interactive interior
   design workflow, with reproducible evaluation and a usable mobile client.
 - Windows responsibilities: GPU computing, training, computer vision,

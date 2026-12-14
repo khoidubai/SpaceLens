@@ -1,5 +1,9 @@
 # SURVEY-001 — Technical survey gate
 
+Scoped Phase1B deliverable: [pretrained automatic room defurnishing survey](PHASE1B_PRETRAINED.md)
+(2026-12-14), with pinned source/weight metadata and an8GB feasibility/integration
+proposal. This scoped survey does not complete the broader system survey below.
+
 Deliver a sourced comparison matrix and a recommendation with alternatives,
 limitations, licenses and access dates. Separate published claims from measured
 results; mark untested claims. No model architecture or product feature is

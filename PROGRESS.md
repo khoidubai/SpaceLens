@@ -2,6 +2,23 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1B-002 pretrained survey complete: official source revisions, license
+metadata, checkpoints and six pinned weight HEAD200 responses audited. No new
+weights downloaded, environments installed, GPU inference or app changes.
+Owner clarified target includes automatic textured empty-room completion; the
+simple-material-only suggestion is superseded. No full inspected stack has
+verified RTX4060 8GB execution. Strongest practical proposal combines existing
+geometry with small segmentation models and SD1.5/one structural ControlNet;
+MVInpainter-F is a conditional multi-view pilot, not a proven8GB integration.
+Matterport public repositories inspected are websites, not released inference
+packages; SeeingThroughClutter has API/large-model/license issues for local reuse.
+Full source/weight/license/runtime analysis and pilot plan are in
+research/survey/PHASE1B_PRETRAINED.md.1A and the running service remain unchanged.
+Next: PHASE1B-003 for stack acceptance and measured isolated pilots before UI
+integration. Validation/handoff: PHASE1B-002-windows-01.md.
+
+### Earlier scope correction
+
 Owner corrected Phase1B: reconstruct a furnished room from phone photographs
 (possibly four viewpoints), remove movable contents and produce an empty3D room.
 Existing plane proposals plus a manually dimensioned shell do not meet this goal.

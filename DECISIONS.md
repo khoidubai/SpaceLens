@@ -213,3 +213,29 @@ decisions require evidence from the technical survey and owner acceptance.
 - Current action: analysis and shared-memory correction only. No new model,
   environment, inferred geometry or performance claim added. Survey before
   selecting a segmentation/completion architecture.
+
+## ADR-0013 — Pretrained defurnishing survey and full automatic target
+
+- Date: 2026-12-14 Asia/Taipei. Status: survey complete; stack is proposed, not
+  accepted for implementation or verified by execution.
+- Context: owner rejects stopping at simple geometry and requests pretrained
+  methods/code/weights suitable for8GB, plus a1B integration proposal preserving1A.
+- Scope clarification: completed textured empty3D output is the target; generated
+  hidden regions remain inferred. Optional1A correction must not substitute for
+  automatic defurnishing. Supersedes ADR-0012's suggested simple-material endpoint.
+- Proposal: retain original reconstruction; evaluate small semantic/instance
+  segmentation plus geometry-guided SD1.5-inpainting/one ControlNet. MVInpainter-F
+  is a separate conditional multi-view pilot. Architecture fitting, completion,
+  reprojection/UV consistency and editable transfer are still new work.
+- Evidence: official metadata/code audit and six pinned weight HEAD200 responses.
+  No inspected full pipeline is verified on the laptop8GB. No new weight payload,
+  install, GPU inference, accuracy or performance result. Public Matterport trees
+  are websites, not downloadable inference packages. Component license/access
+  limitations are recorded individually; source licenses do not cover all weights.
+- Consequences: preserve1A, raw geometry, baseline locks, shared GPU exclusion and
+  observed/inferred provenance. Do not rebuild a scene from independent generated
+  views and label it observed. Fixed named pilot profiles; real OOM is a failure,
+  with any changed configuration a separate run. No new training authorized here.
+- Revisit: owner stack acceptance, successful download/hash/import/GPU pilots,
+  genuine room/reference captures and completion-quality evidence. See
+  research/survey/PHASE1B_PRETRAINED.md and PHASE1B-002-windows-01.md.

@@ -1,0 +1,1050 @@
+{
+  "survey_date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "scope": "Public metadata only; no model payload download, installation or inference. File sizes are disk bytes, not VRAM. API revision availability is not a successful execution.",
+  "sources": [
+    {
+      "kind": "github",
+      "id": "ewrfcas/MVInpainter",
+      "url": "https://api.github.com/repos/ewrfcas/MVInpainter",
+      "http_status": 200,
+      "response_sha256": "92c30e34dc1fb92097442bc6d3819d6f21377644efd1773d4c15fe87259bd48a",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "archived": false,
+      "revision": "323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34",
+      "commit_api_sha256": "4646d459eb4e44538abcc174944ae02cd0aec37fb62e0f1db749e1e7daec9d0b"
+    },
+    {
+      "kind": "github",
+      "id": "rioak/seeing-through-clutter",
+      "url": "https://api.github.com/repos/rioak/seeing-through-clutter",
+      "http_status": 200,
+      "response_sha256": "8906877f6c871c4f3d8a4af1bef5bb7ff66f9c1c3005b6c0303a8ce03ffcd73b",
+      "default_branch": "main",
+      "license": null,
+      "archived": false,
+      "revision": "ab66dd6d52c7e7ef65870285c0e5a4b426bfb498",
+      "commit_api_sha256": "ac4df1442db97c435a91d542ddf7b8cc67a9880e2c058f57b59ae0f4b1e1d5d2"
+    },
+    {
+      "kind": "github",
+      "id": "ethanweber/nerfiller",
+      "url": "https://api.github.com/repos/ethanweber/nerfiller",
+      "http_status": 200,
+      "response_sha256": "4ceef9565ba4191a395d95dce6911e85521d74b168459fca86a89c48a7bda8d3",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "archived": false,
+      "revision": "fad4ac133144716cad89103c8160310e3874981e",
+      "commit_api_sha256": "8bb9efd84d6a5f075a0581475a576b43a0aa27dc3c7d5f7de5ecac3490dcfdba"
+    },
+    {
+      "kind": "github",
+      "id": "advimman/lama",
+      "url": "https://api.github.com/repos/advimman/lama",
+      "http_status": 200,
+      "response_sha256": "d6940156cfb9324e2fc66e8b3f0be9011a4e8d5d0bb7b056c79c53bf9f3234a5",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "archived": false,
+      "revision": "786f5936b27fb3dacd2b1ad799e4de968ea697e7",
+      "commit_api_sha256": "9ba6526293588c790ff2382f3290d05a7d607418db870fa048529fd1bb2d2526"
+    },
+    {
+      "kind": "github",
+      "id": "sczhou/ProPainter",
+      "url": "https://api.github.com/repos/sczhou/ProPainter",
+      "http_status": 200,
+      "response_sha256": "c023a13264cafa1ab18febbafcb11d9ad49e25ee191275213f883c825d43d532",
+      "default_branch": "main",
+      "license": "NOASSERTION",
+      "archived": false,
+      "revision": "326782529a63d997cab80ab21439b92ed422b3d3",
+      "commit_api_sha256": "97d59715f7b31110de0cb4b64727e1ed94bc07d6be8aac279aa33b4d76018b35"
+    },
+    {
+      "kind": "github",
+      "id": "SamsungLabs/SPIn-NeRF",
+      "url": "https://api.github.com/repos/SamsungLabs/SPIn-NeRF",
+      "http_status": 200,
+      "response_sha256": "683b72896cb8b51b8dccc6eec599a3642feea90154e1ecc99ea6ac5df1d77b5b",
+      "default_branch": "master",
+      "license": "NOASSERTION",
+      "archived": false,
+      "revision": "4e582b7b15fb81404a3ecd21091cf7b0467f8fbb",
+      "commit_api_sha256": "2830fae2a7546b555514d8cc74ab94b9aa545207274e4850bc3f517643ef8cfd"
+    },
+    {
+      "kind": "github",
+      "id": "IDEA-Research/GroundingDINO",
+      "url": "https://api.github.com/repos/IDEA-Research/GroundingDINO",
+      "http_status": 200,
+      "response_sha256": "bab3486361c8f914a66bb72d167a7c528f07a1f66175ad786ff57cf156ea40ad",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "archived": false,
+      "revision": "856dde20aee659246248e20734ef9ba5214f5e44",
+      "commit_api_sha256": "e6d76529ae8abf8fb525d2c11b801e71f421ebd189c461c7fd4eab41241f8f33"
+    },
+    {
+      "kind": "github",
+      "id": "facebookresearch/sam2",
+      "url": "https://api.github.com/repos/facebookresearch/sam2",
+      "http_status": 200,
+      "response_sha256": "39b1d1667ccffbd81122738c2ff8d5bb1e74c5baea0addfa020d01cc91cf6347",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "archived": false,
+      "revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "commit_api_sha256": "deb738be49569bda269fbcd47974b6b54f5213307d27f7cbd2113417a220ad7b"
+    },
+    {
+      "kind": "huggingface",
+      "id": "ewrfcas/MVInpainter",
+      "url": "https://huggingface.co/api/models/ewrfcas/MVInpainter?blobs=true",
+      "http_status": 200,
+      "response_sha256": "6bc38445ab42b8f60ebd721ecea8781880ad2ad2c221970c933c10f962988a95",
+      "revision": "76efe783a68be715bff5a680d40d9defb4d696e6",
+      "gated": false,
+      "license": null,
+      "files": [
+        {
+          "path": "AnimateDiff.zip",
+          "size": 1647222312,
+          "lfs": {
+            "sha256": "168d51d3661a628b8d1efbf3e690c681304ea9c1203e3c7b9e7143d7a58eb784",
+            "size": 1647222312,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "README.md",
+          "size": 6112,
+          "lfs": null
+        },
+        {
+          "path": "data.zip",
+          "size": 625932062,
+          "lfs": {
+            "sha256": "bd0b051cd0e9232bc86d4057bdc7a36fe8c1484248ae4075f77c3c71ca5bea0d",
+            "size": 625932062,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "models--runwayml--stable-diffusion-inpainting.zip",
+          "size": 9123856818,
+          "lfs": {
+            "sha256": "77292aff20612f4d58b84e0febdb8d3f992ea83dcc0b8a078883b7517415d0dd",
+            "size": 9123856818,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "mvimagenet_masks.zip",
+          "size": 13433365738,
+          "lfs": {
+            "sha256": "6f475870c83851b1145712f70e0c8cb969df5c40df8e8426ec2c05f30e6fbbfd",
+            "size": 13433365738,
+            "pointerSize": 136
+          }
+        },
+        {
+          "path": "mvinpainter_f_256.zip",
+          "size": 4464945535,
+          "lfs": {
+            "sha256": "1213340cbfa9d3e36701b48dc55717ddc1f9cb2795bd7e9af94c92e861120073",
+            "size": 4464945535,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "mvinpainter_f_512.zip",
+          "size": 5356297832,
+          "lfs": {
+            "sha256": "e870a60676b82c103a89148f51cd0aff0ed5a7409fc92e16224ca239a7321e5e",
+            "size": 5356297832,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "mvinpainter_o_256.zip",
+          "size": 2424662253,
+          "lfs": {
+            "sha256": "054381f30558ac33ca8391af91b9ca7599f7748eb6fe973e243184e75d5a7f59",
+            "size": 2424662253,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "mvinpainter_o_512.zip",
+          "size": 3894590937,
+          "lfs": {
+            "sha256": "22138caae6f51c58c45f2b7e320ff5ccfd01613c5e216ac8b69df28d1213c997",
+            "size": 3894590937,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "raft_8x2_100k_mixed_368x768.pth",
+          "size": 63286168,
+          "lfs": {
+            "sha256": "aa69222a8ebecef5a588ad01fa83391617e5bdb63c8d75bb2779e93ea9f6dec8",
+            "size": 63286168,
+            "pointerSize": 133
+          }
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "IDEA-Research/grounding-dino-tiny",
+      "url": "https://huggingface.co/api/models/IDEA-Research/grounding-dino-tiny?blobs=true",
+      "http_status": 200,
+      "response_sha256": "6b5d70043df91e68f2fa24c6f5b1b33eea81e76b360c3128889ceba7cef74a8d",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "gated": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 2580,
+          "lfs": null
+        },
+        {
+          "path": "added_tokens.json",
+          "size": 82,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 1644,
+          "lfs": null
+        },
+        {
+          "path": "model.safetensors",
+          "size": 689359096,
+          "lfs": {
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+            "size": 689359096,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 457,
+          "lfs": null
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 691914602,
+          "lfs": {
+            "sha256": "f4d69c8403b9a569d90362c5fe8c6ea93dee4c8f08166df5b39e5eca8d227bbe",
+            "size": 691914602,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 125,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 711396,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1237,
+          "lfs": null
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "facebook/sam2.1-hiera-tiny",
+      "url": "https://huggingface.co/api/models/facebook/sam2.1-hiera-tiny?blobs=true",
+      "http_status": 200,
+      "response_sha256": "1f94b1759ba9fc7681bd3aef19515ccbe288ff4e4129cf8e143f8c27d32e2f89",
+      "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "gated": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 19965,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 5695,
+          "lfs": null
+        },
+        {
+          "path": "model.safetensors",
+          "size": 155908064,
+          "lfs": {
+            "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
+            "size": 155908064,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 683,
+          "lfs": null
+        },
+        {
+          "path": "processor_config.json",
+          "size": 95,
+          "lfs": null
+        },
+        {
+          "path": "sam2.1_hiera_tiny.pt",
+          "size": 156008466,
+          "lfs": {
+            "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+            "size": 156008466,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 705,
+          "lfs": null
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "nvidia/segformer-b2-finetuned-ade-512-512",
+      "url": "https://huggingface.co/api/models/nvidia/segformer-b2-finetuned-ade-512-512?blobs=true",
+      "http_status": 200,
+      "response_sha256": "dd67db2ede6d6e17d779dc3d290a86dba3f9cd4d4e8e8c02798e5d0d0cf1814e",
+      "revision": "de01bae28967510f9ddd496c60a969357195400c",
+      "gated": false,
+      "license": "other",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 3090,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 6885,
+          "lfs": null
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 271,
+          "lfs": null
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 110000905,
+          "lfs": {
+            "sha256": "187ca07bea003a5717c63d04ea90b07f33cd033c0ebf44b4b89fce5070d6c8f3",
+            "size": 110000905,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "url": "https://huggingface.co/api/models/stable-diffusion-v1-5/stable-diffusion-inpainting?blobs=true",
+      "http_status": 200,
+      "response_sha256": "5fd86ef3b618b307846fe418e6695cf24f919ebd3d2593aa88691309f8b1643b",
+      "revision": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+      "gated": false,
+      "license": "creativeml-openrail-m",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 15107,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 748,
+          "lfs": null
+        },
+        {
+          "path": "feature_extractor/preprocessor_config.json",
+          "size": 342,
+          "lfs": null
+        },
+        {
+          "path": "model_index.json",
+          "size": 548,
+          "lfs": null
+        },
+        {
+          "path": "safety_checker/config.json",
+          "size": 4777,
+          "lfs": null
+        },
+        {
+          "path": "safety_checker/model.fp16.safetensors",
+          "size": 608018440,
+          "lfs": {
+            "sha256": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511",
+            "size": 608018440,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "safety_checker/pytorch_model.bin",
+          "size": 1216061799,
+          "lfs": {
+            "sha256": "193490b58ef62739077262e833bf091c66c29488058681ac25cf7df3d8190974",
+            "size": 1216061799,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "safety_checker/pytorch_model.fp16.bin",
+          "size": 608103564,
+          "lfs": {
+            "sha256": "22ba87205445ad5def13e54919b038dcfb7321ec1c3f4b12487d4fba6036125f",
+            "size": 608103564,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "scheduler/scheduler_config.json",
+          "size": 313,
+          "lfs": null
+        },
+        {
+          "path": "text_encoder/config.json",
+          "size": 617,
+          "lfs": null
+        },
+        {
+          "path": "text_encoder/model.fp16.safetensors",
+          "size": 246144864,
+          "lfs": {
+            "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+            "size": 246144864,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder/pytorch_model.bin",
+          "size": 492305335,
+          "lfs": {
+            "sha256": "770a47a9ffdcfda0b05506a7888ed714d06131d60267e6cf52765d61cf59fd67",
+            "size": 492305335,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder/pytorch_model.fp16.bin",
+          "size": 246187076,
+          "lfs": {
+            "sha256": "05eee911f195625deeab86f0b22b115d7d8bc3adbfc1404f03557f7e4e6a8fd7",
+            "size": 246187076,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "tokenizer/special_tokens_map.json",
+          "size": 472,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size": 806,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer/vocab.json",
+          "size": 1059962,
+          "lfs": null
+        },
+        {
+          "path": "unet/config.json",
+          "size": 748,
+          "lfs": null
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.bin",
+          "size": 3438412325,
+          "lfs": {
+            "sha256": "af4e22eecaca7a1c5dd849f51924effdccc1f765141e898c323b775cc80a43b3",
+            "size": 3438412325,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.fp16.bin",
+          "size": 1719356693,
+          "lfs": {
+            "sha256": "a71dec5f3ee7004b84b22c26b6d8f6681aea1c038a75ee4b9dd68c6b3401d8d6",
+            "size": 1719356693,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "size": 1719154104,
+          "lfs": {
+            "sha256": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9",
+            "size": 1719154104,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "vae/config.json",
+          "size": 552,
+          "lfs": null
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.bin",
+          "size": 334707217,
+          "lfs": {
+            "sha256": "1b134cded8eb78b184aefb8805b6b572f36fa77b255c483665dda931fa0130c5",
+            "size": 334707217,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.fp16.bin",
+          "size": 167405651,
+          "lfs": {
+            "sha256": "b7643b3e40b9f128eda5fe174fea73c3ef3903562651fb344a79439709c2e503",
+            "size": 167405651,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "size": 167335342,
+          "lfs": {
+            "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+            "size": 167335342,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "lllyasviel/control_v11p_sd15_inpaint",
+      "url": "https://huggingface.co/api/models/lllyasviel/control_v11p_sd15_inpaint?blobs=true",
+      "http_status": 200,
+      "response_sha256": "341bbe09f1457982a7d50e882ad84732a3816d12d1da377d164397d339f3fdf6",
+      "revision": "c96e03a807e64135568ba8aecb66b3a306ec73bd",
+      "gated": false,
+      "license": "openrail",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 15915,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 998,
+          "lfs": null
+        },
+        {
+          "path": "diffusion_pytorch_model.bin",
+          "size": 1445254969,
+          "lfs": {
+            "sha256": "208d550a521a9d503c4c1c2fc6cef8341449b0181ddc0027798e7808e0ffc667",
+            "size": 1445254969,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.fp16.bin",
+          "size": 722698343,
+          "lfs": {
+            "sha256": "361c0cf3e3d4d13130b12f9b89fe251f9fc9b97e23af1fc277d4003c607fc6c5",
+            "size": 722698343,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.fp16.safetensors",
+          "size": 722598642,
+          "lfs": {
+            "sha256": "bd6fa262ac0820cb24572a5f133249f867a5264307d693ecff23b1eaa4cccf7e",
+            "size": 722598642,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.safetensors",
+          "size": 1445157124,
+          "lfs": {
+            "sha256": "22be8eebe5a5699b3abe074296b3984167ea2a762ef60cab06a494248ceaf41b",
+            "size": 1445157124,
+            "pointerSize": 135
+          }
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "lllyasviel/control_v11p_sd15_canny",
+      "url": "https://huggingface.co/api/models/lllyasviel/control_v11p_sd15_canny?blobs=true",
+      "http_status": 200,
+      "response_sha256": "f7e7cca0088c3374d8ceeb66291322ed395b5242815599d63cc162c29c2ff84b",
+      "revision": "115a470d547982438f70198e353a921996e2e819",
+      "gated": false,
+      "license": "openrail",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 16599,
+          "lfs": null
+        },
+        {
+          "path": "config.json",
+          "size": 996,
+          "lfs": null
+        },
+        {
+          "path": "diffusion_pytorch_model.bin",
+          "size": 1445254969,
+          "lfs": {
+            "sha256": "62364453cb4230f0e94669b4d36d723c292622268c3d5e30ed4aff128c7509f1",
+            "size": 1445254969,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.fp16.bin",
+          "size": 722698343,
+          "lfs": {
+            "sha256": "6b80be83ccaf52d8d0c136323e88befe73994d7d416e534f410e46e3ed2cab9b",
+            "size": 722698343,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.fp16.safetensors",
+          "size": 722598642,
+          "lfs": {
+            "sha256": "9ed3a7f834aca0d2b26f9c7f186b3ee29465de1d13e152459e8c9cbb25a0c0bc",
+            "size": 722598642,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "diffusion_pytorch_model.safetensors",
+          "size": 1445157124,
+          "lfs": {
+            "sha256": "be713fb941fc7c625f0c7d816b6a19115783a665f3049a8974f127e0c075d9a9",
+            "size": 1445157124,
+            "pointerSize": 135
+          }
+        }
+      ]
+    },
+    {
+      "kind": "huggingface",
+      "id": "black-forest-labs/FLUX.1-Kontext-dev",
+      "url": "https://huggingface.co/api/models/black-forest-labs/FLUX.1-Kontext-dev?blobs=true",
+      "http_status": 200,
+      "response_sha256": "7fc881493dc7c1ac526c5b5794cf7fd2cb17e644047e880feef43299cc102af4",
+      "revision": "5b73edc910e96f4bf9588a4708e2b9a6d0755123",
+      "gated": "auto",
+      "license": "other",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "size": 18621,
+          "lfs": null
+        },
+        {
+          "path": "README.md",
+          "size": 9936,
+          "lfs": null
+        },
+        {
+          "path": "ae.safetensors",
+          "size": 335304388,
+          "lfs": {
+            "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+            "size": 335304388,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "flux1-kontext-dev.safetensors",
+          "size": 23802947360,
+          "lfs": {
+            "sha256": "843a26dc765d3105dba081c30bce7b14c65b0988f9e8d14e9fbc8856a6deebd5",
+            "size": 23802947360,
+            "pointerSize": 136
+          }
+        },
+        {
+          "path": "model_index.json",
+          "size": 688,
+          "lfs": null
+        },
+        {
+          "path": "scheduler/scheduler_config.json",
+          "size": 486,
+          "lfs": null
+        },
+        {
+          "path": "text_encoder/config.json",
+          "size": 561,
+          "lfs": null
+        },
+        {
+          "path": "text_encoder/model.safetensors",
+          "size": 246144352,
+          "lfs": {
+            "sha256": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+            "size": 246144352,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder_2/config.json",
+          "size": 741,
+          "lfs": null
+        },
+        {
+          "path": "text_encoder_2/model-00001-of-00002.safetensors",
+          "size": 4994582224,
+          "lfs": {
+            "sha256": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+            "size": 4994582224,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "text_encoder_2/model-00002-of-00002.safetensors",
+          "size": 4530066360,
+          "lfs": {
+            "sha256": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+            "size": 4530066360,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "text_encoder_2/model.safetensors.index.json",
+          "size": 19885,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer/special_tokens_map.json",
+          "size": 588,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size": 735,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer/vocab.json",
+          "size": 1059962,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer_2/special_tokens_map.json",
+          "size": 2543,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer_2/tokenizer.json",
+          "size": 2424235,
+          "lfs": null
+        },
+        {
+          "path": "tokenizer_2/tokenizer_config.json",
+          "size": 20847,
+          "lfs": null
+        },
+        {
+          "path": "transformer/config.json",
+          "size": 452,
+          "lfs": null
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+          "size": 9983040304,
+          "lfs": {
+            "sha256": "5414f9ba3d3945512769b1b5ecd41122c8bcfebb7ec906a3ac60daf371d38946",
+            "size": 9983040304,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+          "size": 9949328904,
+          "lfs": {
+            "sha256": "a6fa67a12833c30040f794365a187cac8eef2e467152b84319034ae2828d9d03",
+            "size": 9949328904,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+          "size": 3870584832,
+          "lfs": {
+            "sha256": "464f5343b6b06a2337d8c34b72ebec38219ebbfb7aafecbc9b342dc031417e7a",
+            "size": 3870584832,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+          "size": 121262,
+          "lfs": null
+        },
+        {
+          "path": "vae/config.json",
+          "size": 914,
+          "lfs": null
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.safetensors",
+          "size": 167666902,
+          "lfs": {
+            "sha256": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3",
+            "size": 167666902,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "kind": "github",
+      "id": "matterport/defurnishing-with-x-ray-vision",
+      "url": "https://api.github.com/repos/matterport/defurnishing-with-x-ray-vision",
+      "http_status": 200,
+      "response_sha256": "292e242ab2419b859edc599dc6ca226dc124f4d5607112787f56a1ea13468894",
+      "revision": "58f2a1fa691bc5b25d18ae5a8eb8e87c07553b04",
+      "default_branch": "main",
+      "license": null,
+      "file_count": 59,
+      "python_files": [],
+      "checkpoint_paths": [],
+      "release_count": 0,
+      "classification": "Project website repository; no runnable Python inference or checkpoints found in inspected tree/releases. This is not proof that no private or other release exists."
+    },
+    {
+      "kind": "github",
+      "id": "matterport/automatic-defurnishing-of-indoor-panoramas",
+      "url": "https://api.github.com/repos/matterport/automatic-defurnishing-of-indoor-panoramas",
+      "http_status": 200,
+      "response_sha256": "dbb9635a4f4ae3df8f1b788fc384e41d64f4454c523613dcabc440873dcfb190",
+      "revision": "15d323f2c6e9ff605d971675d1c6fb1677841790",
+      "default_branch": "main",
+      "license": null,
+      "file_count": 89,
+      "python_files": [],
+      "checkpoint_paths": [],
+      "release_count": 0,
+      "classification": "Project website repository; no runnable Python inference or checkpoints found in inspected tree/releases. This is not proof that no private or other release exists."
+    }
+  ],
+  "weight_head_checks": [
+    {
+      "model": "ewrfcas/MVInpainter",
+      "path": "mvinpainter_f_256.zip",
+      "url": "https://huggingface.co/ewrfcas/MVInpainter/resolve/76efe783a68be715bff5a680d40d9defb4d696e6/mvinpainter_f_256.zip",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "4464945535",
+      "content_type": "application/zip"
+    },
+    {
+      "model": "IDEA-Research/grounding-dino-tiny",
+      "path": "model.safetensors",
+      "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "689359096",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "model": "facebook/sam2.1-hiera-tiny",
+      "path": "model.safetensors",
+      "url": "https://huggingface.co/facebook/sam2.1-hiera-tiny/resolve/de431c4043854a71d8101e17995dfe596bf101a5/model.safetensors",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "155908064",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "model": "nvidia/segformer-b2-finetuned-ade-512-512",
+      "path": "pytorch_model.bin",
+      "url": "https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512/resolve/de01bae28967510f9ddd496c60a969357195400c/pytorch_model.bin",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "110000905",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+      "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting/resolve/8a4288a76071f7280aedbdb3253bdb9e9d5d84bb/unet/diffusion_pytorch_model.fp16.safetensors",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "1719154104",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "model": "lllyasviel/control_v11p_sd15_canny",
+      "path": "diffusion_pytorch_model.fp16.safetensors",
+      "url": "https://huggingface.co/lllyasviel/control_v11p_sd15_canny/resolve/115a470d547982438f70198e353a921996e2e819/diffusion_pytorch_model.fp16.safetensors",
+      "method": "HEAD",
+      "payload_downloaded": false,
+      "status": 200,
+      "content_length": "722598642",
+      "content_type": "application/octet-stream"
+    }
+  ],
+  "inspected_source_files": [
+    {
+      "repository": "rioak/seeing-through-clutter",
+      "path": "vlm_proposal/scene_inpainting.py",
+      "url": "https://raw.githubusercontent.com/rioak/seeing-through-clutter/ab66dd6d52c7e7ef65870285c0e5a4b426bfb498/vlm_proposal/scene_inpainting.py",
+      "status": 200,
+      "sha256": "c5b40fdf61e08db29b08618138cb0248d0bdf52dc0f44757de41f449f810a779",
+      "bytes": 19981
+    },
+    {
+      "repository": "rioak/seeing-through-clutter",
+      "path": "vlm_proposal/prompt_llm.py",
+      "url": "https://raw.githubusercontent.com/rioak/seeing-through-clutter/ab66dd6d52c7e7ef65870285c0e5a4b426bfb498/vlm_proposal/prompt_llm.py",
+      "status": 200,
+      "sha256": "33b734de0aef8e75203de2e64ca9feab4488fa923f203479818d76a3ae515120",
+      "bytes": 9533
+    },
+    {
+      "repository": "sczhou/ProPainter",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sczhou/ProPainter/326782529a63d997cab80ab21439b92ed422b3d3/LICENSE",
+      "status": 200,
+      "sha256": "322da691bf0272644565c84830a139d9f3c700c16cb415043a476d50bf7f2f90",
+      "bytes": 1852
+    },
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "dataloaders/realworld_dataset.py",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34/dataloaders/realworld_dataset.py",
+      "status": 200,
+      "bytes": 10344,
+      "sha256": "4d99384374faebdb735176061b0e8cd9b7ef84611de08dc2542376a552524dac"
+    },
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "test_removal.py",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34/test_removal.py",
+      "status": 200,
+      "bytes": 26208,
+      "sha256": "8678e57c7618034d3300f5fc2490acb29831549a679d18cfdcabf7ae8139a439"
+    },
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34/requirements.txt",
+      "status": 200,
+      "bytes": 355,
+      "sha256": "7d31bf5c99da720b26b5b9ad5857b60d7b06360770af035052452a011bd9ded1"
+    },
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/323d7f6ce3f73b0f263eb7f07dc48aefa6f27f34/README.md",
+      "status": 200,
+      "bytes": 7803,
+      "sha256": "d4d8649da1f2206e3a255aa36b632887fdbb658df092dd842556f0e089241f1c"
+    },
+    {
+      "repository": "SamsungLabs/SPIn-NeRF",
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/SamsungLabs/SPIn-NeRF/4e582b7b15fb81404a3ecd21091cf7b0467f8fbb/LICENSE.md",
+      "status": 200,
+      "bytes": 20849,
+      "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+    }
+  ],
+  "failed_source_fetch_attempts": [
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "dataloaders/realworld_dataset.py",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/76efe783a68be715bff5a680d40d9defb4d696e6/dataloaders/realworld_dataset.py",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repository": "ewrfcas/MVInpainter",
+      "path": "test_removal.py",
+      "url": "https://raw.githubusercontent.com/ewrfcas/MVInpainter/76efe783a68be715bff5a680d40d9defb4d696e6/test_removal.py",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repository": "SamsungLabs/SPIn-NeRF",
+      "path": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/SamsungLabs/SPIn-NeRF/4e582b7b15fb81404a3ecd21091cf7b0467f8fbb/LICENSE.txt",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "spin_nerf_license_paths": [
+    "DS_NeRF/torchsearchsorted/LICENSE",
+    "LICENSE.md",
+    "MVSeg/DS_NeRF/torchsearchsorted/LICENSE",
+    "lama/LICENSE"
+  ],
+  "propainter_release": {
+    "url": "https://api.github.com/repos/sczhou/ProPainter/releases/tags/v0.1.0",
+    "tag": "v0.1.0",
+    "assets": [
+      {
+        "name": "cutie-base-mega.pth",
+        "size": 140443788,
+        "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/cutie-base-mega.pth"
+      },
+      {
+        "name": "i3d_rgb_imagenet.pt",
+        "size": 50883138,
+        "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/i3d_rgb_imagenet.pt"
+      },
+      {
+        "name": "ProPainter.pth",
+        "size": 157780510,
+        "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/ProPainter.pth"
+      },
+      {
+        "name": "raft-things.pth",
+        "size": 21108000,
+        "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/raft-things.pth"
+      },
+      {
+        "name": "recurrent_flow_completion.pth",
+        "size": 20348681,
+        "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/recurrent_flow_completion.pth"
+      }
+    ]
+  },
+  "failed_source_fetch_note": "The two MVInpainter source URLs initially used the Hugging Face revision instead of the GitHub revision due to a survey metadata key collision. Correct pinned source requests succeeded and are recorded separately. LICENSE.txt was an incorrect SPIn-NeRF filename; LICENSE.md was found and inspected. These are survey lookup errors, not checkpoint failures.",
+  "hardware_read_only": {
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "memory_total_mib": 8188,
+    "memory_used_mib_at_observation": 681,
+    "driver": "621.14",
+    "physical_ram_bytes": 34124718080,
+    "new_gpu_inference": false
+  }
+}

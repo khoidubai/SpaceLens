@@ -22,9 +22,9 @@ Required flow:
    in1A. Preserve raw/cleared comparison and observed/inferred/user provenance.
    Export roomJSON and GLB; retain the independent manual1A tab/draft.
 
-Proposed first implementation target: empty architectural geometry with simple
-materials. Photorealistic background texture, shadow removal and consistency
-across all views add research scope; they are not supplied by current models.
+Subsequent owner clarification: target automatic completed/textured empty3D output;
+the earlier simple-material-only endpoint is superseded (ADR-0013). Appearance,
+shadow handling and consistency across views require additional modules.
 Four photos do not guarantee coverage, overlap, scale accuracy or8GB feasibility.
 Single-view hidden structure is especially underconstrained.
 
@@ -34,8 +34,12 @@ visible for review, and editable exports. Raw inference, successful UI tests or
 a user-dimensioned rectangular shell alone are insufficient. No quality/runtime
 measurements for this corrected pipeline exist yet.
 
-Next is a survey/implementation plan for semantic separation,3D removal and
-structural completion. No additional architecture is selected by this analysis.
+Next is acceptance and execution of a surveyed implementation plan for semantic
+separation,3D removal and structural completion. No additional architecture is
+selected for implementation by this analysis.
+The completed [pretrained survey](../research/survey/PHASE1B_PRETRAINED.md)
+proposes components and fixed feasibility pilots; none has been installed or
+executed by the survey, and full8GB support is not established.
 Official [MapAnything](https://github.com/facebookresearch/map-anything) provides
 geometry reconstruction; view-consistent object removal/completion is a distinct
 research problem illustrated by [SPIn-NeRF](https://spinnerf3d.github.io/).
