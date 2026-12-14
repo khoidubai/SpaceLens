@@ -312,3 +312,16 @@ decisions require evidence from the technical survey and owner acceptance.
   exhaustive object coverage;no ground truth accuracy/full-room completion claim.
 - Consequence:no new architecture/training or automatic promotion into1B.
   Owner can assess segmentation/removal directly before additional3D research.
+
+## ADR-0018 — Survey-driven1C inpainting improvement proposal
+
+- Date:2026-12-14 Asia/Taipei. Status:survey complete,execution proposal only.
+- Context:owner reports expansion20 helps and requests a better-inpainting survey.
+- Proposal:retain current reference;compare LaMa and PowerPaint v2-1 on identical
+  source/selection/mask,then evaluate ObjectClear if its offloaded SDXL profile
+  fits. Separate mask/ROI/blending changes from model comparisons.
+- Evidence:official source/weight/license/dependency inspection,pinned public
+  metadata and4HEAD200checks. No new model run or8GB guarantee;no training.
+- Consequence:survey does not authorize installing all candidates or replacing
+  live1C. Preserve baseline runtime/settings and require actual memory/quality
+  evidence for promotion. See PHASE1C_INPAINTING.md and source-audit.json.

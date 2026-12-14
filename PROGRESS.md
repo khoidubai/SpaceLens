@@ -2,6 +2,17 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1C-002 survey completed after owner reports expansion20px helps. Current
+1280->512resize means20working pixels become about8model pixels. Propose mask
+brush/relative dilation,context ROI and bounded feathering as separate experiments.
+Official source/weights/license/dependency audit:LaMa lightweight comparison,
+PowerPaint v2-1 practical generative candidate,ObjectClear SDXL/effect removal
+with higher8GB risk;BrushNet reserve,FLUX Fill deferred.4public pinned weight
+HEAD200checks;metadata/source revisions saved in phase1c-002/source-audit.json.
+No new install,weight payload,inference,UI change or service restart. No measured
+candidate VRAM/quality claim. Next:owner acceptance of a fixed matched pilot.
+See research/survey/PHASE1C_INPAINTING.md and PHASE1C-002-windows-01.md.
+
 PHASE1C-001: separate `/phase1c` uploads one real photo,runs DINO+SAM2.1 instance
 masks,selects by canvas/checkbox and sends selected union to actual SD-ControlNet
 inpainting. All/clear,multi-select,mask expansion,result/mask exports,EN/VI and

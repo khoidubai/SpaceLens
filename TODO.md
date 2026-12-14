@@ -54,6 +54,18 @@ Small-picture removal works with seams;TV removal remains poor. Next:owner
 captures,mask/recall feedback and targeted quality experiments;see1C handoff.
 
 Broader architectural
+choices remain subject to survey.
+
+PHASE1C-002: done,windows/codex,`codex/phase1c-inpainting-survey`.
+Survey better single-image removal after owner reports mask expansion20 helps.
+Audit official source/weights/licenses/dependencies/8GB risks and propose mask,
+ROI and adapter comparison plan. Documentation/metadata only;no installs,
+downloads of weights,inference or live1C change.
+Completed pinned metadata audit and4HEAD200checks;propose LaMa comparison,
+PowerPaint v2-1 and conditional ObjectClear,plus separate mask/ROI experiments.
+Next:owner accepts a named pilot before execution. See PHASE1C-002 handoff.
+
+Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
 setup dependency, not evidence that local infrastructure failed. Windows and
 macOS may take separate survey subtasks after recording disjoint boundaries.

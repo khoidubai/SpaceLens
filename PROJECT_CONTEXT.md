@@ -1,5 +1,10 @@
 # Project context
 
+- Latest1C survey (PHASE1C-002):owner reports20px mask expansion improves their
+  result. Proposed new comparisons:LaMa and PowerPaint v2-1 first,ObjectClear
+  conditionally for higher-memory SDXL/effect removal. Pins/HEAD checks recorded;
+  no new candidate executed or app changed. Await owner pilot acceptance.
+
 - Latest owner instruction authorizes1C:separate single-image instance segmentation
   and selected-object2D inpainting,without3D. Implemented at `/phase1c`,reusing
   existing isolated pretrained runtime.29Desk proposals and actual single/multiple

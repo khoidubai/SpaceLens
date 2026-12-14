@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-14 Asia/Taipei",
+  "scope": "Metadata only;no weight payload download or inference",
+  "source": [
+    {
+      "repository": "zjx0101/ObjectClear",
+      "revision": "c052d91ecd8772744a5ab97527441c813ab83009"
+    },
+    {
+      "repository": "open-mmlab/PowerPaint",
+      "revision": "5b4c3d52291709fcec2a1870d987da693fd3549c"
+    },
+    {
+      "repository": "advimman/lama",
+      "revision": "786f5936b27fb3dacd2b1ad799e4de968ea697e7"
+    },
+    {
+      "repository": "TencentARC/BrushNet",
+      "revision": "0f9d9e54ca85c40a11a8f0504b4b5b2e7e8fd14d"
+    }
+  ],
+  "models": [
+    {
+      "repository": "jixin0101/ObjectClear",
+      "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+      "gated": false,
+      "license": null,
+      "weights": [
+        {
+          "path": "image_prompt_encoder/model.fp16.safetensors",
+          "bytes": 855304146,
+          "lfs": {
+            "sha256": "0ebf6aa2b0f8db475ca7bd1148fcc2dc131f989cb452a45103ff23e3ece825c8",
+            "size": 855304146,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "image_prompt_encoder/model.safetensors",
+          "bytes": 1710537684,
+          "lfs": {
+            "sha256": "69bd2449f28114f154c61bcf0e26fd4be5bf49c5696aba9861ec9db3e5d6155f",
+            "size": 1710537684,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "postfuse_module/model.fp16.safetensors",
+          "bytes": 28348576,
+          "lfs": {
+            "sha256": "3e3f1dca78cfe25f36ff8b9a8b16ab52cfd0982c81afd04864cace1e4c2afaaf",
+            "size": 28348576,
+            "pointerSize": 133
+          }
+        },
+        {
+          "path": "postfuse_module/model.safetensors",
+          "bytes": 56695976,
+          "lfs": {
+            "sha256": "1fba17b7886f87d9de5b406b399f14bb8e6146bf8dfd7646286fda17267e8032",
+            "size": 56695976,
+            "pointerSize": 133
+          }
+        },
+        {
+          "path": "text_encoder/model.fp16.safetensors",
+          "bytes": 246144867,
+          "lfs": {
+            "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+            "size": 246144867,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder/model.safetensors",
+          "bytes": 492265879,
+          "lfs": {
+            "sha256": "79f531155c765c22c89e23328793a2e91a1178070af961c57e2eae5f0509b65b",
+            "size": 492265879,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder_2/model.fp16.safetensors",
+          "bytes": 1389382884,
+          "lfs": {
+            "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+            "size": 1389382884,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "text_encoder_2/model.safetensors",
+          "bytes": 2778702976,
+          "lfs": {
+            "sha256": "283bb90f987a133dec11947571aca17692ed32f3fff708441ac8eedcfa4a040e",
+            "size": 2778702976,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 5135178536,
+          "lfs": {
+            "sha256": "fb0c35b0be8bba4ecd61dfca4e716a0a9878639c5fc271a05a780b4dc2366c31",
+            "size": 5135178536,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "unet/diffusion_pytorch_model.safetensors",
+          "bytes": 10270135336,
+          "lfs": {
+            "sha256": "f7895453917a670ea3f6873ec37c96c3e28fb22494c9925614fadaad6eb93d38",
+            "size": 10270135336,
+            "pointerSize": 136
+          }
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "bytes": 167335338,
+          "lfs": {
+            "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+            "size": 167335338,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 334643268,
+          "lfs": {
+            "sha256": "98a14dc6fe8d71c83576f135a87c61a16561c9c080abba418d2cc976ee034f88",
+            "size": 334643268,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "repository": "JunhaoZhuang/PowerPaint-v2-1",
+      "revision": "5ae2be3ac38b162df209b7ad5de036d339081e33",
+      "gated": false,
+      "license": "apache-2.0",
+      "weights": [
+        {
+          "path": "PowerPaint_Brushnet/diffusion_pytorch_model.safetensors",
+          "bytes": 3544366408,
+          "lfs": {
+            "sha256": "530f2886ef5bcdf199269ec344155a517639ba64219b85eeb23fd86aab93147f",
+            "size": 3544366408,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "PowerPaint_Brushnet/pytorch_model.bin",
+          "bytes": 492401329,
+          "lfs": {
+            "sha256": "73709b4360ca06ef990a67d090e8d81a4310943d67a88845653fc4e9f7f26b65",
+            "size": 492401329,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/safety_checker/pytorch_model.bin",
+          "bytes": 1216059369,
+          "lfs": {
+            "sha256": "afa7ebf10b23008ecbb81111e9cc8818443e1302a0defaa0a6cbd8cfe310b278",
+            "size": 1216059369,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/text_encoder/pytorch_model.bin",
+          "bytes": 492304313,
+          "lfs": {
+            "sha256": "ccf6d26500a883b3e7227d2f10292bee7fe078f26cb1afef46eee26252805f0b",
+            "size": 492304313,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/unet/diffusion_pytorch_model.bin",
+          "bytes": 3438354725,
+          "lfs": {
+            "sha256": "c8dac118ff5749ca65298f1546ec23d3fec876cded41f9559fcd863e30d969f4",
+            "size": 3438354725,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "realisticVisionV60B1_v51VAE/vae/diffusion_pytorch_model.bin",
+          "bytes": 334707473,
+          "lfs": {
+            "sha256": "9428a7d3cab924439bbba9f2c3e5128d466f9dffd9c12ed7098ae288a5bfe8bd",
+            "size": 334707473,
+            "pointerSize": 134
+          }
+        }
+      ]
+    },
+    {
+      "repository": "black-forest-labs/FLUX.1-Fill-dev",
+      "revision": "7326a96224b2513681b5d97281c83af967926bb6",
+      "gated": "auto",
+      "license": "other",
+      "weights": [
+        {
+          "path": "ae.safetensors",
+          "bytes": 335304388,
+          "lfs": {
+            "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+            "size": 335304388,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "flux1-fill-dev.safetensors",
+          "bytes": 23804922408,
+          "lfs": {
+            "sha256": "03e289f530df51d014f48e675a9ffa2141bc003259bf5f25d75b957e920a41ca",
+            "size": 23804922408,
+            "pointerSize": 136
+          }
+        },
+        {
+          "path": "text_encoder/model.safetensors",
+          "bytes": 246144352,
+          "lfs": {
+            "sha256": "893d67a23f4693ed42cdab4cbad7fe3e727cf59609c40da28a46b5470f9ed082",
+            "size": 246144352,
+            "pointerSize": 134
+          }
+        },
+        {
+          "path": "text_encoder_2/model-00001-of-00002.safetensors",
+          "bytes": 4994582224,
+          "lfs": {
+            "sha256": "ec87bffd1923e8b2774a6d240c922a41f6143081d52cf83b8fe39e9d838c893e",
+            "size": 4994582224,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "text_encoder_2/model-00002-of-00002.safetensors",
+          "bytes": 4530066360,
+          "lfs": {
+            "sha256": "a5640855b301fcdbceddfa90ae8066cd9414aff020552a201a255ecf2059da00",
+            "size": 4530066360,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+          "bytes": 9985006384,
+          "lfs": {
+            "sha256": "4cef6b166b2163ba9a01ccb68bf53054556852b69b32c0565dfe0741d28982d7",
+            "size": 9985006384,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+          "bytes": 9949328904,
+          "lfs": {
+            "sha256": "cd99fdd45ac404a9c98c939bdc986647cd5160ca48b8e679e81d3d59c2b9a1e0",
+            "size": 9949328904,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+          "bytes": 3870584832,
+          "lfs": {
+            "sha256": "ed878852603579083b4a4ea80544504faca9f42ebd41aaa103c3023ee2ebfbd5",
+            "size": 3870584832,
+            "pointerSize": 135
+          }
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 335306212,
+          "lfs": {
+            "sha256": "8c717328c8ad41faab2ccfd52ae17332505c6833cf176aad56e7b58f2c4d4c94",
+            "size": 335306212,
+            "pointerSize": 134
+          }
+        }
+      ]
+    }
+  ],
+  "head_checks": [
+    {
+      "repository": "jixin0101/ObjectClear",
+      "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+      "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+      "status": 200,
+      "content_length": "5135178536",
+      "payload_downloaded": false
+    },
+    {
+      "repository": "jixin0101/ObjectClear",
+      "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+      "path": "postfuse_module/model.fp16.safetensors",
+      "status": 200,
+      "content_length": "28348576",
+      "payload_downloaded": false
+    },
+    {
+      "repository": "JunhaoZhuang/PowerPaint-v2-1",
+      "revision": "5ae2be3ac38b162df209b7ad5de036d339081e33",
+      "path": "PowerPaint_Brushnet/diffusion_pytorch_model.safetensors",
+      "status": 200,
+      "content_length": "3544366408",
+      "payload_downloaded": false
+    },
+    {
+      "repository": "JunhaoZhuang/PowerPaint-v2-1",
+      "revision": "5ae2be3ac38b162df209b7ad5de036d339081e33",
+      "path": "PowerPaint_Brushnet/pytorch_model.bin",
+      "status": 200,
+      "content_length": "492401329",
+      "payload_downloaded": false
+    }
+  ]
+}
