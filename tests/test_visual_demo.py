@@ -38,6 +38,37 @@ class VisualDemoTests(unittest.TestCase):
         self.assertNotIn("cdn.jsdelivr", response.text)
         self.assertEqual(self.client.get("/static/app.js").status_code, 200)
 
+    def test_phase1c_separate_page_and_missing_runtime_is_not_mock_success(self):
+        response = self.client.get('/phase1c')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('/static/phase1c/app.js', response.text)
+        self.assertEqual(self.client.post('/api/phase1c/segment', json={'input_id':'missing'}).status_code,503)
+        self.assertEqual(self.client.get('/api/phase1c/jobs/invalid').status_code,404)
+        self.assertEqual(self.client.get('/api/phase1c/jobs/'+'a'*32+'/files/worker.log').status_code,404)
+
+    def test_phase1c_rejects_invalid_selection_and_inference_options(self):
+        for selected in [[], [True], ['1'], list(range(65))]:
+            self.assertEqual(self.client.post('/api/phase1c/remove',json={
+                'segmentation_id':'a'*32,'selected_ids':selected}).status_code,422)
+        for change in [{'threshold':0}, {'threshold':1}, {'threshold':'NaN'}, {'categories':'a'*601}]:
+            self.assertEqual(self.client.post('/api/phase1c/segment',json={'input_id':'a'*32,**change}).status_code,422)
+
+    def test_phase1c_respects_shared_gpu_lock_without_starting_a_worker(self):
+        from io import BytesIO
+        from PIL import Image
+        import os
+        image = BytesIO(); Image.new('RGB',(64,64),'white').save(image,format='PNG')
+        uploaded = self.client.post('/api/uploads',files={'file':('boundary-fixture.png',image.getvalue(),'image/png')}).json()
+        # Presence marker only: lock rejection must occur before any execution.
+        interpreter = self.root / ('.venv-defurnish/Scripts/python.exe' if os.name == 'nt' else '.venv-defurnish/bin/python')
+        interpreter.parent.mkdir(parents=True); interpreter.touch()
+        self.app.state.runner.gpu_lock.acquire()
+        try:
+            self.assertEqual(self.client.post('/api/phase1c/segment',json={'input_id':uploaded['id']}).status_code,409)
+            self.assertEqual(list(self.app.state.object_jobs.directory.iterdir()),[])
+        finally:
+            self.app.state.runner.gpu_lock.release()
+
     def test_manual_room_editor_is_separate_from_reconstruction(self):
         for url in ['/', '/room-editor']:
             response = self.client.get(url)

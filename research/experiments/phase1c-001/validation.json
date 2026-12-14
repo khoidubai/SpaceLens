@@ -1,0 +1,1121 @@
+{
+  "task": "PHASE1C-001",
+  "status": "PASS",
+  "scope": "Actual official Desk pilots;no ground-truth accuracy",
+  "runs": [
+    {
+      "id": "487327d61a9c45878c4d0a5a001a8b1c",
+      "status": "PASS",
+      "job": {
+        "id": "487327d61a9c45878c4d0a5a001a8b1c",
+        "operation": "segment",
+        "request": {
+          "input_id": "desk-view-00",
+          "threshold": 0.25,
+          "categories": ""
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:23:46.069584+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "segment",
+        "stages": [
+          {
+            "stage": "GroundingDINO instance detection",
+            "status": "completed",
+            "inference_seconds": 0.8588028999511153,
+            "total_seconds": 3.636292900016997,
+            "gpu_peak_allocated_bytes": 1503665152,
+            "gpu_peak_reserved_bytes": 1616904192
+          },
+          {
+            "stage": "SAM2.1 instance masks",
+            "status": "completed",
+            "inference_seconds": 1.9923382002161816,
+            "total_seconds": 2.315316999971401,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "single-rgb-dino640-sam1024-sd512-25steps-seed42",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "source_sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215",
+        "original_size": [
+          4032,
+          3024
+        ],
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "prompt": "bed . chair . sofa . table . cabinet . shelf . desk . armchair . seat . plant . pillow . cushion . television . tv . monitor . computer . lamp . rug . curtain . book . bottle . box . bag . clothes . blanket . painting . picture . fan . refrigerator . air conditioner . wardrobe . bookshelf . shoe .",
+        "proposals": 29,
+        "accepted": 29,
+        "rejected_masks": 0,
+        "total_worker_seconds": 60.55562860000646,
+        "peak_gpu_allocated_bytes": 1503665152,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 271,
+          "sha256": "673855e07f4d6970c32f34a50aa87eace5a0d726a6fbddb770ea3e41ade29621"
+        },
+        {
+          "path": "mask-001.png",
+          "bytes": 2186,
+          "sha256": "c5e83dc839ec9e521f7c4e050be0be89921daefa184a5fcc46dd5cc7d598767d"
+        },
+        {
+          "path": "mask-002.png",
+          "bytes": 1446,
+          "sha256": "b774591a8e7f28dd0a0d5681955976192ad9f8abc66127d1115ba2fee1ed21df"
+        },
+        {
+          "path": "mask-003.png",
+          "bytes": 1448,
+          "sha256": "da7fc6a193b29a0cb6d92b6aeacdc27ef77bf13774c0c71468b6b8a9958197bd"
+        },
+        {
+          "path": "mask-004.png",
+          "bytes": 2286,
+          "sha256": "8affe1f4789a5c2606efcf918322a83711a63f3a70e4643e6f8a83dcbb5e9334"
+        },
+        {
+          "path": "mask-005.png",
+          "bytes": 3710,
+          "sha256": "22b16e059150557eb19703580d88ce2a9d4773615a8da30299a8bf461fb75c9b"
+        },
+        {
+          "path": "mask-006.png",
+          "bytes": 1383,
+          "sha256": "57ce5a5e08f64495cf4a75e8d14ff6227c4e4b0af89a44890e2957b09afb69e3"
+        },
+        {
+          "path": "mask-007.png",
+          "bytes": 1440,
+          "sha256": "b6a43253abedbbf8239d78a120d0523e2d465ec936c49ca919a24745d64309db"
+        },
+        {
+          "path": "mask-008.png",
+          "bytes": 1514,
+          "sha256": "8a02fa52ba81a8db194bcc58c260e7c41b30129748f53de32801d2af94616586"
+        },
+        {
+          "path": "mask-009.png",
+          "bytes": 1847,
+          "sha256": "7f9563b3f4e2d57501bd89490b9fcd4c46ca20f0b181b861fd8bbb73a9f6220b"
+        },
+        {
+          "path": "mask-010.png",
+          "bytes": 1439,
+          "sha256": "eb25edf05f1ff975a7f665a6a6e8f199d348b9ebde7cbcaa96a9d7b57ed053e9"
+        },
+        {
+          "path": "mask-011.png",
+          "bytes": 1424,
+          "sha256": "d09b1c82566135465c752ef38c16dd095619b307f8f9425bf61a54e1060b7896"
+        },
+        {
+          "path": "mask-012.png",
+          "bytes": 1889,
+          "sha256": "8ad9fb23e0e7836458fe54f2ab909f73ca8f1b8e9d22dbb735c89bb08f38e8d4"
+        },
+        {
+          "path": "mask-013.png",
+          "bytes": 2441,
+          "sha256": "ded71abad3976bae9f738b440063c76721f258d83342b3958dd74ce0c1486edf"
+        },
+        {
+          "path": "mask-014.png",
+          "bytes": 1562,
+          "sha256": "0e67214ab7b4865be7b78db961790549808ed02a540a96be1f8c4b1378d5f00f"
+        },
+        {
+          "path": "mask-015.png",
+          "bytes": 2808,
+          "sha256": "799a7ac251b27892f978db0a11451926d021ffa90138fc64e47bc6b040dada20"
+        },
+        {
+          "path": "mask-016.png",
+          "bytes": 3011,
+          "sha256": "783772437386b7f9d338aca2bd833c56028a675880a62b468da6815e9ce8e814"
+        },
+        {
+          "path": "mask-017.png",
+          "bytes": 1719,
+          "sha256": "5aa109f247f1f71ef2a85e1eb0f48ead393b8b15c65582876b1ea990deda9bd6"
+        },
+        {
+          "path": "mask-018.png",
+          "bytes": 2221,
+          "sha256": "8fbed7754c1ff027c484a75a221b17ca697054d285296785ee91a58e44465c37"
+        },
+        {
+          "path": "mask-019.png",
+          "bytes": 2330,
+          "sha256": "53e55ca546130ecb49ffaf7e8b9b6c4175c3cb58277cc837b084c96fde196e29"
+        },
+        {
+          "path": "mask-020.png",
+          "bytes": 2454,
+          "sha256": "a7d55296f99514b34142a2eaefbee1fa8a63ea942f8ec20d9301fddb9699a7ad"
+        },
+        {
+          "path": "mask-021.png",
+          "bytes": 2814,
+          "sha256": "fbdb49393d52916ce731a8aa14bc441fdd74c65ded460f7fc1fbd4972399fdb0"
+        },
+        {
+          "path": "mask-022.png",
+          "bytes": 1693,
+          "sha256": "cf370021bcfbc9a05bc6c1a98dc6e99d52160e530372593cda7d60df57a9dfd2"
+        },
+        {
+          "path": "mask-023.png",
+          "bytes": 1486,
+          "sha256": "5bb40ff9bca763bff636bfb51d8935b22c0daf8754bb53c53b36d6a3e4bd6445"
+        },
+        {
+          "path": "mask-024.png",
+          "bytes": 1477,
+          "sha256": "b262b1ae38dbe02d3eeb21477b5262447e74ba947d4412e3f21b94da19a1e9ff"
+        },
+        {
+          "path": "mask-025.png",
+          "bytes": 1695,
+          "sha256": "29e105318ef0246cef507c37f2f66d4d780c6b2819d87ea861ad8e45ca8211e1"
+        },
+        {
+          "path": "mask-026.png",
+          "bytes": 1410,
+          "sha256": "0a4ac453b8a6c7c32a9bf69e82b1ccd970e0b55287acb8b54c4d752694d16163"
+        },
+        {
+          "path": "mask-027.png",
+          "bytes": 1700,
+          "sha256": "e671018de0e45c5dbfcde7173befb0f14123ac293a57f81ad5f24b4eeb9f43b6"
+        },
+        {
+          "path": "mask-028.png",
+          "bytes": 1559,
+          "sha256": "15b023fc853a602141b898e6824a6d6715c61aeb421a2cc07d52a8dadeff66b8"
+        },
+        {
+          "path": "mask-029.png",
+          "bytes": 1363,
+          "sha256": "1447838d627813fa7bad5a3b5ad7e7de8958a3fcb7949e9fa6681c800eb65e33"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1694,
+          "sha256": "92a891fff2f587b84b21810a127406b23262557a0e5aa7191b823b091819b336"
+        },
+        {
+          "path": "objects.json",
+          "bytes": 7506,
+          "sha256": "314e19a7a30a4dbb596ee202343827858876b2d3162d1e461abda500fc41edb7"
+        }
+      ]
+    },
+    {
+      "id": "5546ee60814b4a829b8aad107b6ac960",
+      "status": "PASS",
+      "job": {
+        "id": "5546ee60814b4a829b8aad107b6ac960",
+        "operation": "segment",
+        "request": {
+          "input_id": "243cd91481ad42cdb0a24db597578295",
+          "threshold": 0.25,
+          "categories": ""
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:25:17.663727+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "segment",
+        "stages": [
+          {
+            "stage": "GroundingDINO instance detection",
+            "status": "completed",
+            "inference_seconds": 0.637001600000076,
+            "total_seconds": 1.7916608999948949,
+            "gpu_peak_allocated_bytes": 1503665152,
+            "gpu_peak_reserved_bytes": 1616904192
+          },
+          {
+            "stage": "SAM2.1 instance masks",
+            "status": "completed",
+            "inference_seconds": 1.9384629001724534,
+            "total_seconds": 2.1682253000326455,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "single-rgb-dino640-sam1024-sd512-25steps-seed42",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "source_sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215",
+        "original_size": [
+          4032,
+          3024
+        ],
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "prompt": "bed . chair . sofa . table . cabinet . shelf . desk . armchair . seat . plant . pillow . cushion . television . tv . monitor . computer . lamp . rug . curtain . book . bottle . box . bag . clothes . blanket . painting . picture . fan . refrigerator . air conditioner . wardrobe . bookshelf . shoe .",
+        "proposals": 29,
+        "accepted": 29,
+        "rejected_masks": 0,
+        "total_worker_seconds": 9.460455799999181,
+        "peak_gpu_allocated_bytes": 1503665152,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 291,
+          "sha256": "1a9eaa90da7df4f1e872b24b48057c7482954dd3bdaf5027a0078b54545a4155"
+        },
+        {
+          "path": "mask-001.png",
+          "bytes": 2186,
+          "sha256": "c5e83dc839ec9e521f7c4e050be0be89921daefa184a5fcc46dd5cc7d598767d"
+        },
+        {
+          "path": "mask-002.png",
+          "bytes": 1446,
+          "sha256": "b774591a8e7f28dd0a0d5681955976192ad9f8abc66127d1115ba2fee1ed21df"
+        },
+        {
+          "path": "mask-003.png",
+          "bytes": 1448,
+          "sha256": "da7fc6a193b29a0cb6d92b6aeacdc27ef77bf13774c0c71468b6b8a9958197bd"
+        },
+        {
+          "path": "mask-004.png",
+          "bytes": 2286,
+          "sha256": "8affe1f4789a5c2606efcf918322a83711a63f3a70e4643e6f8a83dcbb5e9334"
+        },
+        {
+          "path": "mask-005.png",
+          "bytes": 3710,
+          "sha256": "22b16e059150557eb19703580d88ce2a9d4773615a8da30299a8bf461fb75c9b"
+        },
+        {
+          "path": "mask-006.png",
+          "bytes": 1383,
+          "sha256": "57ce5a5e08f64495cf4a75e8d14ff6227c4e4b0af89a44890e2957b09afb69e3"
+        },
+        {
+          "path": "mask-007.png",
+          "bytes": 1440,
+          "sha256": "b6a43253abedbbf8239d78a120d0523e2d465ec936c49ca919a24745d64309db"
+        },
+        {
+          "path": "mask-008.png",
+          "bytes": 1514,
+          "sha256": "8a02fa52ba81a8db194bcc58c260e7c41b30129748f53de32801d2af94616586"
+        },
+        {
+          "path": "mask-009.png",
+          "bytes": 1847,
+          "sha256": "7f9563b3f4e2d57501bd89490b9fcd4c46ca20f0b181b861fd8bbb73a9f6220b"
+        },
+        {
+          "path": "mask-010.png",
+          "bytes": 1439,
+          "sha256": "eb25edf05f1ff975a7f665a6a6e8f199d348b9ebde7cbcaa96a9d7b57ed053e9"
+        },
+        {
+          "path": "mask-011.png",
+          "bytes": 1424,
+          "sha256": "d09b1c82566135465c752ef38c16dd095619b307f8f9425bf61a54e1060b7896"
+        },
+        {
+          "path": "mask-012.png",
+          "bytes": 1889,
+          "sha256": "8ad9fb23e0e7836458fe54f2ab909f73ca8f1b8e9d22dbb735c89bb08f38e8d4"
+        },
+        {
+          "path": "mask-013.png",
+          "bytes": 2441,
+          "sha256": "ded71abad3976bae9f738b440063c76721f258d83342b3958dd74ce0c1486edf"
+        },
+        {
+          "path": "mask-014.png",
+          "bytes": 1562,
+          "sha256": "0e67214ab7b4865be7b78db961790549808ed02a540a96be1f8c4b1378d5f00f"
+        },
+        {
+          "path": "mask-015.png",
+          "bytes": 2808,
+          "sha256": "799a7ac251b27892f978db0a11451926d021ffa90138fc64e47bc6b040dada20"
+        },
+        {
+          "path": "mask-016.png",
+          "bytes": 3011,
+          "sha256": "783772437386b7f9d338aca2bd833c56028a675880a62b468da6815e9ce8e814"
+        },
+        {
+          "path": "mask-017.png",
+          "bytes": 1719,
+          "sha256": "5aa109f247f1f71ef2a85e1eb0f48ead393b8b15c65582876b1ea990deda9bd6"
+        },
+        {
+          "path": "mask-018.png",
+          "bytes": 2221,
+          "sha256": "8fbed7754c1ff027c484a75a221b17ca697054d285296785ee91a58e44465c37"
+        },
+        {
+          "path": "mask-019.png",
+          "bytes": 2330,
+          "sha256": "53e55ca546130ecb49ffaf7e8b9b6c4175c3cb58277cc837b084c96fde196e29"
+        },
+        {
+          "path": "mask-020.png",
+          "bytes": 2454,
+          "sha256": "a7d55296f99514b34142a2eaefbee1fa8a63ea942f8ec20d9301fddb9699a7ad"
+        },
+        {
+          "path": "mask-021.png",
+          "bytes": 2814,
+          "sha256": "fbdb49393d52916ce731a8aa14bc441fdd74c65ded460f7fc1fbd4972399fdb0"
+        },
+        {
+          "path": "mask-022.png",
+          "bytes": 1693,
+          "sha256": "cf370021bcfbc9a05bc6c1a98dc6e99d52160e530372593cda7d60df57a9dfd2"
+        },
+        {
+          "path": "mask-023.png",
+          "bytes": 1486,
+          "sha256": "5bb40ff9bca763bff636bfb51d8935b22c0daf8754bb53c53b36d6a3e4bd6445"
+        },
+        {
+          "path": "mask-024.png",
+          "bytes": 1477,
+          "sha256": "b262b1ae38dbe02d3eeb21477b5262447e74ba947d4412e3f21b94da19a1e9ff"
+        },
+        {
+          "path": "mask-025.png",
+          "bytes": 1695,
+          "sha256": "29e105318ef0246cef507c37f2f66d4d780c6b2819d87ea861ad8e45ca8211e1"
+        },
+        {
+          "path": "mask-026.png",
+          "bytes": 1410,
+          "sha256": "0a4ac453b8a6c7c32a9bf69e82b1ccd970e0b55287acb8b54c4d752694d16163"
+        },
+        {
+          "path": "mask-027.png",
+          "bytes": 1700,
+          "sha256": "e671018de0e45c5dbfcde7173befb0f14123ac293a57f81ad5f24b4eeb9f43b6"
+        },
+        {
+          "path": "mask-028.png",
+          "bytes": 1559,
+          "sha256": "15b023fc853a602141b898e6824a6d6715c61aeb421a2cc07d52a8dadeff66b8"
+        },
+        {
+          "path": "mask-029.png",
+          "bytes": 1363,
+          "sha256": "1447838d627813fa7bad5a3b5ad7e7de8958a3fcb7949e9fa6681c800eb65e33"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1695,
+          "sha256": "eedc005ca7f3623ed24d54a5635fe4606145d85e331b8fbf40899bb3810466b1"
+        },
+        {
+          "path": "objects.json",
+          "bytes": 7506,
+          "sha256": "314e19a7a30a4dbb596ee202343827858876b2d3162d1e461abda500fc41edb7"
+        }
+      ]
+    },
+    {
+      "id": "c2531810ea0641c8956a2173099bada3",
+      "status": "PASS",
+      "job": {
+        "id": "c2531810ea0641c8956a2173099bada3",
+        "operation": "segment",
+        "request": {
+          "input_id": "desk-view-00",
+          "threshold": 0.25,
+          "categories": ""
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:25:40.806831+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "segment",
+        "stages": [
+          {
+            "stage": "GroundingDINO instance detection",
+            "status": "completed",
+            "inference_seconds": 0.6559134999988601,
+            "total_seconds": 1.800740999984555,
+            "gpu_peak_allocated_bytes": 1503665152,
+            "gpu_peak_reserved_bytes": 1616904192
+          },
+          {
+            "stage": "SAM2.1 instance masks",
+            "status": "completed",
+            "inference_seconds": 1.9781738001620397,
+            "total_seconds": 2.22370289999526,
+            "gpu_peak_allocated_bytes": 483171840,
+            "gpu_peak_reserved_bytes": 679477248
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "single-rgb-dino640-sam1024-sd512-25steps-seed42",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "source_sha256": "08ddc149e61544d32e6c1455a34de10a6eecdd92422e0ae2a57d6f251b33c215",
+        "original_size": [
+          4032,
+          3024
+        ],
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "prompt": "bed . chair . sofa . table . cabinet . shelf . desk . armchair . seat . plant . pillow . cushion . television . tv . monitor . computer . lamp . rug . curtain . book . bottle . box . bag . clothes . blanket . painting . picture . fan . refrigerator . air conditioner . wardrobe . bookshelf . shoe .",
+        "proposals": 29,
+        "accepted": 29,
+        "rejected_masks": 0,
+        "total_worker_seconds": 8.88860989996465,
+        "peak_gpu_allocated_bytes": 1503665152,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D"
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 271,
+          "sha256": "f58e5c59887271d66b2458706b8f66724480c4f160aa5526ed644a813122c250"
+        },
+        {
+          "path": "mask-001.png",
+          "bytes": 2186,
+          "sha256": "c5e83dc839ec9e521f7c4e050be0be89921daefa184a5fcc46dd5cc7d598767d"
+        },
+        {
+          "path": "mask-002.png",
+          "bytes": 1446,
+          "sha256": "b774591a8e7f28dd0a0d5681955976192ad9f8abc66127d1115ba2fee1ed21df"
+        },
+        {
+          "path": "mask-003.png",
+          "bytes": 1448,
+          "sha256": "da7fc6a193b29a0cb6d92b6aeacdc27ef77bf13774c0c71468b6b8a9958197bd"
+        },
+        {
+          "path": "mask-004.png",
+          "bytes": 2286,
+          "sha256": "8affe1f4789a5c2606efcf918322a83711a63f3a70e4643e6f8a83dcbb5e9334"
+        },
+        {
+          "path": "mask-005.png",
+          "bytes": 3710,
+          "sha256": "22b16e059150557eb19703580d88ce2a9d4773615a8da30299a8bf461fb75c9b"
+        },
+        {
+          "path": "mask-006.png",
+          "bytes": 1383,
+          "sha256": "57ce5a5e08f64495cf4a75e8d14ff6227c4e4b0af89a44890e2957b09afb69e3"
+        },
+        {
+          "path": "mask-007.png",
+          "bytes": 1440,
+          "sha256": "b6a43253abedbbf8239d78a120d0523e2d465ec936c49ca919a24745d64309db"
+        },
+        {
+          "path": "mask-008.png",
+          "bytes": 1514,
+          "sha256": "8a02fa52ba81a8db194bcc58c260e7c41b30129748f53de32801d2af94616586"
+        },
+        {
+          "path": "mask-009.png",
+          "bytes": 1847,
+          "sha256": "7f9563b3f4e2d57501bd89490b9fcd4c46ca20f0b181b861fd8bbb73a9f6220b"
+        },
+        {
+          "path": "mask-010.png",
+          "bytes": 1439,
+          "sha256": "eb25edf05f1ff975a7f665a6a6e8f199d348b9ebde7cbcaa96a9d7b57ed053e9"
+        },
+        {
+          "path": "mask-011.png",
+          "bytes": 1424,
+          "sha256": "d09b1c82566135465c752ef38c16dd095619b307f8f9425bf61a54e1060b7896"
+        },
+        {
+          "path": "mask-012.png",
+          "bytes": 1889,
+          "sha256": "8ad9fb23e0e7836458fe54f2ab909f73ca8f1b8e9d22dbb735c89bb08f38e8d4"
+        },
+        {
+          "path": "mask-013.png",
+          "bytes": 2441,
+          "sha256": "ded71abad3976bae9f738b440063c76721f258d83342b3958dd74ce0c1486edf"
+        },
+        {
+          "path": "mask-014.png",
+          "bytes": 1562,
+          "sha256": "0e67214ab7b4865be7b78db961790549808ed02a540a96be1f8c4b1378d5f00f"
+        },
+        {
+          "path": "mask-015.png",
+          "bytes": 2808,
+          "sha256": "799a7ac251b27892f978db0a11451926d021ffa90138fc64e47bc6b040dada20"
+        },
+        {
+          "path": "mask-016.png",
+          "bytes": 3011,
+          "sha256": "783772437386b7f9d338aca2bd833c56028a675880a62b468da6815e9ce8e814"
+        },
+        {
+          "path": "mask-017.png",
+          "bytes": 1719,
+          "sha256": "5aa109f247f1f71ef2a85e1eb0f48ead393b8b15c65582876b1ea990deda9bd6"
+        },
+        {
+          "path": "mask-018.png",
+          "bytes": 2221,
+          "sha256": "8fbed7754c1ff027c484a75a221b17ca697054d285296785ee91a58e44465c37"
+        },
+        {
+          "path": "mask-019.png",
+          "bytes": 2330,
+          "sha256": "53e55ca546130ecb49ffaf7e8b9b6c4175c3cb58277cc837b084c96fde196e29"
+        },
+        {
+          "path": "mask-020.png",
+          "bytes": 2454,
+          "sha256": "a7d55296f99514b34142a2eaefbee1fa8a63ea942f8ec20d9301fddb9699a7ad"
+        },
+        {
+          "path": "mask-021.png",
+          "bytes": 2814,
+          "sha256": "fbdb49393d52916ce731a8aa14bc441fdd74c65ded460f7fc1fbd4972399fdb0"
+        },
+        {
+          "path": "mask-022.png",
+          "bytes": 1693,
+          "sha256": "cf370021bcfbc9a05bc6c1a98dc6e99d52160e530372593cda7d60df57a9dfd2"
+        },
+        {
+          "path": "mask-023.png",
+          "bytes": 1486,
+          "sha256": "5bb40ff9bca763bff636bfb51d8935b22c0daf8754bb53c53b36d6a3e4bd6445"
+        },
+        {
+          "path": "mask-024.png",
+          "bytes": 1477,
+          "sha256": "b262b1ae38dbe02d3eeb21477b5262447e74ba947d4412e3f21b94da19a1e9ff"
+        },
+        {
+          "path": "mask-025.png",
+          "bytes": 1695,
+          "sha256": "29e105318ef0246cef507c37f2f66d4d780c6b2819d87ea861ad8e45ca8211e1"
+        },
+        {
+          "path": "mask-026.png",
+          "bytes": 1410,
+          "sha256": "0a4ac453b8a6c7c32a9bf69e82b1ccd970e0b55287acb8b54c4d752694d16163"
+        },
+        {
+          "path": "mask-027.png",
+          "bytes": 1700,
+          "sha256": "e671018de0e45c5dbfcde7173befb0f14123ac293a57f81ad5f24b4eeb9f43b6"
+        },
+        {
+          "path": "mask-028.png",
+          "bytes": 1559,
+          "sha256": "15b023fc853a602141b898e6824a6d6715c61aeb421a2cc07d52a8dadeff66b8"
+        },
+        {
+          "path": "mask-029.png",
+          "bytes": 1363,
+          "sha256": "1447838d627813fa7bad5a3b5ad7e7de8958a3fcb7949e9fa6681c800eb65e33"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1692,
+          "sha256": "8b8820fadf89c0ce0503dff3d11c60b73dc15f6d51976d2ddc3993c85434c711"
+        },
+        {
+          "path": "objects.json",
+          "bytes": 7506,
+          "sha256": "314e19a7a30a4dbb596ee202343827858876b2d3162d1e461abda500fc41edb7"
+        }
+      ]
+    },
+    {
+      "id": "e1a45c72152041b695014c0a87bbca5f",
+      "status": "PASS",
+      "job": {
+        "id": "e1a45c72152041b695014c0a87bbca5f",
+        "operation": "remove",
+        "request": {
+          "segmentation_id": "5546ee60814b4a829b8aad107b6ac960",
+          "selected_ids": [
+            1
+          ],
+          "grow": 5
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:26:40.762061+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "remove",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 5.893514900002629,
+            "loading_and_verification_seconds": 2.9184435000061058,
+            "total_seconds": 8.815899099980015,
+            "gpu_peak_allocated_bytes": 3412152832,
+            "gpu_peak_reserved_bytes": 3642753024
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "single-rgb-dino640-sam1024-sd512-25steps-seed42",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "selected_ids": [
+          1
+        ],
+        "mask_pixels": 62119,
+        "outside_mask_pixels_preserved": true,
+        "diffusion_size": [
+          512,
+          384
+        ],
+        "total_worker_seconds": 16.20251279999502,
+        "peak_gpu_allocated_bytes": 3412152832,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D",
+        "verified_changed_pixels": 61849
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 304,
+          "sha256": "96ba2a0cbf9f80e4e90cd069adc32898e5a0c437b3cc5b24bb8a4c12901787cf"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1132,
+          "sha256": "218af4359dedb6b8f92fb65438d894f193ba23091a0426168dd8e65e9977f813"
+        },
+        {
+          "path": "removal-mask.png",
+          "bytes": 2134,
+          "sha256": "6fc92e8bd3d1777d7ee009e647a9b9e054c53fdbcdb764a53650b127859f6d4f"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1428394,
+          "sha256": "c52fe9edefb8152d6f8bb4c4fe01cecfca99fa3bbd164ac18ce87120cb80b032"
+        }
+      ]
+    },
+    {
+      "id": "61c9644f04cc4b6fba73ceb1fee61c62",
+      "status": "PASS",
+      "job": {
+        "id": "61c9644f04cc4b6fba73ceb1fee61c62",
+        "operation": "remove",
+        "request": {
+          "segmentation_id": "487327d61a9c45878c4d0a5a001a8b1c",
+          "selected_ids": [
+            1
+          ],
+          "grow": 5
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:27:00.395736+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "remove",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 5.718618100043386,
+            "loading_and_verification_seconds": 2.66945330001181,
+            "total_seconds": 8.391427499998827,
+            "gpu_peak_allocated_bytes": 3412152832,
+            "gpu_peak_reserved_bytes": 3642753024
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "single-rgb-dino640-sam1024-sd512-25steps-seed42",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "selected_ids": [
+          1
+        ],
+        "mask_pixels": 62119,
+        "outside_mask_pixels_preserved": true,
+        "diffusion_size": [
+          512,
+          384
+        ],
+        "total_worker_seconds": 14.00109330000123,
+        "peak_gpu_allocated_bytes": 3412152832,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D",
+        "verified_changed_pixels": 61849
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 304,
+          "sha256": "99594fbff7e6ac2972bfa0c2b6c3d59c7322ffdf7de5f50c71747b4a314ea8b0"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1130,
+          "sha256": "55c8aae4e3b1fe75284e8225af83016f0bab33014950dcecf0d38ff3cf786124"
+        },
+        {
+          "path": "removal-mask.png",
+          "bytes": 2134,
+          "sha256": "6fc92e8bd3d1777d7ee009e647a9b9e054c53fdbcdb764a53650b127859f6d4f"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1428394,
+          "sha256": "c52fe9edefb8152d6f8bb4c4fe01cecfca99fa3bbd164ac18ce87120cb80b032"
+        }
+      ]
+    },
+    {
+      "id": "08983e3d3f214e629aea76587b2ed2e2",
+      "status": "PASS",
+      "job": {
+        "id": "08983e3d3f214e629aea76587b2ed2e2",
+        "operation": "remove",
+        "request": {
+          "segmentation_id": "5546ee60814b4a829b8aad107b6ac960",
+          "selected_ids": [
+            1
+          ],
+          "grow": 5
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:28:37.354995+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "remove",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 6.716990999993868,
+            "loading_and_verification_seconds": 2.731790699996054,
+            "total_seconds": 9.452430799952708,
+            "gpu_peak_allocated_bytes": 3412152832,
+            "gpu_peak_reserved_bytes": 3642753024
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "phase1c-selected-objects-sd512-35steps-seed73-control0.6-v2",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "inpaint_settings": {
+          "steps": 35,
+          "seed": 73,
+          "guidance_scale": 9.0,
+          "controlnet_conditioning_scale": 0.6
+        },
+        "inpaint_prompt": "a photograph of the same indoor room, clean bare architectural surfaces, continuous surrounding wall and floor texture, empty space, no objects",
+        "negative_prompt": "furniture, objects, people, television tv, television, screen, warped walls, extra windows",
+        "selected_ids": [
+          1
+        ],
+        "mask_pixels": 62119,
+        "outside_mask_pixels_preserved": true,
+        "diffusion_size": [
+          512,
+          384
+        ],
+        "total_worker_seconds": 15.360405099985655,
+        "peak_gpu_allocated_bytes": 3412152832,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D",
+        "verified_changed_pixels": 62117
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 304,
+          "sha256": "5217bc53233665e437323fafd419d758b3ef539a0dafe23e8eb20cba3e487108"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1556,
+          "sha256": "6b65b54c2eac67bfbbc1ca2deabb85bb9027aaafdfec6b147ebd9074a289052c"
+        },
+        {
+          "path": "removal-mask.png",
+          "bytes": 2134,
+          "sha256": "6fc92e8bd3d1777d7ee009e647a9b9e054c53fdbcdb764a53650b127859f6d4f"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1456675,
+          "sha256": "bf66733c61056d6e4ad9c18c124e9238f64db5c75f9a669d7da6a55313c869ac"
+        }
+      ]
+    },
+    {
+      "id": "1f85c1143d6443ce874b6cd59d595071",
+      "status": "PASS",
+      "job": {
+        "id": "1f85c1143d6443ce874b6cd59d595071",
+        "operation": "remove",
+        "request": {
+          "segmentation_id": "5546ee60814b4a829b8aad107b6ac960",
+          "selected_ids": [
+            2
+          ],
+          "grow": 5
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:30:19.100793+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "remove",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 6.685290599998552,
+            "loading_and_verification_seconds": 2.6679859000141732,
+            "total_seconds": 9.356815800012555,
+            "gpu_peak_allocated_bytes": 3412152832,
+            "gpu_peak_reserved_bytes": 3642753024
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "phase1c-selected-objects-sd512-35steps-seed73-control0.6-v2",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "inpaint_settings": {
+          "steps": 35,
+          "seed": 73,
+          "guidance_scale": 9.0,
+          "controlnet_conditioning_scale": 0.6
+        },
+        "inpaint_prompt": "a photograph of the same indoor room, clean bare architectural surfaces, continuous surrounding wall and floor texture, empty space, no objects",
+        "negative_prompt": "furniture, objects, people, painting picture, television, screen, warped walls, extra windows",
+        "selected_ids": [
+          2
+        ],
+        "mask_pixels": 4344,
+        "outside_mask_pixels_preserved": true,
+        "diffusion_size": [
+          512,
+          384
+        ],
+        "total_worker_seconds": 15.559492000029422,
+        "peak_gpu_allocated_bytes": 3412152832,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D",
+        "verified_changed_pixels": 4344
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 304,
+          "sha256": "43096d526331a33d1d72c42f160a261d9f7378f2708cde16c40192b1f7ef5031"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1559,
+          "sha256": "bf5ded1fac6217ab95238229f5dbaaaed31738ad48b9e58f237188fd77a8cccd"
+        },
+        {
+          "path": "removal-mask.png",
+          "bytes": 1455,
+          "sha256": "4872322e97c7b9a3d1ddc4401433ebe25f1893dfb4c2bc2e0f38c4b334c52f86"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1434899,
+          "sha256": "81d442a6f3b873f1f5cb0ac8c1374758030dd6aea04259fbd7f9ad0343b96f23"
+        }
+      ]
+    },
+    {
+      "id": "dc7f4f7e28d24a419ca9fe32fabb19ef",
+      "status": "PASS",
+      "job": {
+        "id": "dc7f4f7e28d24a419ca9fe32fabb19ef",
+        "operation": "remove",
+        "request": {
+          "segmentation_id": "5546ee60814b4a829b8aad107b6ac960",
+          "selected_ids": [
+            2,
+            3
+          ],
+          "grow": 5
+        },
+        "status": "completed",
+        "stage": "Completed",
+        "created_utc": "2026-12-14T08:32:14.830469+00:00"
+      },
+      "metrics": {
+        "schema_version": "spacelens.phase1c/1.0",
+        "operation": "remove",
+        "stages": [
+          {
+            "stage": "SD1.5 + Canny ControlNet appearance",
+            "status": "completed",
+            "inference_seconds": 6.71553559997119,
+            "loading_and_verification_seconds": 2.689316299976781,
+            "total_seconds": 9.408920000016224,
+            "gpu_peak_allocated_bytes": 3412152832,
+            "gpu_peak_reserved_bytes": 3642753024
+          }
+        ],
+        "ground_truth_accuracy": null,
+        "profile": "phase1c-selected-objects-sd512-35steps-seed73-control0.6-v2",
+        "config_sha256": "c5ac62f0c936675c79296002019698dad3d97418fc4435c4255234b3882b3ba6",
+        "working_size": [
+          1280,
+          960
+        ],
+        "working_input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "inpaint_settings": {
+          "steps": 35,
+          "seed": 73,
+          "guidance_scale": 9.0,
+          "controlnet_conditioning_scale": 0.6
+        },
+        "inpaint_prompt": "a photograph of the same indoor room, clean bare architectural surfaces, continuous surrounding wall and floor texture, empty space, no objects",
+        "negative_prompt": "furniture, objects, people, painting picture, painting picture, television, screen, warped walls, extra windows",
+        "selected_ids": [
+          2,
+          3
+        ],
+        "mask_pixels": 6948,
+        "outside_mask_pixels_preserved": true,
+        "diffusion_size": [
+          512,
+          384
+        ],
+        "total_worker_seconds": 15.353583899966907,
+        "peak_gpu_allocated_bytes": 3412152832,
+        "timing_scope": "Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D",
+        "verified_changed_pixels": 6947
+      },
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "job.json",
+          "bytes": 313,
+          "sha256": "5e2ffd72b69d91a9b4e1f9d77f328310f855694f142078b0cdea68ca5e743742"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 1582,
+          "sha256": "5c760d050beb9050612cc6eb1297bd5c63f3de8cf3967c7eca647633d3093608"
+        },
+        {
+          "path": "removal-mask.png",
+          "bytes": 1548,
+          "sha256": "7475296f72e2071464e297d6f33ca5988ef382490127fbabe617f6e83a6e39ca"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1431906,
+          "sha256": "635dfcf71289be7304722e01ac73c44a79718539535fdb4e8d69bc5ff4e5ed71"
+        }
+      ]
+    }
+  ]
+}

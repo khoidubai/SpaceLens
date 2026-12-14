@@ -4,6 +4,12 @@
 
 ## Phase 1A — Manual room editor
 
+New [Phase1C single-image segmentation/removal](http://127.0.0.1:8765/phase1c):
+upload,inspect individual object masks,select objects and run actual2D inpainting.
+Download result/mask;no3D required. [Usage,measurements and limits](docs/PHASE1C.md).
+Recognition can miss objects;small-picture removal is promising,TV remains a
+failure example.1A/1B pages remain available separately.
+
 The current proposal helper is available separately at
 [Image proposals](http://127.0.0.1:8765/phase1b): real single/multi-image
 reconstruction, visible plane candidates, unknown-value review and transfer

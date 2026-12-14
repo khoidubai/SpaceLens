@@ -103,11 +103,15 @@ def create_app(root=None):
     async def lifespan(app):
         store.recover()
         lab.recover()
+        object_jobs.recover()
         yield
+        object_jobs.pool.shutdown(wait=True, cancel_futures=True)
         lab.close()
         runner.pool.shutdown(wait=True, cancel_futures=True)
 
     app = FastAPI(title="SpaceLens Phase 1 Visual Demo", lifespan=lifespan)
+    from .object_removal import register
+    object_jobs = register(app, store, runner, STATIC)
     app.state.store, app.state.runner = store, runner
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 

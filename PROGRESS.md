@@ -2,6 +2,21 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1C-001: separate `/phase1c` uploads one real photo,runs DINO+SAM2.1 instance
+masks,selects by canvas/checkbox and sends selected union to actual SD-ControlNet
+inpainting. All/clear,multi-select,mask expansion,result/mask exports,EN/VI and
+use-result-as-new-input implemented. No3D;existing1A/1B remain independent.
+8actual sequential GPU jobs completed;browser Desk segmentation29proposals,
+9.460s worker/1.4004GiB peak allocated. Final2picture removal15.354s worker,
+6.716s inference/3.1778GiB,PNG1,431,906bytes. Outside-mask pixels exactly preserved.
+Small pictures removed with seams;TV recreates object-like forms in both profiles.
+No exhaustive-recognition/accuracy claim.63Python tests +8artifact validations PASS;
+actual browser upload/mask click/checkbox/multiple removal/download and EN/VI PASS.
+Screenshot/raw results local;portable hashes in phase1c-001/validation.json.
+Server restarted idle on8765 for routes;default historical model profiles/envs
+preserved. Next:owner capture/mask feedback and targeted quality evaluation.
+See docs/PHASE1C.md and PHASE1C-001-windows-01.md.
+
 PHASE1A-002: owner resumed scoped manual editor work.20procedural furniture
 types now support catalog drag/drop/click insertion,in-scene drag,numeric
 position/elevation,size,rotation,color,delete,Undo/Redo and JSON/GLB persistence.

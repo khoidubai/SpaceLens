@@ -41,7 +41,19 @@ parametric schema,export verifier,Node tests and shared memory;no1B/model change
 13Node/60Python tests and2actual browser-export verifications PASS. See
 PHASE1A-002-windows-01.md;next:owner layout feedback and optional finer assets.
 
-Phase 1 MoGe-2 work is explicitly authorized by ADR-0004. Broader architectural
+Phase 1 MoGe-2 work is explicitly authorized by ADR-0004.
+
+PHASE1C-001: done,windows/codex,`codex/phase1c-object-removal`. Separate
+single-image instance segmentation and selected-object real inpainting page.
+Reuse verified DINO/SAM2.1/SD-ControlNet env;no3D or1A/1B feature changes.
+Acceptance:upload,individual masks/select,deselection/delete,inpainting/export,
+GPU measurement,API/browser E2E and shared handoff. Touched new1C worker/router/UI,
+app route registration/navigation and tests/docs.
+8real GPU jobs,63Python tests and actual browser selection/removal/download PASS.
+Small-picture removal works with seams;TV removal remains poor. Next:owner
+captures,mask/recall feedback and targeted quality experiments;see1C handoff.
+
+Broader architectural
 choices remain subject to survey. REMOTE-001 is an external
 setup dependency, not evidence that local infrastructure failed. Windows and
 macOS may take separate survey subtasks after recording disjoint boundaries.

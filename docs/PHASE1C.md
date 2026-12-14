@@ -1,0 +1,98 @@
+# Phase1C — Single-image object segmentation and removal
+
+Owner-authorized14December2026. Open **http://127.0.0.1:8765/phase1c**.
+This is a separate2D workflow;1A remains the manual editor and1B remains its
+existing reconstruction/proposal page. No room geometry or dimensions are inferred.
+
+## Use
+
+1. Upload one JPEG/PNG. Existing upload limits apply:20MiB,50MP,minimum32px,
+   aspect ratio1:2–2:1. Convert phone HEIC to JPEG first.
+2. Click Detect & segment. GroundingDINO proposes objects;SAM2.1 creates a
+   separate binary mask for each accepted box. Default interior vocabulary covers
+   common furniture and objects. Optional English categories are separated by
+   periods,for example `chair . table . air conditioner . painting .`.
+3. Click a colored object in the photograph or its checkbox. Multiple selections,
+   Select all and Clear selection are supported. At overlapping masks,the smallest
+   mask receives the image click;use checkboxes to select a larger mask.
+4. Review selection and optional mask expansion0–20pixels,then Remove selected
+   objects. Only the union of selected masks plus expansion is sent for removal.
+5. Compare original/masks against the actual model result;download result PNG
+   or removal mask. Outside-mask pixels remain exactly unchanged at working size.
+   Use result as new input to upload the generated result for another cycle;
+   remember that generated content remains inferred.
+
+Images are orientation-normalized and downscaled to maximum1280px without crop.
+Masks and PNG exports share that working resolution,not the full phone capture
+resolution. Diffusion runs at long edge512 and is composited back into the
+working image. Detection scores are model confidence,not measured accuracy.
+Review objects visually:misses,duplicates,merged masks and incorrect labels remain
+possible. Maximum64proposals;zero/oversized(>=75%image) masks are rejected.
+There is no claim to detect every object or automatically empty an entire room.
+
+## Runtime and interfaces
+
+Reuses verified local GroundingDINO-Tiny,SAM2.1-Hiera-Tiny and SD1.5-inpainting
+with Canny ControlNet from `.venv-defurnish`. No downloads,new dependencies or
+training. SegFormer union masks used in older3D pilots are not used for instance
+selection here. Component pins/licenses/Windows lock remain in
+`configs/defurnishing.json`, `environments/windows/defurnishing/` and prior survey.
+
+`POST /api/phase1c/segment`:input_id,threshold(.1–.8),optional categories.
+`POST /api/phase1c/remove`:completed segmentation_id,selected_ids,grow(0–20).
+Both return202 durable job IDs. Poll `GET /api/phase1c/jobs/{id}` for status,
+objects and measurements. Artifact route serves only a fixed image/JSON allowlist.
+Shared in-process GPU lock and cross-process lease serialize inference with Lab
+and baseline workers. Runtime absence,failure and restart interruption are explicit;
+there is no mock fallback or silent resolution/precision retry.
+
+Named final removal profile:v2,35steps,seed73,guidance9,ControlNet0.6. Selected
+labels enter the negative prompt;guidance edges inside the removal mask are zero.
+The shared inpaint helper gains optional per-view text prompts;its default texts
+and historical profiles remain unchanged for old callers. Inferred filling may
+still redraw unwanted objects. Initial25step pilot is retained separately.
+
+## Actual validation snapshot
+
+RTX4060 Laptop8GB,Windows11,Python3.12.10.8actual GPU jobs on one official Desk
+photograph:3segmentations and5removals. Official4032x3024 input became1280x960.
+All3segmentations accepted29proposals;this is not a count of verified real objects.
+
+| Measured run | Worker total(s) | Inference(s) | Peak allocated(GiB) |
+| --- | ---: | ---: | ---: |
+| Browser segmentation |9.460 |0.637DINO +1.938SAM |1.4004 |
+| v1 TV removal |16.203 |5.894 |3.1778 |
+| v2 TV removal |15.360 |6.717 |3.1778 |
+| v2 small picture removal |15.559 |6.685 |3.1778 |
+| v2 two pictures removal |15.354 |6.716 |3.1778 |
+
+Worker totals include imports,queue,normalization,hash/model loading,inference
+and PNG exports. Initial cold segmentation took60.556s;another warm API run8.889s.
+These are individual observations,not repeated performance or accuracy benchmarks.
+No OOM. Final two-picture PNG1,431,906bytes. Peak is PyTorch allocation,not sampled
+whole-board VRAM. Exact raw values/hashes are in
+`research/experiments/phase1c-001/validation.json`.
+
+Observed quality:small selected pictures disappear with some soft rectangular
+texture seams;unselected TV and furniture remain intact. TV removal is a failure
+case:both profiles recreate object-like forms. v2 is a selectable-object profile,
+not an established quality winner. No ground truth accuracy is reported.
+
+Actual browser QA:upload,29colored masks,canvas TV selection,checkbox selection,
+all/clear,single/multiple removal,EN/VI,result/mask downloads and empty console
+error log.63Python tests PASS. Eight export checks independently validate binary
+instance masks,exact selected/dilated mask union and unchanged outside pixels.
+Actual screenshot:ignored `artifacts/phase1c/phase1c-ui.jpg`. Jobs and all raw
+PNG/mask/JSON/metrics are under `artifacts/phase1c/{id}/`;no payload committed.
+
+## Restart and next work
+
+Use the existing demo interpreter with `scripts/serve_visual_demo.py --data-root
+<existing-data-checkout> --port 8765`;only one server per data root.1C workers use
+the isolated defurnishing interpreter automatically. Source/static code comes
+from the active source checkout. Refresh1A to see its1C navigation link.
+
+UI state currently lives in the open tab;reload starts an empty view,while local
+job artifacts persist. Run/job IDs in the tracked validation record support agent
+handoff. Next:owner room captures,reviewed recall/mask quality and targeted removal
+quality experiments. The automatic empty3D room target remains unfinished.

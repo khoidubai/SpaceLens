@@ -1,5 +1,11 @@
 # Project context
 
+- Latest owner instruction authorizes1C:separate single-image instance segmentation
+  and selected-object2D inpainting,without3D. Implemented at `/phase1c`,reusing
+  existing isolated pretrained runtime.29Desk proposals and actual single/multiple
+  removal tested. Useful small-picture result;TV removal fails visually.1A/1B
+  behavior preserved;only1A navigation adds1C. See docs/PHASE1C.md and handoff.
+
 - Owner paused further development/model experiments on14December2026. Current
   deliverable is a results/visual-asset handoff for another AI to author10–12slides;
   see PRESENTATION-002. Await subsequent instruction before resuming coding.

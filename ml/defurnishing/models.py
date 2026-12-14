@@ -185,8 +185,8 @@ def inpaint(root, config, views, records, update):
             mask = Image.fromarray((view['mask'] * 255).astype(np.uint8)).resize(size, Image.Resampling.NEAREST)
             guide = Image.fromarray(view['edges']).convert('RGB').resize(size, Image.Resampling.NEAREST)
             if view['mask'].any():
-                generated = pipe(prompt='an empty unfurnished room, bare floor and walls, continuous architectural surfaces, no furniture',
-                    negative_prompt='furniture, chair, sofa, table, bed, cabinet, objects, people, warped walls, extra windows',
+                generated = pipe(prompt=view.get('inpaint_prompt', 'an empty unfurnished room, bare floor and walls, continuous architectural surfaces, no furniture'),
+                    negative_prompt=view.get('negative_prompt', 'furniture, chair, sofa, table, bed, cabinet, objects, people, warped walls, extra windows'),
                     image=image, mask_image=mask, control_image=guide, height=size[1], width=size[0],
                     generator=torch.Generator('cpu').manual_seed(p['seed'] + index),
                     num_inference_steps=p['steps'], guidance_scale=p['guidance_scale'],

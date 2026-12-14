@@ -297,3 +297,18 @@ decisions require evidence from the technical survey and owner acceptance.
 - Canonical GLB contains furniture meshes,materials and metadata;JSON is editable
   source.20actual exported types checked,13Node/60Python tests pass. Model/1B work
   remains paused;this supersedes the general pause only for requested1A tools.
+
+## ADR-0017 — Independent1C instance-selection and2D removal workflow
+
+- Date:2026-12-14 Asia/Taipei. Status:owner-authorized and implemented.
+- Decision:provide single-photo DINO/SAM2.1 instance masks and user-selected
+  SD1.5/ControlNet removal independently of3D reconstruction. Reuse existing
+  isolated runtime/weights;preserve original1A/1B and historical default profiles.
+- Selected masks remain separate;union/dilation is explicit and outside pixels
+  are retained exactly at1280px working size. v2 removal profile is separately
+  named;optional text prompts leave original helper defaults unchanged.
+- Evidence:8real jobs,63tests,actual browser/API/export validation. Small picture
+  removal works with seams;TV can be regenerated. Counts are proposals,not
+  exhaustive object coverage;no ground truth accuracy/full-room completion claim.
+- Consequence:no new architecture/training or automatic promotion into1B.
+  Owner can assess segmentation/removal directly before additional3D research.

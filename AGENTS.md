@@ -58,6 +58,11 @@ accuracy requires a documented reference/alignment protocol. GPU work is sequent
 
 ## Shared working rules
 
+Owner authorizes PHASE1C-001: separate single-image DINO/SAM2.1 instance selection
+and selected-mask SD1.5/ControlNet inpainting page. Reuse verified isolated
+defurnishing runtime;no3D required. Inspect actual masks/results;recognition is
+not guaranteed exhaustive. Preserve1A/1B and default historical pilot behavior.
+
 Owner authorizes PHASE1A-002 (2026-12-14): manual procedural furniture catalog,
 drag/drop placement,position/rotation/dimensions/color/delete and JSON/GLB storage
 inside1A. This explicitly resumes scoped editor development after the slide
