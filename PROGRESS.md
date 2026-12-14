@@ -1,6 +1,20 @@
 # Progress
 
-## Current state — 2026-12-13 (Asia/Taipei)
+## Current state — 2026-12-14 (Asia/Taipei)
+
+Owner corrected Phase1B: reconstruct a furnished room from phone photographs
+(possibly four viewpoints), remove movable contents and produce an empty3D room.
+Existing plane proposals plus a manually dimensioned shell do not meet this goal.
+PHASE1B-001 is reopened; furniture segmentation, 3D removal and occlusion handling
+are absent. Preserve raw evidence and1A; no runtime/model/UI changes in this
+scope-analysis task. ADR-0012 and docs/PHASE1B.md define the revised target.
+
+Next: evidence-based survey of semantic separation and structural completion,
+then an explicit implementation plan. Never report inferred hidden surfaces as
+observations. Current request is analysis, not new architecture installation.
+Validation and resume details: SCOPE-001-windows-01.md.
+
+## Historical proposal-helper completion — 2026-12-13 (Asia/Taipei)
 
 PHASE1B-001 complete: separate `/phase1b` actual single/multi reconstruction,
 plane-candidate evidence, unknown-value review and isolated1A editor transfer.

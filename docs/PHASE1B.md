@@ -1,4 +1,48 @@
-# Phase 1B — Actual reconstruction, conservative proposals and review
+# Phase 1B — Photo-derived empty-room reconstruction
+
+## Corrected target — 14 December 2026, Asia/Taipei
+
+The owner corrected the scope: photograph a furnished room, potentially from
+four corners, reconstruct it in3D, then remove its contents to produce an empty
+architectural room. **This target is not implemented.** The proposal/review
+helper documented below is useful infrastructure, not completion of1B.
+
+Required flow:
+
+1. Capture overlapping genuine views; reconstruct the furnished scene with
+   existing adapters. Preserve raw predictions, poses and scale provenance.
+2. Separate architecture (walls, floor, ceiling, doors/windows and structural
+   columns) from movable furniture. Built-in/ambiguous objects need review.
+3. Keep masks consistent across views and remove corresponding3D geometry.
+   Removing pixels in one photograph is not a cleared3D room.
+4. Recover background from other views when actually observed. Deleting a sofa
+   can expose a hole in the wall/floor; unseen regions require explicit inferred
+   structural completion or user input, never fabricated measured dimensions.
+5. Fit an editable architectural representation to evidence; allow correction
+   in1A. Preserve raw/cleared comparison and observed/inferred/user provenance.
+   Export roomJSON and GLB; retain the independent manual1A tab/draft.
+
+Proposed first implementation target: empty architectural geometry with simple
+materials. Photorealistic background texture, shadow removal and consistency
+across all views add research scope; they are not supplied by current models.
+Four photos do not guarantee coverage, overlap, scale accuracy or8GB feasibility.
+Single-view hidden structure is especially underconstrained.
+
+Acceptance requires a real furnished scene, actual furniture removal in3D,
+architecture retained and coherent during orbit, unresolved/inferred surfaces
+visible for review, and editable exports. Raw inference, successful UI tests or
+a user-dimensioned rectangular shell alone are insufficient. No quality/runtime
+measurements for this corrected pipeline exist yet.
+
+Next is a survey/implementation plan for semantic separation,3D removal and
+structural completion. No additional architecture is selected by this analysis.
+Official [MapAnything](https://github.com/facebookresearch/map-anything) provides
+geometry reconstruction; view-consistent object removal/completion is a distinct
+research problem illustrated by [SPIn-NeRF](https://spinnerf3d.github.io/).
+These references do not establish compatibility, licensing approval or performance
+of a future integration on this machine. See ADR-0012.
+
+## Existing proposal/review helper — historical implementation
 
 Owner-authorized implementation, 13 December2026 Asia/Taipei. This is a separate
 page/tab at **http://127.0.0.1:8765/phase1b**. Manual1A remains at `/` and

@@ -187,3 +187,29 @@ decisions require evidence from the technical survey and owner acceptance.
   review/transfer/export and byte-identical original manual JSON preservation.
 - Revisit: verified captures/reference/orientation, semantic validation and
   spatial registration evidence before automated complete-room reconstruction.
+
+## ADR-0012 — Correct Phase1B to photo-derived empty-room reconstruction
+
+- Date: 2026-12-14 Asia/Taipei. Status: owner-corrected scope; implementation pending.
+- Context: the owner explicitly rejected the proposal/manual-shell workflow as
+  the intended1B. Historical ADR-0011 describes an implemented support tool,
+  not completion of the corrected milestone.
+- Decision: input furnished-room phone photographs, reconstruct actual geometry,
+  separate architecture from movable contents, remove contents in3D and produce
+  an empty architectural room. Keep manual1A and raw furnished reconstruction.
+  Four viewpoints are a possible capture pattern, not a completeness guarantee.
+- Missing modules: semantic masks consistent across views, masked3D removal,
+  architecture fitting/registration and handling newly exposed occluded regions.
+  Deleting object triangles alone leaves holes. Another view can supply observed
+  support; unobserved completion must remain inferred and reviewable.
+- Consequences: do not replace scene reconstruction with a manually entered box
+  and call it automatic removal. Automatic dimensions remain estimates unless
+  calibrated/validated; unknowns require user correction. Initial proposed
+  output is editable architectural geometry with simple materials; photorealistic
+  texture/shadow completion is a separate research requirement, not promised.
+- Acceptance: real same-room inputs, preserved raw result, furniture-free3D
+  architecture coherent under camera rotation, explicit holes/inferred regions,
+  user correction and JSON/GLB exports. Existing tests do not prove these properties.
+- Current action: analysis and shared-memory correction only. No new model,
+  environment, inferred geometry or performance claim added. Survey before
+  selecting a segmentation/completion architecture.

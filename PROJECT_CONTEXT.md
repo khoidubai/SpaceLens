@@ -2,9 +2,10 @@
 
 - Name: **SpaceLens — Low-Cost Mobile-Based 3D Room Reconstruction and Interactive
   Interior Design**.
-- Phase: Phase1A manual editor and separate Phase1B reconstruction-proposal/
-  review workflow implemented (ADR-0010/0011). Broader mobile/system survey
-  remains pending; complete calibrated room extraction is not claimed.
+- Phase: Phase1A manual editor implemented. The separate proposal/review helper
+  exists, but does not satisfy the owner's corrected Phase1B target: furnished
+  room photos -> reconstruction -> furniture removal -> empty architectural3D
+  room (ADR-0012, 2026-12-14). Corrected1B is not implemented.
 - Goal: research a mobile capture, 3D reconstruction and interactive interior
   design workflow, with reproducible evaluation and a usable mobile client.
 - Windows responsibilities: GPU computing, training, computer vision,
@@ -185,6 +186,10 @@ accuracy or inference performance claim. Handoff PHASE1A-001-windows-01.md and
 research/experiments/phase1a-001/validation.json are the resume source.
 
 ## PHASE1B-001 — Separate proposal/review workflow, 2026-12-13
+
+Historical implementation record; superseded as the intended1B scope by
+ADR-0012. Functional tests below do not validate furniture removal or empty-room
+reconstruction. See docs/PHASE1B.md for the corrected target and missing modules.
 
 Owner requested a separate1B tab while preserving manual1A for side-by-side
 professor review. `/phase1b` now uploads1–4 images and delegates to original

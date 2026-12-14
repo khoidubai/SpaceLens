@@ -71,6 +71,15 @@ values and transfer an explicitly user-reviewed room into the 1A editor. Keep
 manual1A available alongside1B and never overwrite its draft on transfer. Preserve
 observed model predictions, inferred plane envelopes and user decisions distinctly.
 
+Owner correction, 2026-12-14 (ADR-0012): the intended Phase1B is photographs of
+a furnished room -> 3D reconstruction -> remove movable contents -> empty
+architectural room. The existing proposal/review helper does NOT meet this target.
+Retain walls/floor/ceiling/openings/structural columns; distinguish observed
+support, inferred occlusion completion and user corrections. Never claim hidden
+geometry or dimensions as measured. Preserve raw reconstruction and independent1A.
+Current request authorizes scope analysis/documentation, not installation of a
+new segmentation/inpainting architecture. Survey missing modules before selection.
+
 - Follow `docs/GIT_WORKFLOW.md`. One task per branch; one writer per branch.
   Machine labels describe execution capability, not separate long-lived forks.
 - Never work directly on `main` after bootstrap. Do not force-push a branch

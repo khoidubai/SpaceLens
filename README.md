@@ -4,11 +4,14 @@
 
 ## Phase 1A — Manual room editor
 
-Phase1B is now available separately at
+The current proposal helper is available separately at
 [Image proposals](http://127.0.0.1:8765/phase1b): real single/multi-image
 reconstruction, visible plane candidates, unknown-value review and transfer
 into a separately saved1A editor copy. [Phase1B setup and scope](docs/PHASE1B.md).
 Keep the manual1A page open alongside1B for comparison; transfer preserves it.
+Owner correction (14 December 2026): intended1B reconstructs a furnished room
+and removes furniture to produce an empty architectural3D room. That target
+is not implemented; the existing helper does not perform object removal.
 
 The new main page [SpaceLens Room Studio](http://127.0.0.1:8765/) creates an
 editable rectangular room from user-entered dimensions. Add/edit/delete doors,
