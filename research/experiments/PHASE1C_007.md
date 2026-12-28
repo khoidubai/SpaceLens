@@ -61,3 +61,43 @@ chunks retained;each final publisher LFS/release SHA checked before execution.
 Payloads under ignored models/phase1c007-* and artifacts/phase1c007. Source,
 small metrics/manifests and final handoff are portable;binary transfer not yet
 configured. Existing environments and original viewer/editor drafts untouched.
+
+## Interim actual VLM results (inpainting downloads still running)
+
+Native Vulkan release verified,explicit Vulkan0+projector and fit off.37/37layers
+GPU offload confirmed. First native attempt failed offload-log validation despite
+returning text;kept as failed. More verbose authenticated loopback rerun verified
+hardware execution;auth and image payloads are redacted from local logs. Slow
+partial CUDA runtime downloads stopped/preserved,not represented as CUDA runs.
+
+Shared v2 instruction asks for the final empty architectural room's visible
+colors/materials,not a list of removal objects. Both actual models produce more
+useful material/light context than previous tiny-model pilot,subject to manual
+review. Single public scene only,no accuracy metric. Qwen2B describes orange left
+wall,neutral right wall and gray carpet. Qwen4B is more concise but mentions a
+door and generic structural preservation;opening/material claims remain unverified.
+
+| V2 actual model | Inference/request(s) | Output tokens | GPU memory scope |
+| --- | ---: | ---: | --- |
+| qwen2b |11.0547 |84 |4.0387GiB peak Torch allocation |
+| qwen4b |1.2883 |59 |4.7842GiB sampled whole board;not allocation |
+
+These timing/memory scopes differ. Native shader cache was already exercised;
+output lengths/backends/precision differ. No speed or memory ranking. Native
+first cold request took longer and is preserved. Initial VLM runs are development
+trials;v2 runner source fingerprint and published source244d96f are recorded.
+Legacy VLM profile labels contain steps20 from the shared CLI;diffusion steps
+are not used for VLM generation (greedy128max tokens,actual counts above).
+
+No new candidate promoted into the working1C selector. Existing app remains
+unchanged while model feasibility/quality evidence is collected.
+
+
+SDXL common512 TV/all runs and a distinct1024x768 all-object run completed on8GB.
+512 raw/strict outputs regenerate objects and show blur/seams;1024 sharper but
+still furniture-like contents. Memory feasibility is separate from empty-room
+quality. One additional explicitly named surfaces-v2 prompt tests positive text
+containing only desired architectural surfaces and an expanded negative list;
+original prompt/settings/output remain unchanged. Native strength.99 remains
+first;any strength1 trial is a distinct declared configuration,not silent retry.
+This is exploratory conditioning,not a claim a larger model already solved removal.

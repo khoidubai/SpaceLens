@@ -1,0 +1,513 @@
+{
+  "task": "PHASE1C-007",
+  "ground_truth_accuracy": null,
+  "runs": [
+    {
+      "run": "qwen2b-all-512-001",
+      "metrics": {
+        "model": "qwen2b",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "qwen2b explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 6.111280299999635,
+            "loading_seconds": 14.47646540000278,
+            "total_seconds": 20.61917179999,
+            "gpu_peak_allocated_bytes": 4331511296,
+            "gpu_peak_reserved_bytes": 4364173312
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "qwen2b-long512-steps20-v1",
+        "vlm_mask_ignored": true,
+        "repository": "Qwen/Qwen3-VL-2B-Instruct",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "manifest_sha256": "15e0b863b71c249e0be7137754d6b3c02dcec03b15dc4dc2bcb205f036327382",
+        "instruction": "Write one concise English inpainting instruction for removing all movable furniture from this room. Describe empty walls, floor and ceiling continuing visible surfaces and lighting. Do not request objects or decoration. Do not invent dimensions or openings. If hidden material is unknown omit it. Output only the prompt, in at most 70 words.",
+        "strict_loading": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "mismatched_keys": [],
+          "error_msgs": []
+        },
+        "precision": "bfloat16",
+        "image_grid": [
+          [
+            1,
+            24,
+            32
+          ]
+        ],
+        "response": "Remove all movable furniture, leaving empty walls, floor, and ceiling visible surfaces. Ensure lighting fixtures remain in place. Do not remove any structural elements or hidden materials.",
+        "generated_tokens": 34,
+        "sampled_board_peak_bytes": 6138363904,
+        "peak_total_rss_bytes": 4971814912,
+        "total_worker_seconds": 30.014878799993312,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:actual model response and input hashes",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2185,
+          "sha256": "6a83762bea23a9c649253ec35dfabb02884451b13b4242e6b7e22c9d1d70038a"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 88,
+          "sha256": "b2af49da66f360102b0fc889c6014ab171d7751e8701f645307ab96d1119adb4"
+        },
+        {
+          "path": "response.txt",
+          "bytes": 190,
+          "sha256": "0d20d690456739d5d2f2899522300cca99f1110c5b1d8746a9a673edffe3be04"
+        }
+      ]
+    },
+    {
+      "run": "qwen2b-all-512-empty-room-v2-002",
+      "metrics": {
+        "runner_sha256": "15f0b1b01ac9efa2de3a2eba18302c5fb09fa49e0c666705ee719339281937d3",
+        "source_commit": "244d96f4189ccd28e1ef2fb95ab0e506323f5270",
+        "model": "qwen2b",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "qwen2b explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 11.054749899994931,
+            "loading_seconds": 12.743393400000059,
+            "total_seconds": 23.840982000008808,
+            "gpu_peak_allocated_bytes": 4336522752,
+            "gpu_peak_reserved_bytes": 4383047680
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "qwen2b-long512-steps20-v1",
+        "vlm_mask_ignored": true,
+        "vlm_task": "empty-room-v2",
+        "repository": "Qwen/Qwen3-VL-2B-Instruct",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "manifest_sha256": "15e0b863b71c249e0be7137754d6b3c02dcec03b15dc4dc2bcb205f036327382",
+        "instruction": "Write a positive image inpainting prompt describing this room after ALL furniture, wall art, decorations and loose objects are gone. Describe ONLY the final empty architectural room: visible wall, floor and ceiling colors/materials, perspective and lighting. Preserve existing windows, doors and structural elements. Do not list objects to remove. Do not invent dimensions or hidden materials. Output one English paragraph of at most 70 words, with no explanation.",
+        "strict_loading": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "mismatched_keys": [],
+          "error_msgs": []
+        },
+        "precision": "bfloat16",
+        "image_grid": [
+          [
+            1,
+            24,
+            32
+          ]
+        ],
+        "response": "The room features a vibrant orange wall on the left, a neutral gray wall on the right, and a light gray ceiling with recessed lighting. The floor is a dark gray carpet, and the window on the right shows a view of a bright, sunny day. The perspective is from a slightly elevated angle, looking into the room. The lighting is soft and even, with natural light streaming in from the window.",
+        "generated_tokens": 84,
+        "sampled_board_peak_bytes": 6418333696,
+        "peak_total_rss_bytes": 4757213184,
+        "total_worker_seconds": 33.42758099999628,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:actual model response and input hashes",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2693,
+          "sha256": "b983a5e535cd880dd8d57d9f3c3d9974f4f66b33f46bbc4a82148a12fcecceba"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 89,
+          "sha256": "683b16ea1306865d5017b85dd26d2a95ce48de1cd6dbf2b70c2d5c975c0dadcc"
+        },
+        {
+          "path": "response.txt",
+          "bytes": 389,
+          "sha256": "bcfb13c67955ce244ebe7118c277f7f60b78ab2799198b62e092c29559576ee5"
+        }
+      ]
+    },
+    {
+      "run": "qwen4b-all-512-vulkan-001",
+      "metrics": {
+        "model": "qwen4b",
+        "case": "all",
+        "status": "failed",
+        "stages": [],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "qwen4b-long512-steps20-v1",
+        "vlm_mask_ignored": true,
+        "repository": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+        "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        "manifest_sha256": "e2551c821d86d264701dd2993cac29623fd5c71a4e0771d0e897d8e1ecb4eef0",
+        "native_pid": 28532,
+        "loading_seconds": 11.290022000001045,
+        "inference_seconds": 16.763297299999977,
+        "response": "Remove all furniture: desks, chairs, office chairs, monitors, shelves, and cabinets. Leave walls, floor, and ceiling visible. Preserve lighting fixtures and windows. Do not add or remove any decoration or hidden elements. Maintain original room layout and surfaces.",
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 266,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 266,
+          "prompt_ms": 15096.504,
+          "prompt_per_token_ms": 56.753774436090225,
+          "prompt_per_second": 17.619973472003846,
+          "predicted_n": 52,
+          "predicted_ms": 1619.988,
+          "predicted_per_token_ms": 31.764470588235294,
+          "predicted_per_second": 31.481714679367993
+        },
+        "precision": "Q4_K_M language model,Q8_0 vision projector",
+        "instruction": "Write one concise English inpainting instruction for removing all movable furniture from this room. Describe empty walls, floor and ceiling continuing visible surfaces and lighting. Do not request objects or decoration. Do not invent dimensions or openings. If hidden material is unknown omit it. Output only the prompt, in at most 70 words.",
+        "gpu_peak_allocated_bytes": null,
+        "vram_scope": "Sampled whole board;native GPU runtime,not PyTorch allocation",
+        "runtime_tag": "b13742",
+        "native_backend": "vulkan",
+        "native_gpu_offload_layers": null,
+        "error": "RuntimeError: Native GPU offload not confirmed;no GPU support claim",
+        "sampled_board_peak_bytes": 5194645504,
+        "peak_total_rss_bytes": 3180900352,
+        "total_worker_seconds": 33.11229239999375,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "failure retained",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2659,
+          "sha256": "6f805ae40f0c171b618cfff47b198926d3530738b136644bfb973e0dba3364ad"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 81,
+          "sha256": "d76dd9a96c0d9987137c3d282b1e32e88818f0c0aeb04dc2d3465e0825a456d3"
+        },
+        {
+          "path": "response.txt",
+          "bytes": 267,
+          "sha256": "2c169405864cd190da9185c302f60c6388e99c0a950cdd2af4a11907e425f235"
+        }
+      ]
+    },
+    {
+      "run": "qwen4b-all-512-vulkan-002",
+      "metrics": {
+        "runner_sha256": "5048c0bdd76b3943458491d7bedaae5040a8ae8bbd87ad35ae5532132f956af6",
+        "source_commit": "f6f108617182f08f045fa44f987e2b59ad6cceb6",
+        "model": "qwen4b",
+        "case": "all",
+        "status": "completed",
+        "stages": [],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "qwen4b-long512-steps20-v1",
+        "vlm_mask_ignored": true,
+        "repository": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+        "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        "manifest_sha256": "e2551c821d86d264701dd2993cac29623fd5c71a4e0771d0e897d8e1ecb4eef0",
+        "native_pid": 22932,
+        "loading_seconds": 6.191420799994376,
+        "inference_seconds": 1.3612207000114722,
+        "response": "Remove all furniture: desks, chairs, office chairs, monitors, shelves, and cabinets. Leave walls, floor, and ceiling visible. Preserve lighting fixtures and windows. Do not add or remove any decoration or hidden elements. Maintain original room layout and surfaces.",
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 266,
+          "total_tokens": 318,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 266,
+          "prompt_ms": 576.213,
+          "prompt_per_token_ms": 2.1662142857142856,
+          "prompt_per_second": 461.63484683615263,
+          "predicted_n": 52,
+          "predicted_ms": 726.29,
+          "predicted_per_token_ms": 14.240980392156862,
+          "predicted_per_second": 70.21988461909154
+        },
+        "precision": "Q4_K_M language model,Q8_0 vision projector",
+        "instruction": "Write one concise English inpainting instruction for removing all movable furniture from this room. Describe empty walls, floor and ceiling continuing visible surfaces and lighting. Do not request objects or decoration. Do not invent dimensions or openings. If hidden material is unknown omit it. Output only the prompt, in at most 70 words.",
+        "gpu_peak_allocated_bytes": null,
+        "vram_scope": "Sampled whole board;native GPU runtime,not PyTorch allocation",
+        "runtime_tag": "b13742",
+        "native_backend": "vulkan",
+        "native_fit": "off",
+        "native_device": "Vulkan0",
+        "native_gpu_offload_layers": [
+          37,
+          37
+        ],
+        "gpu_log_lines": [
+          "0.00.332.974 I cmn  common_param:   - Vulkan0 : NVIDIA GeForce RTX 4060 Laptop GPU (7956 MiB, 7188 MiB free)",
+          "0.01.002.845 I llama_prepare_model_devices: using device Vulkan0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 7186 MiB free",
+          "0.02.464.614 I load_tensors: offloading output layer to GPU",
+          "0.02.464.623 I load_tensors: offloading 35 repeating layers to GPU",
+          "0.02.464.623 I load_tensors: offloaded 37/37 layers to GPU",
+          "0.02.464.628 I load_tensors:   CPU_Mapped model buffer size =   304.28 MiB",
+          "0.02.464.630 I load_tensors:      Vulkan0 model buffer size =  2375.91 MiB",
+          "0.04.518.768 I llama_context: Vulkan_Host  output buffer size =     0.58 MiB",
+          "0.04.636.388 I llama_kv_cache:    Vulkan0 KV buffer size =   288.00 MiB",
+          "0.04.687.790 I sched_reserve:    Vulkan0 compute buffer size =   113.90 MiB",
+          "0.04.687.802 I sched_reserve: Vulkan_Host compute buffer size =   112.02 MiB",
+          "0.06.336.231 I reserve_output:    Vulkan0 output buffer size =     7.50 MiB",
+          "0.06.582.645 I sched_reserve:    Vulkan0 compute buffer size =   130.02 MiB",
+          "0.06.582.651 I sched_reserve: Vulkan_Host compute buffer size =   112.02 MiB"
+        ],
+        "sampled_board_peak_bytes": 5126488064,
+        "peak_total_rss_bytes": 2912645120,
+        "total_worker_seconds": 12.55433539999649,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:actual model response and input hashes",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 4025,
+          "sha256": "13a4fbfbcca47c982ff9350e4c71d21278e619d117716027c84bbc2298af1113"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 81,
+          "sha256": "00c3b7c12ddefcd7b7a610883dafdf272d521e86b8b68fa086b0d0cd9bb8fae8"
+        },
+        {
+          "path": "response.txt",
+          "bytes": 267,
+          "sha256": "2c169405864cd190da9185c302f60c6388e99c0a950cdd2af4a11907e425f235"
+        }
+      ]
+    },
+    {
+      "run": "qwen4b-all-512-vulkan-empty-room-v2-003",
+      "metrics": {
+        "runner_sha256": "15f0b1b01ac9efa2de3a2eba18302c5fb09fa49e0c666705ee719339281937d3",
+        "source_commit": "244d96f4189ccd28e1ef2fb95ab0e506323f5270",
+        "model": "qwen4b",
+        "case": "all",
+        "status": "completed",
+        "stages": [],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "qwen4b-long512-steps20-v1",
+        "vlm_mask_ignored": true,
+        "vlm_task": "empty-room-v2",
+        "repository": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+        "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        "manifest_sha256": "e2551c821d86d264701dd2993cac29623fd5c71a4e0771d0e897d8e1ecb4eef0",
+        "native_pid": 41168,
+        "loading_seconds": 5.692416000005323,
+        "inference_seconds": 1.2883125000080327,
+        "response": "A minimalist room features warm orange walls, gray carpet, and a white ceiling with recessed lighting. Natural light streams through large windows and a door, illuminating clean, uncluttered space. Structural elements remain intact, preserving the room\u2019s architectural integrity with no added or removed items.",
+        "usage": {
+          "completion_tokens": 59,
+          "prompt_tokens": 288,
+          "total_tokens": 347,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 288,
+          "prompt_ms": 464.917,
+          "prompt_per_token_ms": 1.6142951388888889,
+          "prompt_per_second": 619.4654099548951,
+          "predicted_n": 59,
+          "predicted_ms": 777.302,
+          "predicted_per_token_ms": 13.401758620689655,
+          "predicted_per_second": 74.61707290088023
+        },
+        "precision": "Q4_K_M language model,Q8_0 vision projector",
+        "instruction": "Write a positive image inpainting prompt describing this room after ALL furniture, wall art, decorations and loose objects are gone. Describe ONLY the final empty architectural room: visible wall, floor and ceiling colors/materials, perspective and lighting. Preserve existing windows, doors and structural elements. Do not list objects to remove. Do not invent dimensions or hidden materials. Output one English paragraph of at most 70 words, with no explanation.",
+        "gpu_peak_allocated_bytes": null,
+        "vram_scope": "Sampled whole board;native GPU runtime,not PyTorch allocation",
+        "runtime_tag": "b13742",
+        "native_backend": "vulkan",
+        "native_fit": "off",
+        "native_device": "Vulkan0",
+        "native_gpu_offload_layers": [
+          37,
+          37
+        ],
+        "gpu_log_lines": [
+          "0.00.280.347 I cmn  common_param:   - Vulkan0 : NVIDIA GeForce RTX 4060 Laptop GPU (7956 MiB, 7188 MiB free)",
+          "0.00.773.694 I llama_prepare_model_devices: using device Vulkan0 (NVIDIA GeForce RTX 4060 Laptop GPU) (0000:01:00.0) - 7186 MiB free",
+          "0.01.750.593 I load_tensors: offloading output layer to GPU",
+          "0.01.750.640 I load_tensors: offloading 35 repeating layers to GPU",
+          "0.01.750.642 I load_tensors: offloaded 37/37 layers to GPU",
+          "0.01.750.647 I load_tensors:   CPU_Mapped model buffer size =   304.28 MiB",
+          "0.01.750.648 I load_tensors:      Vulkan0 model buffer size =  2375.91 MiB",
+          "0.03.770.030 I llama_context: Vulkan_Host  output buffer size =     0.58 MiB",
+          "0.03.876.544 I llama_kv_cache:    Vulkan0 KV buffer size =   288.00 MiB",
+          "0.03.918.288 I sched_reserve:    Vulkan0 compute buffer size =   113.90 MiB",
+          "0.03.918.296 I sched_reserve: Vulkan_Host compute buffer size =   112.02 MiB",
+          "0.05.759.917 I reserve_output:    Vulkan0 output buffer size =     7.50 MiB",
+          "0.05.957.427 I sched_reserve:    Vulkan0 compute buffer size =   130.02 MiB",
+          "0.05.957.433 I sched_reserve: Vulkan_Host compute buffer size =   112.02 MiB"
+        ],
+        "sampled_board_peak_bytes": 5136973824,
+        "peak_total_rss_bytes": 2911952896,
+        "total_worker_seconds": 12.057444400008535,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:actual model response and input hashes",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 4230,
+          "sha256": "618349f2e70b4d11e43f0ad4ece66cb078e2936f2af42bfbd7fcbbe90cf5ed6a"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 82,
+          "sha256": "8052bb7908d3910deb0c3d0352c521b122bb7a0208938021574bba6a10963dc3"
+        },
+        {
+          "path": "response.txt",
+          "bytes": 314,
+          "sha256": "46057054dd506360676c037d4b7581cc2dd93f4729f5645d0ec14fde886419c7"
+        }
+      ]
+    }
+  ],
+  "flux": {
+    "task": "PHASE1C-007",
+    "model": "black-forest-labs/FLUX.1-Fill-dev",
+    "revision": "7326a96224b2513681b5d97281c83af967926bb6",
+    "status": "blocked_access",
+    "probe": "huggingface_hub.get_hf_file_metadata on transformer/config.json using existing local authorization state",
+    "error_type": "GatedRepoError",
+    "http_status": 401,
+    "inference_run": false,
+    "gpu_memory": null,
+    "reason": "Official repository requires account access and license agreement;not accepted or bypassed by agent"
+  }
+}

@@ -100,7 +100,10 @@ def torch_trial(args,image,mask,metrics,update):
                 from diffusers import StableDiffusionXLInpaintPipeline
                 pipe=StableDiffusionXLInpaintPipeline.from_pretrained(folder,torch_dtype=torch.float16,
                     variant='fp16',use_safetensors=True,local_files_only=True)
-                prompt=PROMPT;kwargs=dict(guidance_scale=8.,strength=.99,negative_prompt='furniture,objects,people,extra windows,warped walls')
+                prompt=PROMPT;kwargs=dict(guidance_scale=8.,strength=args.strength,negative_prompt='furniture,objects,people,extra windows,warped walls')
+                if args.inpaint_task=='surfaces-v2':
+                    prompt='Architectural photograph of an empty room, uninterrupted orange painted walls and neutral walls, continuous gray carpet, white ceiling panels, existing windows, natural daylight, same perspective, bare clean interior surfaces.'
+                    kwargs['negative_prompt']='furniture,chair,desk,table,sofa,bed,cabinet,shelf,television,monitor,painting,decorations,loose objects,people,extra windows,warped walls'
             parameter_headers(pipe,folder,metrics)
             pipe.enable_model_cpu_offload();pipe.enable_vae_slicing();pipe.enable_vae_tiling();pipe.set_progress_bar_config(disable=True)
             metrics.update(precision='float16',cpu_offload_sequence=pipe.model_cpu_offload_seq,prompt=prompt,settings=kwargs,
@@ -198,7 +201,7 @@ def run(args):
     small=image.resize(size,Image.Resampling.LANCZOS);smallmask=mask.resize(size,Image.Resampling.NEAREST)
     metrics=dict(runner_sha256=sha(Path(__file__)),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=SOURCE,text=True).strip(),model=args.model,case=args.case,status='running',stages=[],accuracy=None,input_sha256=sha(case/'input.png'),
         mask_sha256=sha(case/maskname),mask_expansion_working_pixels=20,mask_fraction=float((np.array(mask)>0).mean()),working_size=list(image.size),inference_size=list(size),
-        profile=f'{args.model}-long{args.resolution}-steps{args.steps}-v1',vlm_mask_ignored=args.model.startswith('qwen'),vlm_task=args.vlm_task if args.model.startswith('qwen') else None)
+        profile=f'{args.model}-long{args.resolution}-steps{args.steps}-v1',vlm_mask_ignored=args.model.startswith('qwen'),vlm_task=args.vlm_task if args.model.startswith('qwen') else None,inpaint_task=args.inpaint_task if args.model=='sdxl' else None)
     stop=threading.Event();samples=dict(sampled_board_peak_bytes=0,peak_total_rss_bytes=0)
     def monitor():
         own=psutil.Process()
@@ -242,5 +245,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--data-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--model',choices=['objectclear','sdxl','qwen2b','qwen4b'],required=True)
     p.add_argument('--case',choices=['tv','all'],default='tv');p.add_argument('--resolution',type=int,choices=[384,512,768,1024],default=512)
-    p.add_argument('--vlm-task',choices=['remove-v1','empty-room-v2'],default='remove-v1');p.add_argument('--steps',type=int,default=20);p.add_argument('--native-backend',choices=['cuda124','vulkan'],default='cuda124')
+    p.add_argument('--inpaint-task',choices=['empty-room-v1','surfaces-v2'],default='empty-room-v1');p.add_argument('--strength',type=float,choices=[.99,1.],default=.99);p.add_argument('--vlm-task',choices=['remove-v1','empty-room-v2'],default='remove-v1');p.add_argument('--steps',type=int,default=20);p.add_argument('--native-backend',choices=['cuda124','vulkan'],default='cuda124')
     run(p.parse_args())
