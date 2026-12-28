@@ -62,6 +62,11 @@ Owner authorizes PHASE1C-007:try the five proposed pretrained removal/VLM candid
 
 ## Shared working rules
 
+Owner authorizes PHASE1C-008:expose the already executed ObjectClear,SDXL and
+Qwen3-VL2B/4B in the working1C interface with actual inference,prompt autofill,
+runtime availability and honest experimental labels. Preserve1A/1B and baseline
+defaults;FLUX remains visibly access-blocked,not a callable placeholder.
+
 Owner authorizes PHASE1C-003:execute LaMa and PowerPaint v2-1 in separate
 environments,on matched real inputs and radius20masks,measure actual VRAM/time,
 and expose viable models in1C after quality review. Preserve1A/1B,existing

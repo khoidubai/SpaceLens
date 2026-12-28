@@ -94,6 +94,16 @@ def remove(root, config, image, folder, request, metrics, update):
     Image.fromarray(mask.astype(np.uint8)*255).save(folder/'removal-mask.png')
     model=request.get('model','sd-controlnet')
     metrics['removal_model']=model
+    if model in {'sdxl','objectclear'}:
+        from ml.defurnishing.advanced_models import infer
+        prediction=infer(root,model,image,Image.fromarray(mask.astype(np.uint8)*255),folder,
+            request.get('background_prompt','').strip(),metrics,update)
+        original=np.array(image)
+        result=np.where(mask[...,None],np.array(prediction.resize(image.size,Image.Resampling.LANCZOS)),original)
+        assert np.array_equal(result[~mask],original[~mask])
+        Image.fromarray(result).save(folder/'result.png')
+        metrics.update(selected_ids=request['selected_ids'],mask_pixels=int(mask.sum()),outside_mask_pixels_preserved=True)
+        return
     if model!='sd-controlnet':
         from ml.defurnishing.removal_adapters import infer
         w,h=image.size;scale=512/max(w,h)
@@ -168,9 +178,14 @@ def run(root, identity):
             update('Loading verified local models')
             if job['operation']=='segment':detect(root,config,image,folder,job['request'],metrics,update)
             elif job['operation']=='suggest':
-                from ml.defurnishing.background_vlm import suggest
-                objects=read(root/'artifacts/phase1c'/job['request']['segmentation_id']/'objects.json')
-                suggest(root,image,objects,job['request']['selected_ids'],metrics,update)
+                model=job['request'].get('model','smolvlm')
+                if model=='smolvlm':
+                    from ml.defurnishing.background_vlm import suggest
+                    objects=read(root/'artifacts/phase1c'/job['request']['segmentation_id']/'objects.json')
+                    suggest(root,image,objects,job['request']['selected_ids'],metrics,update)
+                else:
+                    from ml.defurnishing.advanced_models import suggest
+                    suggest(root,model,image,folder,job['request']['selected_ids'],metrics,update)
             else:remove(root,config,image,folder,job['request'],metrics,update)
         job.update(status='completed',stage='Completed')
     except Exception as error:
@@ -178,9 +193,11 @@ def run(root, identity):
         traceback.print_exc()
         raise
     finally:
+        native=job['operation']=='suggest' and job['request'].get('model')=='qwen4b'
         metrics.update(total_worker_seconds=time.perf_counter()-start,
-            peak_gpu_allocated_bytes=max((s.get('gpu_peak_allocated_bytes',0) for s in metrics['stages']),default=0),
+            peak_gpu_allocated_bytes=None if native else max((s.get('gpu_peak_allocated_bytes',0) for s in metrics['stages']),default=0),
             timing_scope='Worker imports,input normalization,queue,hash/model loading,inference,image exports;no3D')
+        if (folder/'result.png').is_file():metrics['output_bytes']=(folder/'result.png').stat().st_size
         write(folder/'metrics.json',metrics);write(folder/'job.json',job)
 
 

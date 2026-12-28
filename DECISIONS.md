@@ -369,3 +369,16 @@ SD default suffix. Empty user prompt keeps historical behavior. Changing selecti
 clears untouched automatic text;manual edits survive. All detected-object removal
 requires Select all;unmasked pixels and missed objects remain unchanged. No new
 model,training,1A/1B changes or measured quality improvement implied.
+
+## ADR-0022 — Expose executed candidates for owner experimentation
+
+Owner explicitly requests direct use after PHASE1C-007 trials. Enable verified
+ObjectClear and SDXL as experimental1C options and Qwen2B/4B as separate VLM
+choices;preserve baseline defaults and1A/1B. Known imperfect results are visible
+limitations,not a reason to withhold an authorized callable option. FLUX stays
+access-blocked until weights are normally authorized. Text conditioning is
+capability-based:SD/SDXL accept background text,ObjectClear uses its fixed task.
+Auto-filled Qwen text combines explicit intent and bounded actual description;
+raw response/provenance retained. Preserve strict outside-mask composition,
+native raw output,shared GPU lease,offline verified loading and native/torch
+memory distinctions. No general quality gain or hidden-geometry claim.

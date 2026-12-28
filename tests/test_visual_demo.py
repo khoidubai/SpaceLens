@@ -71,7 +71,7 @@ class VisualDemoTests(unittest.TestCase):
 
     def test_phase1c_removal_registry_is_explicit_and_missing_models_disabled(self):
         entries=self.client.get('/api/phase1c/models').json()
-        self.assertEqual({m['id'] for m in entries},{'sd-controlnet','lama','powerpaint'})
+        self.assertEqual({m['id'] for m in entries},{'sd-controlnet','lama','powerpaint','sdxl','objectclear','flux-fill'})
         self.assertTrue(all(not m['available'] for m in entries))
         response=self.client.post('/api/phase1c/remove',json={
             'segmentation_id':'a'*32,'selected_ids':[1],'grow':20,'model':'../unapproved'})
@@ -91,6 +91,30 @@ class VisualDemoTests(unittest.TestCase):
             self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':selected}).status_code,422)
         self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':[1]}).status_code,503)
         self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':[1],'url':'https://example.org'}).status_code,422)
+
+    def test_new_model_capabilities_and_unavailable_runtime_fail_before_inference(self):
+        entries={m['id']:m for m in self.client.get('/api/phase1c/models').json()}
+        self.assertTrue(entries['sdxl']['supports_prompt'])
+        self.assertFalse(entries['objectclear']['supports_prompt'])
+        body=dict(segmentation_id='a'*32,selected_ids=[1])
+        self.assertEqual(self.client.post('/api/phase1c/remove',json={**body,'model':'objectclear','background_prompt':'white wall'}).status_code,422)
+        self.assertEqual(self.client.post('/api/phase1c/remove',json={**body,'model':'flux-fill'}).status_code,503)
+        entries=self.client.get('/api/phase1c/vlm-models').json()
+        self.assertEqual({m['id'] for m in entries},{'smolvlm','qwen2b','qwen4b'})
+        self.assertTrue(all(not m['available'] for m in entries))
+        for model in ('qwen2b','qwen4b'):
+            self.assertEqual(self.client.post('/api/phase1c/suggest',json={**body,'model':model}).status_code,503)
+        self.assertEqual(self.client.post('/api/phase1c/suggest',json={**body,'model':'remote-url'}).status_code,422)
+
+    def test_qwen_prompt_preserves_empty_room_intent_and_bounds_generated_context(self):
+        from ml.defurnishing.advanced_models import composed_prompt
+        prompt=composed_prompt('Gray carpet, pale walls and daylight. '*100)
+        self.assertLessEqual(len(prompt),400)
+        self.assertIn('Empty unfurnished room',prompt)
+        self.assertIn('no furniture or loose objects',prompt)
+        self.assertIn('Gray carpet',prompt)
+        self.assertNotIn('orange',prompt)
+        self.assertTrue(prompt.endswith('.'))
 
     def test_vlm_draft_does_not_adopt_furniture_or_offtopic_answers(self):
         from ml.defurnishing.background_vlm import reviewable_answers

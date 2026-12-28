@@ -28,7 +28,7 @@ class RemoveRequest(BaseModel):
     segmentation_id: str
     selected_ids: list[StrictInt] = Field(min_length=1, max_length=64)
     grow: int = Field(default=5, ge=0, le=20, strict=True)
-    model: Literal['sd-controlnet','lama','powerpaint'] = 'sd-controlnet'
+    model: Literal['sd-controlnet','lama','powerpaint','objectclear','sdxl','flux-fill'] = 'sd-controlnet'
     background_prompt: str = Field(default='', max_length=400)
 
 
@@ -36,17 +36,21 @@ class SuggestRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     segmentation_id: str
     selected_ids: list[StrictInt] = Field(min_length=1,max_length=64)
+    model: Literal['smolvlm','qwen2b','qwen4b'] = 'smolvlm'
 
 
-def model_registry(root):
+def model_registry(root, background=False):
     source = Path(__file__).resolve().parents[3]
-    registry = read_json(source / 'configs/removal_models.json')['models']
+    registry = read_json(source / ('configs/background_models.json' if background else 'configs/removal_models.json'))['models']
     records=[]
     for item in registry:
         executable = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
         available = item['enabled'] and (root / item['environment'] / executable).is_file() and (root / item['manifest']).is_file()
+        available = available and all((root/item[key]).is_file() for key in ('runtime','vendor') if key in item)
+        available = available and item.get('platform',os.name)==os.name
         records.append({'id':item['id'],'name':item['name'],'available':bool(available),
-            'note': 'Ready' if available else 'Not enabled or local runtime/weights unavailable'})
+            'supports_prompt':item.get('supports_prompt',False),
+            'note': item.get('note','Ready') if available else item.get('note','Not enabled or local runtime/weights unavailable')})
     return records
 
 
@@ -75,17 +79,20 @@ class ObjectJobs:
                 write_json(path, value)
 
     def submit(self, operation, request):
-        if operation == 'remove' and request.get('background_prompt','').strip() and request.get('model','sd-controlnet') != 'sd-controlnet':
-            raise HTTPException(422, 'Background text is currently supported by SD-ControlNet only')
-        model = request.get('model','sd-controlnet') if operation=='remove' else 'sd-controlnet'
-        environment = {'sd-controlnet':'.venv-defurnish','lama':'.venv-lama','powerpaint':'.venv-powerpaint'}[model]
+        model = request.get('model','sd-controlnet' if operation=='remove' else 'smolvlm')
+        if operation=='remove':
+            entry=next((m for m in model_registry(self.store.root) if m['id']==model),None)
+            if not entry:raise HTTPException(422,'Unknown removal model')
+            if request.get('background_prompt','').strip() and not entry['supports_prompt']:
+                raise HTTPException(422,'This model does not accept background text')
+            if not entry['available']:raise HTTPException(503,entry['note'])
+        if operation=='suggest':
+            entry=next((m for m in model_registry(self.store.root,True) if m['id']==model),None)
+            if not entry or not entry['available']:raise HTTPException(503,'Selected local VLM/runtime unavailable')
+        environment = {'lama':'.venv-lama','powerpaint':'.venv-powerpaint'}.get(model,'.venv-defurnish')
         interpreter = self.store.root / environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         if not interpreter.is_file():
             raise HTTPException(503, 'Isolated defurnishing environment is missing')
-        if operation=='suggest' and not (self.store.root/'models/smolvlm-256m/verified-files.json').is_file():
-            raise HTTPException(503,'Local VLM weights unavailable')
-        if operation=='remove' and model!='sd-controlnet' and not next(m['available'] for m in model_registry(self.store.root) if m['id']==model):
-            raise HTTPException(503, 'Removal model is not enabled or weights are unavailable')
         try:
             if operation == 'segment':
                 self.store.input(request['input_id'])
@@ -145,6 +152,10 @@ def register(app, store, runner, static):
     def models():
         return model_registry(store.root)
 
+    @app.get('/api/phase1c/vlm-models')
+    def background_models():
+        return model_registry(store.root,True)
+
     @app.post('/api/phase1c/segment', status_code=202)
     def segment(body: SegmentRequest):
         return jobs.submit('segment', body.model_dump())
@@ -171,7 +182,7 @@ def register(app, store, runner, static):
 
     @app.get('/api/phase1c/jobs/{identity}/files/{name}')
     def artifact(identity: str, name: str):
-        if name not in {'input.png','result.png','removal-mask.png','objects.json','metrics.json'} and not re.fullmatch(r'mask-\d{3}\.png',name):
+        if name not in {'input.png','result.png','raw-model.png','removal-mask.png','objects.json','metrics.json'} and not re.fullmatch(r'mask-\d{3}\.png',name):
             raise HTTPException(404, 'Unknown artifact')
         try:
             path = jobs.path(identity) / name

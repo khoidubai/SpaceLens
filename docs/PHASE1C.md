@@ -1,5 +1,46 @@
 # Phase1C — Single-image object segmentation and removal
 
+## Current model selectors — PHASE1C-008
+
+Owner explicitly requests usable tested models,not offline reports only.
+Refresh `/phase1c` after updating/restarting the server. The removal selector
+now includes callable experimental ObjectClear and SDXL alongside existing SD
+and LaMa. SD remains the default. FLUX is disabled with its official HTTP401
+access explanation;PowerPaint retains its earlier held state. Experimental
+labels inform review;known quality limitations do not hide callable models.
+
+The separate Background suggestion AI selector offers SmolVLM,Qwen3-VL2B and
+Qwen3-VL4B-Q4. UI defaults to Qwen2B when available;old API callers still default
+to SmolVLM. Flow:upload -> Detect & segment -> select objects/all -> choose SD
+or SDXL -> choose VLM -> Suggest -> editable automatic prompt -> Remove ->
+download. VLMs exit before removal;GPU work stays sequential. Qwen sees the full
+512px image,not the selected mask. Text is a desired-background hypothesis;
+unseen structure and dimensions are unknown. The400character draft explicitly
+combines empty-room intent and bounded actual model text,not raw output alone.
+
+ObjectClear uses its own fixed removal instruction,so background text and the
+Suggest button are disabled while it is selected;selected masks still apply.
+SDXL accepts the editable text. ObjectClear official short-side512/ceil16 resize,
+20steps/CFG2.5/AGF uses the measured compat-v3 local pipeline copy and resident
+CUDA VAE. SDXL long-edge1024,20steps/CFG8/.99 strength uses CPU offload. Both
+reuse unchanged .venv-defurnish and SHA-verified PHASE1C-007 weights. There are
+no silent precision/resolution retries or synthetic outputs. Raw native output
+and hard-mask final result are saved separately;only final outside-mask pixels
+are exactly preserved. Native raw artifact is explicitly allowlisted.
+
+GET `/api/phase1c/models` includes supports_prompt;GET `/api/phase1c/vlm-models`
+reports VLM runtime availability. Remove model adds objectclear/sdxl/flux-fill;
+unavailable FLUX returns503. Suggest accepts optional model smolvlm/qwen2b/qwen4b.
+No remote uploads.4B requires the verified local Windows Vulkan runtime and
+official Q4/Q8 weights;temporary authenticated loopback server is shut down
+after each worker. Native peak Torch allocation is null;sampled whole-board
+VRAM is shown separately. Existing1A/1B and their drafts remain independent.
+
+Below is historical implementation evidence. Statements limiting text to SD or
+listing only SmolVLM are superseded by this section. See PHASE1C-008 handoff for
+actual browser/GPU validation. Known generation artifacts remain;the selector
+does not claim these models recover verified hidden architecture.
+
 Owner-authorized14December2026. Open **http://127.0.0.1:8765/phase1c**.
 This is a separate2D workflow;1A remains the manual editor and1B remains its
 existing reconstruction/proposal page. No room geometry or dimensions are inferred.

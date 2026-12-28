@@ -2,6 +2,23 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+PHASE1C-008 supersedes007 research-only delivery:owner requests usable models.
+ObjectClear/SDXL now callable from1C removal selector;separate SmolVLM/Qwen2B/
+Qwen4B selector defaults to available Qwen2B. Prompt auto-fill/edit retained;
+SD/SDXL accept text,ObjectClear fixed task disables text/suggestion controls.
+Existing removal default remains SD;FLUX clearly disabled for401access.
+Reusable verified XL/Qwen adapters preserve exact007 profiles/compat-v3 and
+unchanged environments. Actual browser6GPU jobs completed:1segmentation,
+3VLM jobs,2removals. SDXL46.8967s worker/27.8876s inference/5.3131GiB allocation;
+ObjectClear45.7353s/20.7821s/5.7022GiB. Qwen4 final14.5953s worker/1.2632s
+request/4.3174GiB sampled whole board,not allocation. Single observations,
+no quality/speed ranking.70/70tests PASS;6artifact audits match masks/input and
+preserve outside pixels. Browser prompt fill/edit,EN-VI,PNG/mask downloads PASS;
+no console errors.1A/1B/baseline sources/envs unchanged. Server8765idle/ready;
+native8877server exits after job. See PHASE1C-008-windows-01.md and phase1c-008
+validation. Next:owner uses the experimental choices;FLUX still needs access.
+Final repository guard329files,staged guard18files and whitespace checks PASS.
+
 Latest PHASE1C-007 result:15actual attempts,12completed/3retained failures across
 ObjectClear,SDXL,Qwen2B and Qwen4B. FLUX official access401 blocked,not run.
 ObjectClear official-size688x512:20.5388s inference/45.3599s worker/5.6806GiB

@@ -1,5 +1,13 @@
 # Project context
 
+PHASE1C-008 supersedes007 research-only UI state:owner requests direct use of
+tested models.1C now exposes experimental ObjectClear/SDXL removers and separate
+SmolVLM/Qwen2B/Qwen4B background choices. Qwen2B UI default,legacy SmolVLM API
+default retained. SD removal default unchanged. Prompt autofill stays editable;
+ObjectClear has fixed removal text so suggestions/text are disabled for that
+selection. FLUX remains visibly401 blocked. Reuses existing verified models/envs;
+1A/1B preserved. See ADR-0022 and docs/PHASE1C.md for current interfaces.
+
 - Latest1C execution (PHASE1C-003,owner authorized):LaMa and PowerPaint v2.1
   both ran on RTX4060 Laptop8GB in independent environments,on identical real
   images/masks20px,plus SD reference. Measured peaks0.3203–0.3628GiB LaMa and

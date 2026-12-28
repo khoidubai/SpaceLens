@@ -1,5 +1,18 @@
 # Task board
 
+PHASE1C-008:done,windows/codex,branch `codex/phase1c-model-selectors`,base7fe5d80.
+Owner wants actual use of tested candidates. Acceptance:selectable ObjectClear/
+SDXL removers and Qwen2B/4B background VLMs in1C,actual user-upload inference,
+editable prompt autofill,blocked FLUX explanation,shared sequential GPU,baseline
+and1A/1B preservation,API/browser GPU checks and pushed shared handoff.
+Touches1C registry/router/worker/frontend,new reusable verified XL/Qwen adapters,
+targeted tests and docs. No dependency upgrades,new downloads or training.
+Results:all four newly tested candidates selectable/callable;6actual browser GPU
+jobs completed,auto-fill/manual edit/EN-VI/result+mask downloads verified.70/70
+tests PASS,6artifact audits PASS. FLUX unavailable with access reason;1A/1B
+preserved. Next:owner uses model choices on their images;quality artifacts remain
+experimental. See docs/handoffs/PHASE1C-008-windows-01.md for exact resume.
+
 Statuses: `todo`, `in_progress`, `ready_for_handoff`, `blocked`, `done`.
 An owner is `<machine>/<agent>`; an unassigned task is not an exclusive claim.
 Publish task claims before simultaneous work. Two agents must not claim the same
