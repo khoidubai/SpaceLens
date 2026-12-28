@@ -1,0 +1,12 @@
+{
+  "task": "PHASE1C-007",
+  "model": "black-forest-labs/FLUX.1-Fill-dev",
+  "revision": "7326a96224b2513681b5d97281c83af967926bb6",
+  "status": "blocked_access",
+  "probe": "huggingface_hub.get_hf_file_metadata on transformer/config.json using existing local authorization state",
+  "error_type": "GatedRepoError",
+  "http_status": 401,
+  "inference_run": false,
+  "gpu_memory": null,
+  "reason": "Official repository requires account access and license agreement;not accepted or bypassed by agent"
+}

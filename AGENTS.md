@@ -58,6 +58,8 @@ accuracy requires a documented reference/alignment protocol. GPU work is sequent
 
 Owner authorizes PHASE1C-005:small local pretrained VLM for editable background suggestions in1C. Keep suggestions hypothetical,require user adoption,measure actual execution,preserve existing environments and1A/1B. No training.
 
+Owner authorizes PHASE1C-007:try the five proposed pretrained removal/VLM candidates,ObjectClear,SDXL Inpainting,FLUX.1 Fill dev,Qwen3-VL2B and4B-Q4. Isolate dependency changes,preserve baselines,measure actual results and record access/VRAM failures. Do not accept interactive access agreements or bypass gated weights. No training.
+
 ## Shared working rules
 
 Owner authorizes PHASE1C-003:execute LaMa and PowerPaint v2-1 in separate

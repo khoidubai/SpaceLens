@@ -338,3 +338,15 @@ PHASE1C-005:optional local SmolVLM-256M integrated into1C with separate Suggest/
 PHASE1C-006:owner requests actionable empty-room prompts and automatic filling. Fixed empty-room intent is composed with filtered VLM observations;this template is explicit in metrics,not presented as new VLM reasoning. New suggestion automatically fills editable field;no Use button. Selection changes clear untouched automatic draft,manual edits retained. SD custom prompt is placed first to avoid burying intent after default text. Masks and1A/1B unchanged;Select all still required for all detected objects. No new model or quality claim.
 
 PHASE1C-006 done,windows/codex,`codex/phase1c-empty-room-prompt`:68tests,real browser automatic prompt/29selected-object SD completion and2export validations PASS. Effective prompt priority verified. Shared handoff PHASE1C-006-windows-01.md. No quality gain claim;next owner feedback and matched quality comparison.
+
+PHASE1C-007 in_progress:owner-authorized five-model trial preparation. Official source/weights pinned;FLUX access probe401 GatedRepoError,not executed. Existing isolated runtime imports ObjectClear/SDXL/Qwen2B unchanged. Official Qwen4B Q4+Q8 projector verified;large remaining downloads resumable. CUDA runtime download slow/interrupted;Vulkan official runtime is a separate explicit profile. Sequential suite will run verified primary profiles and retain failures. No new GPU result or quality improvement claimed yet.
+
+Actual first VLM trials:Qwen2B v1 completed6.1113s inference,4331511296bytes
+peak allocation;response is a generic remove-furniture instruction. Native4B
+first completed generation but failed measurement validation because default
+verbosity hid device logs;failed attempt retained. Explicit Vulkan0/projector,
+fit off,verbose device logs and ephemeral authenticated loopback rerun confirms
+37/37layers GPU offloaded. Raw API/image payloads and ephemeral auth are redacted
+from local native log. A separately named empty-room-v2 prompt trial for both
+VLMs will test visible material/color descriptions rather than generic removal.
+No quality or speed ranking from these individual different-backend runs.
