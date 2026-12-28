@@ -82,3 +82,5 @@ before promoting PowerPaint or changing mask/context processing;not implemented.
 REMOTE-001 remains an external
 setup dependency, not evidence that local infrastructure failed. Windows and
 macOS may take separate survey subtasks after recording disjoint boundaries.
+
+PHASE1C-004: done,windows/codex,`codex/phase1c-background-prompt`. Optional bounded background prompt for SD-ControlNet,EN/VI UI,exact effective prompt retained in local job metrics. LaMa explicitly rejects text;no VLM installed. Next:matched quality evaluation;no improvement claim.

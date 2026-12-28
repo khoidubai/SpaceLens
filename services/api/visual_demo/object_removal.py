@@ -29,6 +29,7 @@ class RemoveRequest(BaseModel):
     selected_ids: list[StrictInt] = Field(min_length=1, max_length=64)
     grow: int = Field(default=5, ge=0, le=20, strict=True)
     model: Literal['sd-controlnet','lama','powerpaint'] = 'sd-controlnet'
+    background_prompt: str = Field(default='', max_length=400)
 
 
 def model_registry(root):
@@ -68,6 +69,8 @@ class ObjectJobs:
                 write_json(path, value)
 
     def submit(self, operation, request):
+        if operation == 'remove' and request.get('background_prompt','').strip() and request.get('model','sd-controlnet') != 'sd-controlnet':
+            raise HTTPException(422, 'Background text is currently supported by SD-ControlNet only')
         model = request.get('model','sd-controlnet') if operation=='remove' else 'sd-controlnet'
         environment = {'sd-controlnet':'.venv-defurnish','lama':'.venv-lama','powerpaint':'.venv-powerpaint'}[model]
         interpreter = self.store.root / environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')

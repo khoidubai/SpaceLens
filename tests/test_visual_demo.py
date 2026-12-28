@@ -77,6 +77,15 @@ class VisualDemoTests(unittest.TestCase):
             'segmentation_id':'a'*32,'selected_ids':[1],'grow':20,'model':'../unapproved'})
         self.assertEqual(response.status_code,422)
 
+    def test_background_prompt_contract_and_unsupported_models(self):
+        from services.api.visual_demo.object_removal import RemoveRequest
+        from pydantic import ValidationError
+        body=dict(segmentation_id='a'*32,selected_ids=[1])
+        self.assertEqual(RemoveRequest(**body).background_prompt,'')
+        self.assertEqual(RemoveRequest(**body,background_prompt='white wall').background_prompt,'white wall')
+        with self.assertRaises(ValidationError):RemoveRequest(**body,background_prompt='a'*401)
+        self.assertEqual(self.client.post('/api/phase1c/remove',json={**body,'model':'lama','background_prompt':'white wall'}).status_code,422)
+
     def test_manual_room_editor_is_separate_from_reconstruction(self):
         for url in ['/', '/room-editor']:
             response = self.client.get(url)

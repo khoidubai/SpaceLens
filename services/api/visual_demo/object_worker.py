@@ -116,6 +116,10 @@ def remove(root, config, image, folder, request, metrics, update):
     # A separately named1C configuration; historical pilot defaults are unchanged.
     config['profile'].update(steps=35,seed=73,guidance_scale=9.0,controlnet_conditioning_scale=.6)
     view['inpaint_prompt']='a photograph of the same indoor room, clean bare architectural surfaces, continuous surrounding wall and floor texture, empty space, no objects'
+    context=request.get('background_prompt','').strip()
+    if context:
+        view['inpaint_prompt'] += ', background to fill: '+context
+    metrics['background_prompt']=context
     view['negative_prompt']='furniture, objects, people, '+', '.join(o['label'] for o in selected)+', television, screen, warped walls, extra windows'
     metrics['profile']='phase1c-selected-objects-sd512-35steps-seed73-control0.6-v2'
     metrics['inpaint_settings']={k:config['profile'][k] for k in ['steps','seed','guidance_scale','controlnet_conditioning_scale']}

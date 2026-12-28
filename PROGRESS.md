@@ -330,3 +330,5 @@ LAB-001 metrics and visible geometry screenshots only; accuracy/dimensions remai
 unavailable. All15 slides rendered and individually inspected, no text overflow
 candidates. Reconstruction source/environments unchanged. See presentation README
 and docs/handoffs/PRESENTATION-001-windows-01.md. Branch docs/windows/progress-presentation.
+
+PHASE1C-004 adds optional400character background description to1C SD-ControlNet. Empty input preserves original prompt. UI disables text for LaMa;API rejects unsupported text/model combinations. Effective prompt saved locally;no new dependencies or1A/1B changes. Quality improvement remains unmeasured;VLM integration requires a separate feasibility survey.

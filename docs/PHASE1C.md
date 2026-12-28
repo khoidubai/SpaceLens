@@ -114,3 +114,13 @@ UI state currently lives in the open tab;reload starts an empty view,while local
 job artifacts persist. Run/job IDs in the tracked validation record support agent
 handoff. Next:owner room captures,reviewed recall/mask quality and targeted removal
 quality experiments. The automatic empty3D room target remains unfinished.
+
+## Background description
+
+Optional English background text (400characters) conditions SD-ControlNet only.
+Describe intended wall/floor material,color and lighting,not the object to remove.
+Blank retains original prompt. LaMa has no text conditioning;input disabled and
+API rejects nonempty text for unsupported models. Effective positive/negative
+prompts remain in local metrics for reproducibility. Description is a user
+hypothesis;no measured quality improvement or hidden-background accuracy claim.
+No VLM has been added. Refresh page after updating server.

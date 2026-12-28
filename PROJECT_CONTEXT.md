@@ -265,3 +265,5 @@ worktree. Four actual GPU runs(2API+2browser) and reviewed-room export passed;
 52 Python/10 Node tests PASS. Two comparison tabs and local service8765 retained.
 No environment/checkpoint/ML-worker change. Handoff PHASE1B-001-windows-01.md and
 research/experiments/phase1b-001/validation.json contain exact evidence/resume steps.
+
+1C now supports optional English background text for SD-ControlNet only. User description is a desired fill hypothesis,not observed hidden geometry. LaMa has no text conditioning;PowerPaint remains held. No VLM installed. See PHASE1C-004 handoff.
