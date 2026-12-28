@@ -3,6 +3,603 @@
   "ground_truth_accuracy": null,
   "runs": [
     {
+      "run": "objectclear-all-512-003",
+      "metrics": {
+        "runner_sha256": "01438e7b2dc3ce1a69eb665c6ea074aa8b473b2b70e80f17c52e6fd1bf81a43b",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "objectclear",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "objectclear explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 9.78355749999173,
+            "loading_seconds": 10.08147230000759,
+            "total_seconds": 19.89955079999345,
+            "gpu_peak_allocated_bytes": 5937883136,
+            "gpu_peak_reserved_bytes": 6501171200
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "objectclear-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": null,
+        "repository": "jixin0101/ObjectClear",
+        "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+        "manifest_sha256": "4f04794d896af11709bc74510a115975fff05abb6b8daaa4998760a79b63ecb6",
+        "official_pipeline_sha256": "ac9912928f61362e0b03c4957ad230aea33e4cbe20129a23a5438005f80a9a4d",
+        "compatible_pipeline_sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061",
+        "compatibility_edit": "device = self.unet.device -> device = self._execution_device",
+        "source_revision": "c052d91ecd8772744a5ab97527441c813ab83009",
+        "attention_guided_fusion": true,
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          },
+          "image_prompt_encoder": {
+            "parameters_checked": 392,
+            "unused_checkpoint_keys": 198
+          },
+          "postfuse_module": {
+            "parameters_checked": 14,
+            "unused_checkpoint_keys": 0
+          }
+        },
+        "compatibility_profile": "objectclear-execution-device-vae-resident-cuda-v3",
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->postfuse_module->image_prompt_encoder->image_encoder->unet",
+        "prompt": "remove the instance of object",
+        "settings": {
+          "guidance_scale": 2.5
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 288850,
+        "outside_mask_preserved": true,
+        "output_bytes": 1332331,
+        "sampled_board_peak_bytes": 8043626496,
+        "peak_total_rss_bytes": 9595891712,
+        "total_worker_seconds": 32.59432070000912,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 3016,
+          "sha256": "6daf8a652bd889db1310415403d84d15a96980cfc3a2022c2bce6068ecd9027b"
+        },
+        {
+          "path": "objectclear_compat.py",
+          "bytes": 103131,
+          "sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 95,
+          "sha256": "7add4c4896500e9c6f8af852822e66606b090675dca7959847547edb5550694e"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 288850,
+          "sha256": "34301bebe152e3c3cd948eaf7937863aa1e8c293cf98a3c9dd71fe38a995655f"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1332331,
+          "sha256": "66646bb72e407b216bd16db8425b0ae6a9f1b668f673dc0f955094e75a6660cd"
+        }
+      ]
+    },
+    {
+      "run": "objectclear-all-short512-004",
+      "metrics": {
+        "runner_sha256": "084650e3c1b52826118dc5af9c81e93b67975836fb95a5f78e9d9155fdf1b316",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "objectclear",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "objectclear explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 20.538785500000813,
+            "loading_seconds": 11.129190000006929,
+            "total_seconds": 31.78123580000829,
+            "gpu_peak_allocated_bytes": 6099531264,
+            "gpu_peak_reserved_bytes": 6822035456
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          688,
+          512
+        ],
+        "profile": "objectclear-short512-steps20-compat-v3",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": null,
+        "resize_profile": "objectclear-short512",
+        "repository": "jixin0101/ObjectClear",
+        "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+        "manifest_sha256": "4f04794d896af11709bc74510a115975fff05abb6b8daaa4998760a79b63ecb6",
+        "official_pipeline_sha256": "ac9912928f61362e0b03c4957ad230aea33e4cbe20129a23a5438005f80a9a4d",
+        "compatible_pipeline_sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061",
+        "compatibility_edit": "device = self.unet.device -> device = self._execution_device",
+        "source_revision": "c052d91ecd8772744a5ab97527441c813ab83009",
+        "attention_guided_fusion": true,
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          },
+          "image_prompt_encoder": {
+            "parameters_checked": 392,
+            "unused_checkpoint_keys": 198
+          },
+          "postfuse_module": {
+            "parameters_checked": 14,
+            "unused_checkpoint_keys": 0
+          }
+        },
+        "compatibility_profile": "objectclear-execution-device-vae-resident-cuda-v3",
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->postfuse_module->image_prompt_encoder->image_encoder->unet",
+        "prompt": "remove the instance of object",
+        "settings": {
+          "guidance_scale": 2.5
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 477870,
+        "outside_mask_preserved": true,
+        "output_bytes": 1354250,
+        "sampled_board_peak_bytes": 7958691840,
+        "peak_total_rss_bytes": 9824800768,
+        "total_worker_seconds": 45.35989849999896,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 3071,
+          "sha256": "f2e52d39e818c21f21e34862b126fcf3305e67a4d22bffcc5b884a45d720b697"
+        },
+        {
+          "path": "objectclear_compat.py",
+          "bytes": 103131,
+          "sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 94,
+          "sha256": "15da57cae7b596630feb6fdf1ea4dd41f617831a72f8c276a55e833a59a0d53b"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 477870,
+          "sha256": "5795714c7e33a27650d0bd44398a3b209afb3ef7639b69b45083c0dc0b1b078f"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1354250,
+          "sha256": "04e27af2a20678e53b1e485ac055f60a505f886a64c326b068d955101a553877"
+        }
+      ]
+    },
+    {
+      "run": "objectclear-tv-512-001",
+      "metrics": {
+        "runner_sha256": "28e343c995b5163d4ccc1eb43c4bab664cc3328b328722aa53d3bf97320472b6",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "objectclear",
+        "case": "tv",
+        "status": "failed",
+        "stages": [
+          {
+            "stage": "objectclear explicit-long512-profile",
+            "status": "failed",
+            "inference_seconds": 0.0,
+            "loading_seconds": 11.135703799998737,
+            "total_seconds": 16.502672600006917,
+            "gpu_peak_allocated_bytes": 2019366912,
+            "gpu_peak_reserved_bytes": 2145386496,
+            "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument weight in method wrapper_CUDA___slow_conv2d_forward)"
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.06456624348958333,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "objectclear-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": null,
+        "repository": "jixin0101/ObjectClear",
+        "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+        "manifest_sha256": "4f04794d896af11709bc74510a115975fff05abb6b8daaa4998760a79b63ecb6",
+        "source_revision": "c052d91ecd8772744a5ab97527441c813ab83009",
+        "attention_guided_fusion": true,
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          },
+          "image_prompt_encoder": {
+            "parameters_checked": 392,
+            "unused_checkpoint_keys": 198
+          },
+          "postfuse_module": {
+            "parameters_checked": 14,
+            "unused_checkpoint_keys": 0
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->postfuse_module->image_prompt_encoder->image_encoder->unet->vae",
+        "prompt": "remove the instance of object",
+        "settings": {
+          "guidance_scale": 2.5
+        },
+        "steps": 20,
+        "seed": 73,
+        "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument weight in method wrapper_CUDA___slow_conv2d_forward)",
+        "sampled_board_peak_bytes": 4019191808,
+        "peak_total_rss_bytes": 4155662336,
+        "total_worker_seconds": 30.599700999999186,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "failure retained",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2975,
+          "sha256": "77eea9c0ffbe1d6049347a84172633f8a2ca1d9d80450964990c4c5e8b395907"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 95,
+          "sha256": "b47b78ed3b64b2b103cd7b372067c3c201760499b6490015af252585430a9f37"
+        }
+      ]
+    },
+    {
+      "run": "objectclear-tv-512-002",
+      "metrics": {
+        "runner_sha256": "058d4975334c8f5750ad6c1432e5621a9e94398f43a0e7b5e6a3bb2662b02e56",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "objectclear",
+        "case": "tv",
+        "status": "failed",
+        "stages": [
+          {
+            "stage": "objectclear explicit-long512-profile",
+            "status": "failed",
+            "inference_seconds": 0.0,
+            "loading_seconds": 9.94414790000883,
+            "total_seconds": 14.091844499998842,
+            "gpu_peak_allocated_bytes": 2192192000,
+            "gpu_peak_reserved_bytes": 2323644416,
+            "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument weight in method wrapper_CUDA___slow_conv2d_forward)"
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.06456624348958333,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "objectclear-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": null,
+        "repository": "jixin0101/ObjectClear",
+        "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+        "manifest_sha256": "4f04794d896af11709bc74510a115975fff05abb6b8daaa4998760a79b63ecb6",
+        "source_revision": "c052d91ecd8772744a5ab97527441c813ab83009",
+        "attention_guided_fusion": true,
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          },
+          "image_prompt_encoder": {
+            "parameters_checked": 392,
+            "unused_checkpoint_keys": 198
+          },
+          "postfuse_module": {
+            "parameters_checked": 14,
+            "unused_checkpoint_keys": 0
+          }
+        },
+        "compatibility_profile": "objectclear-vae-resident-cuda-v2",
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->postfuse_module->image_prompt_encoder->image_encoder->unet",
+        "prompt": "remove the instance of object",
+        "settings": {
+          "guidance_scale": 2.5
+        },
+        "steps": 20,
+        "seed": 73,
+        "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cpu and cuda:0! (when checking argument for argument weight in method wrapper_CUDA___slow_conv2d_forward)",
+        "sampled_board_peak_bytes": 4501536768,
+        "peak_total_rss_bytes": 4170346496,
+        "total_worker_seconds": 26.65157149999868,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "failure retained",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 3030,
+          "sha256": "e8f485553ba85ebb4e47e0e0c1a0690e851f95ba076535a73b9bd1ec453b5ff6"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 95,
+          "sha256": "237eeb48e739d19e7f8e3c8f73184c132c3b32d6dc5f4fa0f4ec75a2bd9ae443"
+        }
+      ]
+    },
+    {
+      "run": "objectclear-tv-512-003",
+      "metrics": {
+        "runner_sha256": "01438e7b2dc3ce1a69eb665c6ea074aa8b473b2b70e80f17c52e6fd1bf81a43b",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "objectclear",
+        "case": "tv",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "objectclear explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 21.041909000006854,
+            "loading_seconds": 10.346785700006876,
+            "total_seconds": 31.470741500001168,
+            "gpu_peak_allocated_bytes": 5937883136,
+            "gpu_peak_reserved_bytes": 6501171200
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.06456624348958333,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "objectclear-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": null,
+        "repository": "jixin0101/ObjectClear",
+        "revision": "c73af80888dbd519819d0a521b5c8d0f3cda6859",
+        "manifest_sha256": "4f04794d896af11709bc74510a115975fff05abb6b8daaa4998760a79b63ecb6",
+        "official_pipeline_sha256": "ac9912928f61362e0b03c4957ad230aea33e4cbe20129a23a5438005f80a9a4d",
+        "compatible_pipeline_sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061",
+        "compatibility_edit": "device = self.unet.device -> device = self._execution_device",
+        "source_revision": "c052d91ecd8772744a5ab97527441c813ab83009",
+        "attention_guided_fusion": true,
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          },
+          "image_prompt_encoder": {
+            "parameters_checked": 392,
+            "unused_checkpoint_keys": 198
+          },
+          "postfuse_module": {
+            "parameters_checked": 14,
+            "unused_checkpoint_keys": 0
+          }
+        },
+        "compatibility_profile": "objectclear-execution-device-vae-resident-cuda-v3",
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->postfuse_module->image_prompt_encoder->image_encoder->unet",
+        "prompt": "remove the instance of object",
+        "settings": {
+          "guidance_scale": 2.5
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 273729,
+        "outside_mask_preserved": true,
+        "output_bytes": 1439751,
+        "sampled_board_peak_bytes": 8083472384,
+        "peak_total_rss_bytes": 9689370624,
+        "total_worker_seconds": 45.09620400000131,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 3020,
+          "sha256": "05bd0db32b2d16346777adf1e7df5884a2ecb8ba8a3a30eeccacdd1100149fea"
+        },
+        {
+          "path": "objectclear_compat.py",
+          "bytes": 103131,
+          "sha256": "0c05332da31535c18e69c1a96a182a01cc417ac1fbbaf6b11256ad8014608061"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 95,
+          "sha256": "fcfcc5b677cd8881aee5ba8c5417c785a3dd296651da639da862018434aab572"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 273729,
+          "sha256": "132f95ad348ab0ba047ae79110c35551f6822e81535bc9eb3414c262e86ab1fe"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1439751,
+          "sha256": "d12f1780e4cda5db6ae0e137702436a51c920ec9c74e95e05ad0abeddb1b1825"
+        }
+      ]
+    },
+    {
       "run": "qwen2b-all-512-001",
       "metrics": {
         "model": "qwen2b",
@@ -494,6 +1091,553 @@
           "path": "response.txt",
           "bytes": 314,
           "sha256": "46057054dd506360676c037d4b7581cc2dd93f4729f5645d0ec14fde886419c7"
+        }
+      ]
+    },
+    {
+      "run": "sdxl-all-1024-001",
+      "metrics": {
+        "runner_sha256": "15f0b1b01ac9efa2de3a2eba18302c5fb09fa49e0c666705ee719339281937d3",
+        "source_commit": "244d96f4189ccd28e1ef2fb95ab0e506323f5270",
+        "model": "sdxl",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "sdxl explicit-long1024-profile",
+            "status": "completed",
+            "inference_seconds": 23.772873099995195,
+            "loading_seconds": 11.037678900000174,
+            "total_seconds": 35.03623310000694,
+            "gpu_peak_allocated_bytes": 5681615872,
+            "gpu_peak_reserved_bytes": 6111100928
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          1024,
+          768
+        ],
+        "profile": "sdxl-long1024-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "repository": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+        "revision": "115134f363124c53c7d878647567d04daf26e41e",
+        "manifest_sha256": "9daa0e8557c7200d1426717318b24f6f7ef3648ef717a91dbaf162b6c21df832",
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->image_encoder->unet->vae",
+        "prompt": "Empty unfurnished room, bare walls, clean floor and ceiling, continuous surfaces, matching perspective and lighting, no furniture or loose objects. Context: The wall is orange.",
+        "settings": {
+          "guidance_scale": 8.0,
+          "strength": 0.99,
+          "negative_prompt": "furniture,objects,people,extra windows,warped walls"
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 1019258,
+        "outside_mask_preserved": true,
+        "output_bytes": 1429890,
+        "sampled_board_peak_bytes": 8044675072,
+        "peak_total_rss_bytes": 8779866112,
+        "total_worker_seconds": 48.6259441000002,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2547,
+          "sha256": "c946e908e2bfc44c7ed9e8802cb9498ca82945752d85b94407d63654be7cd874"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 89,
+          "sha256": "21f19ccbc260b7136599d119938c3886fe49ce3d64bb8ae296fda91363564fec"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 1019258,
+          "sha256": "3d311c425c7857c816af1c3762c41eff1f5a8bc3213b24bfd1665b6e2e5acd31"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1429890,
+          "sha256": "a78bf95ebe58995c416fc527405b4ebe30ba036a997e225012c5e6820dc14251"
+        }
+      ]
+    },
+    {
+      "run": "sdxl-all-1024-surfaces-v2-s099-001",
+      "metrics": {
+        "runner_sha256": "28e343c995b5163d4ccc1eb43c4bab664cc3328b328722aa53d3bf97320472b6",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "sdxl",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "sdxl explicit-long1024-profile",
+            "status": "completed",
+            "inference_seconds": 23.4672816000093,
+            "loading_seconds": 8.115251100010937,
+            "total_seconds": 31.831630000000587,
+            "gpu_peak_allocated_bytes": 5681615872,
+            "gpu_peak_reserved_bytes": 6111100928
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          1024,
+          768
+        ],
+        "profile": "sdxl-long1024-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": "surfaces-v2",
+        "repository": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+        "revision": "115134f363124c53c7d878647567d04daf26e41e",
+        "manifest_sha256": "9daa0e8557c7200d1426717318b24f6f7ef3648ef717a91dbaf162b6c21df832",
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->image_encoder->unet->vae",
+        "prompt": "Architectural photograph of an empty room, uninterrupted orange painted walls and neutral walls, continuous gray carpet, white ceiling panels, existing windows, natural daylight, same perspective, bare clean interior surfaces.",
+        "settings": {
+          "guidance_scale": 8.0,
+          "strength": 0.99,
+          "negative_prompt": "furniture,chair,desk,table,sofa,bed,cabinet,shelf,television,monitor,painting,decorations,loose objects,people,extra windows,warped walls"
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 1041127,
+        "outside_mask_preserved": true,
+        "output_bytes": 1471515,
+        "sampled_board_peak_bytes": 8063549440,
+        "peak_total_rss_bytes": 8819089408,
+        "total_worker_seconds": 43.957655699996394,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2716,
+          "sha256": "5a80ed0f58d3076f5e89392b04b57700a13d288158e7bd617f67d61881306004"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 89,
+          "sha256": "52b8b5c739d15bb832c8d0df3b962d4254e8199a50488f5c5e8a16b5a811db44"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 1041127,
+          "sha256": "dba1a0a2a8d07a81bd24beda219d59827d1f84c1d34faabcf8b850052be10147"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1471515,
+          "sha256": "4bbb37c72c1a94f701bfdcee6b6df447b942802e6e595f93396289e555235bd2"
+        }
+      ]
+    },
+    {
+      "run": "sdxl-all-1024-surfaces-v2-s100-001",
+      "metrics": {
+        "runner_sha256": "28e343c995b5163d4ccc1eb43c4bab664cc3328b328722aa53d3bf97320472b6",
+        "source_commit": "9d8f22d9818896db37a665abc348988294731137",
+        "model": "sdxl",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "sdxl explicit-long1024-profile",
+            "status": "completed",
+            "inference_seconds": 23.29065549999359,
+            "loading_seconds": 6.457582000002731,
+            "total_seconds": 30.011074000009103,
+            "gpu_peak_allocated_bytes": 5681615872,
+            "gpu_peak_reserved_bytes": 6111100928
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          1024,
+          768
+        ],
+        "profile": "sdxl-long1024-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "inpaint_task": "surfaces-v2",
+        "repository": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+        "revision": "115134f363124c53c7d878647567d04daf26e41e",
+        "manifest_sha256": "9daa0e8557c7200d1426717318b24f6f7ef3648ef717a91dbaf162b6c21df832",
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->image_encoder->unet->vae",
+        "prompt": "Architectural photograph of an empty room, uninterrupted orange painted walls and neutral walls, continuous gray carpet, white ceiling panels, existing windows, natural daylight, same perspective, bare clean interior surfaces.",
+        "settings": {
+          "guidance_scale": 8.0,
+          "strength": 1.0,
+          "negative_prompt": "furniture,chair,desk,table,sofa,bed,cabinet,shelf,television,monitor,painting,decorations,loose objects,people,extra windows,warped walls"
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 1088917,
+        "outside_mask_preserved": true,
+        "output_bytes": 1476874,
+        "sampled_board_peak_bytes": 8079278080,
+        "peak_total_rss_bytes": 8816087040,
+        "total_worker_seconds": 41.91670650000742,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2715,
+          "sha256": "44a554f505baa6fef3b856019e141e365d4d021a21f91e2279ce96b74c11979c"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 88,
+          "sha256": "b72c48300986795bede77fc5d61de53c1658d0142c3826c0c67c5b086676b30b"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 1088917,
+          "sha256": "9c8d06e85c898ff124e559cb99be4756585514baff1d4d44e2d8685e872bdac1"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1476874,
+          "sha256": "12cfe30a86bbe6aa32d0e67471cf52ac6de3af7a5235749f6e1fb51557ffad6a"
+        }
+      ]
+    },
+    {
+      "run": "sdxl-all-512-001",
+      "metrics": {
+        "runner_sha256": "15f0b1b01ac9efa2de3a2eba18302c5fb09fa49e0c666705ee719339281937d3",
+        "source_commit": "244d96f4189ccd28e1ef2fb95ab0e506323f5270",
+        "model": "sdxl",
+        "case": "all",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "sdxl explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 17.08796189998975,
+            "loading_seconds": 10.952214999997523,
+            "total_seconds": 28.09902009999496,
+            "gpu_peak_allocated_bytes": 5507217920,
+            "gpu_peak_reserved_bytes": 5777653760
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.5275984700520834,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "sdxl-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "repository": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+        "revision": "115134f363124c53c7d878647567d04daf26e41e",
+        "manifest_sha256": "9daa0e8557c7200d1426717318b24f6f7ef3648ef717a91dbaf162b6c21df832",
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->image_encoder->unet->vae",
+        "prompt": "Empty unfurnished room, bare walls, clean floor and ceiling, continuous surfaces, matching perspective and lighting, no furniture or loose objects. Context: The wall is orange.",
+        "settings": {
+          "guidance_scale": 8.0,
+          "strength": 0.99,
+          "negative_prompt": "furniture,objects,people,extra windows,warped walls"
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 246523,
+        "outside_mask_preserved": true,
+        "output_bytes": 1159331,
+        "sampled_board_peak_bytes": 7629438976,
+        "peak_total_rss_bytes": 8846426112,
+        "total_worker_seconds": 41.92922040000849,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 6216,
+          "sha256": "5fbfad15ace95146b95e45179e23e5493849dd48b6e7a26db34ac4e6388a80c6"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2543,
+          "sha256": "384f67bdeb89f4c435d6b9f50605363e52ebce7b86bd217758a85529cdc6cb21"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 88,
+          "sha256": "574fcd3ecd306c911ad79b1072ab84ee3f8cb474d799cb2f44c5eb950b680c31"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 246523,
+          "sha256": "93363b0d6f86296f22d3339b412a6ba753ba081ded2466541f541564e07352ca"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1159331,
+          "sha256": "8d9d5c54ab60f8ec0063ff04337d84b5a54134b39fbd1db18d09d58f8901f7f4"
+        }
+      ]
+    },
+    {
+      "run": "sdxl-tv-512-001",
+      "metrics": {
+        "runner_sha256": "15f0b1b01ac9efa2de3a2eba18302c5fb09fa49e0c666705ee719339281937d3",
+        "source_commit": "244d96f4189ccd28e1ef2fb95ab0e506323f5270",
+        "model": "sdxl",
+        "case": "tv",
+        "status": "completed",
+        "stages": [
+          {
+            "stage": "sdxl explicit-long512-profile",
+            "status": "completed",
+            "inference_seconds": 19.45807139998942,
+            "loading_seconds": 13.635790500004077,
+            "total_seconds": 33.16757869999856,
+            "gpu_peak_allocated_bytes": 5507217920,
+            "gpu_peak_reserved_bytes": 5777653760
+          }
+        ],
+        "accuracy": null,
+        "input_sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0",
+        "mask_sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc",
+        "mask_expansion_working_pixels": 20,
+        "mask_fraction": 0.06456624348958333,
+        "working_size": [
+          1280,
+          960
+        ],
+        "inference_size": [
+          512,
+          384
+        ],
+        "profile": "sdxl-long512-steps20-v1",
+        "vlm_mask_ignored": false,
+        "vlm_task": null,
+        "repository": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+        "revision": "115134f363124c53c7d878647567d04daf26e41e",
+        "manifest_sha256": "9daa0e8557c7200d1426717318b24f6f7ef3648ef717a91dbaf162b6c21df832",
+        "parameter_header_checks": {
+          "unet": {
+            "parameters_checked": 1680,
+            "unused_checkpoint_keys": 0
+          },
+          "vae": {
+            "parameters_checked": 248,
+            "unused_checkpoint_keys": 0
+          },
+          "text_encoder": {
+            "parameters_checked": 196,
+            "unused_checkpoint_keys": 1
+          },
+          "text_encoder_2": {
+            "parameters_checked": 517,
+            "unused_checkpoint_keys": 1
+          }
+        },
+        "precision": "float16",
+        "cpu_offload_sequence": "text_encoder->text_encoder_2->image_encoder->unet->vae",
+        "prompt": "Empty unfurnished room, bare walls, clean floor and ceiling, continuous surfaces, matching perspective and lighting, no furniture or loose objects. Context: The wall is orange.",
+        "settings": {
+          "guidance_scale": 8.0,
+          "strength": 0.99,
+          "negative_prompt": "furniture,objects,people,extra windows,warped walls"
+        },
+        "steps": 20,
+        "seed": 73,
+        "native_output_bytes": 244786,
+        "outside_mask_preserved": true,
+        "output_bytes": 1441612,
+        "sampled_board_peak_bytes": 7741636608,
+        "peak_total_rss_bytes": 8821796864,
+        "total_worker_seconds": 47.42761500000779,
+        "timing_scope": "Worker imports,verification,queue,model loading,inference,exports;native request includes image encoding/decoding",
+        "board_scope": "Whole GPU sampled0.5s+query overhead,includes desktop/background;can miss spikes"
+      },
+      "validation": "PASS:real dimensions,matched image/mask,exact outside-mask preservation",
+      "files": [
+        {
+          "path": "input.png",
+          "bytes": 1438767,
+          "sha256": "e383b9b2a3607e631be7e0655252218fc4751960dba52472d1a6d9708f0bfcf0"
+        },
+        {
+          "path": "mask20.png",
+          "bytes": 2202,
+          "sha256": "189c04a60307fc64bf30ddac32161de673eeaeafa598de76063a2a1d9e5caabc"
+        },
+        {
+          "path": "metrics.json",
+          "bytes": 2543,
+          "sha256": "1ec0212d0b2e0cc903acf247d06ec2ac364f9fee4aae50bf7165b312c6012241"
+        },
+        {
+          "path": "progress.json",
+          "bytes": 87,
+          "sha256": "0bc44f060e1ae0c1fdb0cdfd04e0e489cca320226ba1f962be49cd384a81395d"
+        },
+        {
+          "path": "raw-model.png",
+          "bytes": 244786,
+          "sha256": "49fd027862af6d905e1f602a47c0236d70a5d448bfa3da60cfe00d341de53897"
+        },
+        {
+          "path": "result.png",
+          "bytes": 1441612,
+          "sha256": "762f6439dc5b7499e5f90d5eb62c6379200201e36bfe1e15d93735e692435002"
         }
       ]
     }

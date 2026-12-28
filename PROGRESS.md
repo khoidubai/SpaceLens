@@ -2,6 +2,24 @@
 
 ## Current state — 2026-12-14 (Asia/Taipei)
 
+Latest PHASE1C-007 result:15actual attempts,12completed/3retained failures across
+ObjectClear,SDXL,Qwen2B and Qwen4B. FLUX official access401 blocked,not run.
+ObjectClear official-size688x512:20.5388s inference/45.3599s worker/5.6806GiB
+Torch peak;SDXL1024x768:23.7729s/48.6259s/5.2914GiB. Both fit memory but still
+generate/leave furniture and artifacts. Qwen2B v2:11.0547s/4.0387GiB allocated;
+Qwen4B Q4 Vulkan:1.2883s request/4.7842GiB sampled whole-board. These memory/
+timing scopes differ;no ranking or accuracy claim. Richer context still needs
+review. ObjectClear initial device-placement failures preserved;explicit local
+execution-device/resident-VAE compatibility copy works without vendor edits.
+Official weights SHA verified. No dependencies,1A/1B/1C/UI/default changes.
+Local side-by-side report and portable metrics;no binary upload. Status
+ready_for_handoff,FLUX acceptance blocked on normal authorized access. See
+research/experiments/PHASE1C_007.md and PHASE1C-007-windows-01.md for validation
+and exact next steps. Earlier007 preparation notes below are historical.
+Final checks:doctor/repo guard/script compilation PASS;68/68Python tests PASS
+in existing demo environment,none skipped;15artifact-attempt audit PASS;
+staged guard9files and whitespace PASS. No new browser E2E or FLUX run.
+
 PHASE1C-003 executed LaMa and PowerPaint v2.1 in two new independent environments.
 Six real matched runs: latest owner's working image/mask20 and public Desk TV,
 each against SD-ControlNet,LaMa and PowerPaint. Owner case inference/worker/peak

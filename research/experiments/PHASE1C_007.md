@@ -10,7 +10,7 @@ block is not a GPU OOM measurement. See access.json.
 Windows11,Python3.12.10,RTX4060 Laptop8188MiB,driver621.14,32GiB system RAM.
 Existing unchanged .venv-defurnish Torch2.7.1+cu128,Transformers4.57.3,Diffusers0.35.2,
 Accelerate1.12 imports ObjectClear and SDXL. No dependency upgrade needed. Qwen4B
-uses portable official llama.cpp b13742 CUDA12.4 binaries;release SHA checks and
+uses portable official llama.cpp b13742 Vulkan binaries;release SHA checks and
 archive CRC retained. Runtime is local-only and temporary server terminated after
 run. C++ memory is sampled whole-board,not a fabricated PyTorch allocation peak.
 
@@ -62,7 +62,7 @@ Payloads under ignored models/phase1c007-* and artifacts/phase1c007. Source,
 small metrics/manifests and final handoff are portable;binary transfer not yet
 configured. Existing environments and original viewer/editor drafts untouched.
 
-## Interim actual VLM results (inpainting downloads still running)
+## Interim actual VLM results (historical checkpoint;final results below)
 
 Native Vulkan release verified,explicit Vulkan0+projector and fit off.37/37layers
 GPU offload confirmed. First native attempt failed offload-log validation despite
@@ -101,3 +101,83 @@ containing only desired architectural surfaces and an expanded negative list;
 original prompt/settings/output remain unchanged. Native strength.99 remains
 first;any strength1 trial is a distinct declared configuration,not silent retry.
 This is exploratory conditioning,not a claim a larger model already solved removal.
+
+
+SDXL additional probes:1024x768 native-detail profile completed without OOM,
+then surfaces-v2 positive-only architectural text atstrength.99,and a distinct
+strength1.0 full-noise trial. All use fixed original image/mask/seed20steps. These
+are exploratory configurations,not pooled measurements or evidence the model
+already achieves clean-room quality. Original lower-resolution failures retained.
+ObjectClear preparation resumed after a short ranged HTTP response;incomplete
+parts never accepted and final full publisher SHA still required before inference.
+
+## Final actual results — supersedes preparation status above
+
+Four candidates executed on RTX4060 Laptop8GB. FLUX remains HTTP401 gated,
+not run. All four accessible model bundles now downloaded and publisher-SHA
+verified. Status:ready_for_handoff;FLUX execution criterion remains blocked.
+Existing1A/1B/1C and baseline environments unchanged. No new UI model promoted.
+No dependency installation:reused unchanged isolated .venv-defurnish.
+ObjectClear S-Lab1.0 research/noncommercial constraints remain applicable.
+
+15actual attempts:12completed,3failed. Five VLM attempts,five SDXL attempts,
+five ObjectClear attempts. FLUX access probe is not an inference attempt.
+Same public scene and frozen working masks throughout;no ground truth/accuracy.
+All-object mask covers52.7598% of image. Raw outputs and strict composites
+reviewed separately;hard composition accentuates resizing/color seams.
+
+| Run | Inference(s) | Worker(s) | Torch peak GiB | Sampled whole-board GiB |
+| --- | ---: | ---: | ---: | ---: |
+| sdxl-tv-512-001 |19.4581 |47.4276 |5.1290 |7.2100 |
+| sdxl-all-512-001 |17.0880 |41.9292 |5.1290 |7.1055 |
+| sdxl-all-1024-001 |23.7729 |48.6259 |5.2914 |7.4922 |
+| sdxl-all-1024-surfaces-v2-s099-001 |23.4673 |43.9577 |5.2914 |7.5098 |
+| sdxl-all-1024-surfaces-v2-s100-001 |23.2907 |41.9167 |5.2914 |7.5244 |
+| objectclear-tv-512-003 |21.0419 |45.0962 |5.5301 |7.5283 |
+| objectclear-all-512-003 |9.7836 |32.5943 |5.5301 |7.4912 |
+| objectclear-all-short512-004 |20.5388 |45.3599 |5.6806 |7.4121 |
+
+SDXL fits8GB without OOM,but regenerates black fixtures,posters,desks/chairs or
+cabinets. Higher resolution is sharper,not reliably empty;positive-only text
+and full-noise strength1 do not solve this scene. ObjectClear removes the TV
+and much of the desks,opening floor,but leaves/generates frames/chairs,wall
+artifacts and inconsistent fills. Neither yields a reliable clean empty room.
+
+ObjectClear follow-up uses official short-side512/BICUBIC/ceil16 resize688x512,
+not common512x384.20steps,seed73,CFG2.5,AGF retained. Original common profile
+results preserved. Official-size output still contains chairs/clutter.
+
+ObjectClear failure001:CPU/CUDA mismatch under model offload. Failure002:
+pinning VAE alone does not fix CPU input placement. Both retained with partial
+metrics,not usable completed inference durations. Successful compat-v3 copies
+the pinned licensed pipeline locally,replaces its single
+`device = self.unet.device` with `device = self._execution_device`,and keeps
+VAE resident on CUDA while large modules offload. Original vendor and weights
+unmodified;original/compatible SHA recorded. Explicit compatibility adaptation,
+not pristine upstream execution. Legacy stage label in short512 run says long512;
+profile,resize_profile and inference_size identify actual688x512 settings.
+
+Final VLMv2 worker time:Qwen2B33.4276s,Qwen4B12.0574s. Native request/torch
+inference scopes,backends,quantization,output lengths and shader warmth differ;
+no speed ranking. More descriptive context is observed,not measured inpainting
+quality improvement. Qwen4B mentions an unverified door;review text before use.
+No new candidate has been connected to the app or promoted over current default.
+
+Initial native4B attempt failed GPU-log validation despite actual returned text;
+explicit verbose Vulkan0/projector/fit-off retries confirmed37/37layers GPU.
+Early v1 trials were development snapshots;initial Qwen2B lacks runner hash.
+V2 VLMs reference published244d96f plus runner hashes. Later SDXL/ObjectClear
+reference9d8f22d plus exact then-dirty runner hashes. These are development
+feasibility trials,not clean-source repeated benchmark averages.
+
+Local artifacts/phase1c007/report.html shows input,mask,raw,composite,text and
+failures. validation.json contains real metrics/settings/output hashes.
+Weights/runtime/raw outputs stay ignored;no binary upload or shared store.
+All completed outputs validated;outside-mask equality is correctness,not accuracy.
+No new UI/browser E2E claimed. Existing app remains unchanged.
+
+Next:owner reviews actual outputs. FLUX needs normal authorized account access
+before a future distinct run;no license acceptance or alternate mirror used.
+Before UI promotion,use more real scenes and a separate paired VLM-to-inpainting
+quality evaluation. Do not promise hidden-background truth or replace defaults
+from memory feasibility alone. Exact checks/resume:PHASE1C-007-windows-01.md.

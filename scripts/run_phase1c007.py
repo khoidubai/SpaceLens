@@ -2,6 +2,7 @@
 import argparse
 import base64
 import hashlib
+import importlib.util
 from io import BytesIO
 import json
 import os
@@ -63,7 +64,8 @@ def torch_trial(args,image,mask,metrics,update):
     import torch
     from ml.defurnishing.models import Stage,release
     folder=verify(args.data_root,args.model,metrics)
-    with Stage(args.model+f' explicit-long{args.resolution}-profile',metrics['stages'],update) as stage:
+    resize_label='short512' if args.resize_profile=='objectclear-short512' else f'long{args.resolution}'
+    with Stage(args.model+f' explicit-{resize_label}-profile',metrics['stages'],update) as stage:
         start=time.perf_counter()
         if args.model=='qwen2b':
             from transformers import AutoProcessor,Qwen3VLForConditionalGeneration
@@ -91,7 +93,18 @@ def torch_trial(args,image,mask,metrics,update):
                 if subprocess.check_output(['git','rev-parse','HEAD'],cwd=vendor,text=True).strip()!=pin:raise ValueError('Wrong ObjectClear source')
                 if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=vendor,text=True).strip():raise ValueError('Modified ObjectClear source')
                 sys.path.insert(0,str(vendor))
-                from objectclear.pipelines import ObjectClearPipeline
+                original=vendor/'objectclear/pipelines/pipeline_objectclear.py'
+                text=original.read_text(encoding='utf-8')
+                old='        device = self.unet.device'
+                if text.count(old)!=1:raise ValueError('Unexpected official device-selection source')
+                compatible=args.output/'objectclear_compat.py'
+                compatible.write_text(text.replace(old,'        device = self._execution_device'),encoding='utf-8')
+                name='objectclear.pipelines.phase1c007_compat'
+                spec=importlib.util.spec_from_file_location(name,compatible)
+                module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module)
+                ObjectClearPipeline=module.ObjectClearPipeline
+                metrics.update(official_pipeline_sha256=sha(original),compatible_pipeline_sha256=sha(compatible),
+                    compatibility_edit='device = self.unet.device -> device = self._execution_device')
                 pipe=ObjectClearPipeline.from_pretrained_with_custom_modules(str(folder),torch_dtype=torch.float16,
                     variant='fp16',apply_attention_guided_fusion=True,local_files_only=True)
                 metrics.update(source_revision=pin,attention_guided_fusion=True)
@@ -105,6 +118,12 @@ def torch_trial(args,image,mask,metrics,update):
                     prompt='Architectural photograph of an empty room, uninterrupted orange painted walls and neutral walls, continuous gray carpet, white ceiling panels, existing windows, natural daylight, same perspective, bare clean interior surfaces.'
                     kwargs['negative_prompt']='furniture,chair,desk,table,sofa,bed,cabinet,shelf,television,monitor,painting,decorations,loose objects,people,extra windows,warped walls'
             parameter_headers(pipe,folder,metrics)
+            if args.model=='objectclear':
+                # Custom VAE encode path changes dtype outside forward. Keep this
+                # small component on CUDA while offloading the large encoders/UNet.
+                pipe.model_cpu_offload_seq=pipe.model_cpu_offload_seq.replace('->vae','')
+                pipe._exclude_from_cpu_offload=list(pipe._exclude_from_cpu_offload)+['vae']
+                metrics['compatibility_profile']='objectclear-execution-device-vae-resident-cuda-v3'
             pipe.enable_model_cpu_offload();pipe.enable_vae_slicing();pipe.enable_vae_tiling();pipe.set_progress_bar_config(disable=True)
             metrics.update(precision='float16',cpu_offload_sequence=pipe.model_cpu_offload_seq,prompt=prompt,settings=kwargs,
                 steps=args.steps,seed=73)
@@ -199,9 +218,16 @@ def run(args):
     image.save(args.output/'input.png');mask.save(args.output/'mask20.png')
     scale=args.resolution/max(image.size);size=tuple(max(64,round(x*scale/8)*8) for x in image.size)
     small=image.resize(size,Image.Resampling.LANCZOS);smallmask=mask.resize(size,Image.Resampling.NEAREST)
+    if args.resize_profile=='objectclear-short512':
+        if args.model!='objectclear':raise ValueError('Official short-side profile is ObjectClear-only')
+        scale=min(1.,512/min(image.size))
+        size=tuple((int(x*scale)+15)//16*16 for x in image.size)
+        small=image.resize(size,Image.Resampling.BICUBIC);smallmask=mask.resize(size,Image.Resampling.NEAREST)
     metrics=dict(runner_sha256=sha(Path(__file__)),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=SOURCE,text=True).strip(),model=args.model,case=args.case,status='running',stages=[],accuracy=None,input_sha256=sha(case/'input.png'),
         mask_sha256=sha(case/maskname),mask_expansion_working_pixels=20,mask_fraction=float((np.array(mask)>0).mean()),working_size=list(image.size),inference_size=list(size),
         profile=f'{args.model}-long{args.resolution}-steps{args.steps}-v1',vlm_mask_ignored=args.model.startswith('qwen'),vlm_task=args.vlm_task if args.model.startswith('qwen') else None,inpaint_task=args.inpaint_task if args.model=='sdxl' else None)
+    metrics['resize_profile']=args.resize_profile
+    if args.resize_profile=='objectclear-short512':metrics['profile']=f'objectclear-short512-steps{args.steps}-compat-v3'
     stop=threading.Event();samples=dict(sampled_board_peak_bytes=0,peak_total_rss_bytes=0)
     def monitor():
         own=psutil.Process()
@@ -245,5 +271,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--data-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--model',choices=['objectclear','sdxl','qwen2b','qwen4b'],required=True)
     p.add_argument('--case',choices=['tv','all'],default='tv');p.add_argument('--resolution',type=int,choices=[384,512,768,1024],default=512)
+    p.add_argument('--resize-profile',choices=['common-long-edge','objectclear-short512'],default='common-long-edge')
     p.add_argument('--inpaint-task',choices=['empty-room-v1','surfaces-v2'],default='empty-room-v1');p.add_argument('--strength',type=float,choices=[.99,1.],default=.99);p.add_argument('--vlm-task',choices=['remove-v1','empty-room-v2'],default='remove-v1');p.add_argument('--steps',type=int,default=20);p.add_argument('--native-backend',choices=['cuda124','vulkan'],default='cuda124')
     run(p.parse_args())

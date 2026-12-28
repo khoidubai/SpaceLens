@@ -57,6 +57,7 @@ def prepare(root,kinds):
                                     with urllib.request.urlopen(req,timeout=120) as response,part.open('wb') as out:
                                         if response.status!=206:raise ValueError('Server did not honor byte range')
                                         shutil.copyfileobj(response,out,1024**2)
+                                    if part.stat().st_size!=end-start+1:raise OSError('Short ranged response')
                                     error=None;break
                                 except (OSError,TimeoutError) as exc:
                                     error=exc;time.sleep(1)

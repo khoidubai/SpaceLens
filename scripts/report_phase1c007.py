@@ -20,7 +20,7 @@ def report(root):
         row=dict(run=directory.name,metrics=metrics,validation='failure retained')
         files=[]
         for file in sorted(directory.iterdir()):
-            if file.suffix not in {'.json','.png','.txt'}:continue
+            if file.suffix not in {'.json','.png','.txt','.py'}:continue
             files.append(dict(path=file.name,bytes=file.stat().st_size,sha256=sha(file)))
         row['files']=files
         if metrics['status']=='completed':
@@ -48,7 +48,7 @@ def report(root):
     access=json.loads((SOURCE/'research/experiments/phase1c-007/access.json').read_text(encoding='utf-8'))
     output=SOURCE/'research/experiments/phase1c-007/validation.json'
     output.write_text(json.dumps(dict(task='PHASE1C-007',ground_truth_accuracy=None,runs=rows,flux=access),indent=2)+'\n',encoding='utf-8',newline='\n')
-    page='<meta charset="utf-8"><title>SpaceLens actual five-model pilot</title><style>body{font:16px system-ui;margin:2rem;background:#f4f5f9}article{background:white;padding:1rem;margin:1rem 0}figure{display:inline-block;width:23%;vertical-align:top;margin:.5%}img{width:100%}pre{white-space:pre-wrap}</style><h1>SpaceLens actual pilot results</h1><p>Official public Desk. No ground-truth accuracy. Native output and strict composition are separate. Failures retained.</p>'+''.join(cards)
+    page='<meta charset="utf-8"><title>SpaceLens actual five-model pilot</title><style>body{font:16px system-ui;margin:2rem;background:#f4f5f9}article{background:white;padding:1rem;margin:1rem 0}figure{display:inline-block;width:23%;vertical-align:top;margin:.5%}img{width:100%}pre{white-space:pre-wrap}</style><h1>SpaceLens actual pilot results</h1><p>Official public Desk. No ground-truth accuracy. Native output and strict composition are separate. Failures retained.</p><article><h2>FLUX.1 Fill dev: blocked, not run</h2><p>Official gated repository returned HTTP401. No weights downloaded; no GPU time or memory measurement available.</p></article>'+''.join(cards)
     (folder/'report.html').write_text(page,encoding='utf-8')
     print('Validated',len(rows),'actual attempts;report',folder/'report.html')
 
