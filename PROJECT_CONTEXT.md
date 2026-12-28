@@ -267,3 +267,5 @@ No environment/checkpoint/ML-worker change. Handoff PHASE1B-001-windows-01.md an
 research/experiments/phase1b-001/validation.json contain exact evidence/resume steps.
 
 1C now supports optional English background text for SD-ControlNet only. User description is a desired fill hypothesis,not observed hidden geometry. LaMa has no text conditioning;PowerPaint remains held. No VLM installed. See PHASE1C-004 handoff.
+
+PHASE1C-005 supersedes no-VLM state:optional local SmolVLM-256M uses surrounding context crop and three short VQA questions. Conservative draft filtering and explicit user adoption before SD. Actual512/BF16 GPU trial peak0.6521GiB. Weak floor/lighting answers mean experimental use only;no hidden-background truth or accuracy gain. Runtime dependencies and1A/1B unchanged.

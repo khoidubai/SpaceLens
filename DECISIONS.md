@@ -345,3 +345,15 @@ decisions require evidence from the technical survey and owner acceptance.
   differ in architecture/task prompts. Do not present timings as repeated speed
   rankings or claim full-room restoration. Owner result images remain local.
 - See PHASE1C_003.md,phase1c-003/validation.json and latest handoff.
+
+## ADR-0020 — Optional local VLM with explicit review
+
+Owner authorizes a small VLM for1C. Use pinned official Apache2 SmolVLM-256M
+in the unchanged isolated defurnishing runtime. Strict safetensors restoration,
+local-only inference,shared GPU lease,process exit before inpainting. A context
+crop plus three short questions is more usable than the tested red-box/free
+caption prompts;all initial outputs remain in evidence. Exclude off-topic or
+furniture-containing answers from adoption draft,retain raw answers. Require user
+Use/edit before removal. Public case supports wall color only;floor/lighting
+responses unreliable. No auto-inpainting,accuracy gain or hidden-structure claim.
+No training/new runtime dependencies.1A/1B preserved. See PHASE1C-005 handoff.

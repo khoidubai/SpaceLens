@@ -56,6 +56,8 @@ run and schedule a distinct explicit configuration. LoopVGGT is an optimization,
 not another model. Save actual metrics, unsupported capabilities and failures;
 accuracy requires a documented reference/alignment protocol. GPU work is sequential.
 
+Owner authorizes PHASE1C-005:small local pretrained VLM for editable background suggestions in1C. Keep suggestions hypothetical,require user adoption,measure actual execution,preserve existing environments and1A/1B. No training.
+
 ## Shared working rules
 
 Owner authorizes PHASE1C-003:execute LaMa and PowerPaint v2-1 in separate

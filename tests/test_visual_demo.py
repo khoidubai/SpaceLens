@@ -86,6 +86,19 @@ class VisualDemoTests(unittest.TestCase):
         with self.assertRaises(ValidationError):RemoveRequest(**body,background_prompt='a'*401)
         self.assertEqual(self.client.post('/api/phase1c/remove',json={**body,'model':'lama','background_prompt':'white wall'}).status_code,422)
 
+    def test_vlm_suggestion_requires_selection_and_real_runtime(self):
+        for selected in [[],[True],['1'],list(range(65))]:
+            self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':selected}).status_code,422)
+        self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':[1]}).status_code,503)
+        self.assertEqual(self.client.post('/api/phase1c/suggest',json={'segmentation_id':'a'*32,'selected_ids':[1],'url':'https://example.org'}).status_code,422)
+
+    def test_vlm_draft_does_not_adopt_furniture_or_offtopic_answers(self):
+        from ml.defurnishing.background_vlm import reviewable_answers
+        text,rejected=reviewable_answers(['The wall is orange.','There is a black TV.','The picture is dark.'])
+        self.assertEqual(text,'The wall is orange.')
+        self.assertEqual(rejected,[1,2])
+        self.assertEqual(reviewable_answers(['A chair.','A table.','A lamp.'])[0],'')
+
     def test_manual_room_editor_is_separate_from_reconstruction(self):
         for url in ['/', '/room-editor']:
             response = self.client.get(url)

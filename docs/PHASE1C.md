@@ -124,3 +124,25 @@ API rejects nonempty text for unsupported models. Effective positive/negative
 prompts remain in local metrics for reproducibility. Description is a user
 hypothesis;no measured quality improvement or hidden-background accuracy claim.
 No VLM has been added. Refresh page after updating server.
+
+## Local VLM suggestions
+
+Select objects and SD-ControlNet,then Suggest background with AI. A separate
+SmolVLM-256M job crops a context region around the selected boxes and describes visible
+surrounding surfaces. Read the suggestion,click Use this description and edit
+before Remove. It never auto-runs inpainting. Selection changes invalidate adoption
+of old suggestions. Suggestions are uncertain;hidden background remains unknown.
+
+Official Apache2 checkpoint HuggingFaceTB/SmolVLM-256M-Instruct,revision
+`d039ab0d4b9311b617e8ffec1d06c8464364aeb3`. Preparation script
+`prepare_small_vlm.py --data-root <existing-data-root>` uses existing
+`.venv-defurnish` (Torch2.7.1+cu128/Transformers4.57.3),with no dependency changes.
+Models stay under ignored models/smolvlm-256m;publisher LFS SHA verified.
+Inference is offline,no remote code,no API/image upload. BF16,eager,single512px
+image,no splitting,three greedy32token questions. Strict checkpoint diagnostics checked.
+`POST /api/phase1c/suggest` accepts completed segmentation_id and selected_ids;
+returns a durable job with metrics/background_suggestion. Shared GPU lock and
+cross-process lease retained;worker exits before SD removal. Model is not resident
+beside inpainting. Job metrics store raw text and review suggestion locally.
+
+Final conditioning uses three simple VQA questions (wall color,floor,lighting). Answers without the requested surface keyword or mentioning furniture are excluded from the adoption draft;all raw answers remain local. This conservative filter is not a semantic accuracy guarantee. The public Desk draft retains wall color;floor/lighting answers are unsuitable. Initial red-box/free-caption trials are retained and not represented as final quality successes.

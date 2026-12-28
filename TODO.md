@@ -84,3 +84,7 @@ setup dependency, not evidence that local infrastructure failed. Windows and
 macOS may take separate survey subtasks after recording disjoint boundaries.
 
 PHASE1C-004: done,windows/codex,`codex/phase1c-background-prompt`. Optional bounded background prompt for SD-ControlNet,EN/VI UI,exact effective prompt retained in local job metrics. LaMa explicitly rejects text;no VLM installed. Next:matched quality evaluation;no improvement claim.
+
+PHASE1C-005: done,windows/codex,`codex/phase1c-small-vlm`. Owner authorizes small local VLM integration. Acceptance:verified pinned checkpoint,real GPU suggestion,review/edit before inpainting,shared GPU lease,UI/API validation and handoff. Reuse unchanged verified defurnishing runtime;preserve1A/1B.
+
+PHASE1C-005 results:4real VLM trials plus public browser segmentation/removal;67tests PASS. Final reviewed draft retains correct wall color,omits unsuitable floor/lighting answers. No general accuracy gain. Next:owner review and broader matched image/mask/seed comparison before model promotion.

@@ -32,6 +32,12 @@ class RemoveRequest(BaseModel):
     background_prompt: str = Field(default='', max_length=400)
 
 
+class SuggestRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    segmentation_id: str
+    selected_ids: list[StrictInt] = Field(min_length=1,max_length=64)
+
+
 def model_registry(root):
     source = Path(__file__).resolve().parents[3]
     registry = read_json(source / 'configs/removal_models.json')['models']
@@ -76,6 +82,8 @@ class ObjectJobs:
         interpreter = self.store.root / environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         if not interpreter.is_file():
             raise HTTPException(503, 'Isolated defurnishing environment is missing')
+        if operation=='suggest' and not (self.store.root/'models/smolvlm-256m/verified-files.json').is_file():
+            raise HTTPException(503,'Local VLM weights unavailable')
         if operation=='remove' and model!='sd-controlnet' and not next(m['available'] for m in model_registry(self.store.root) if m['id']==model):
             raise HTTPException(503, 'Removal model is not enabled or weights are unavailable')
         try:
@@ -144,6 +152,10 @@ def register(app, store, runner, static):
     @app.post('/api/phase1c/remove', status_code=202)
     def remove(body: RemoveRequest):
         return jobs.submit('remove', body.model_dump())
+
+    @app.post('/api/phase1c/suggest',status_code=202)
+    def suggest(body: SuggestRequest):
+        return jobs.submit('suggest',body.model_dump())
 
     @app.get('/api/phase1c/jobs/{identity}')
     def job(identity: str):

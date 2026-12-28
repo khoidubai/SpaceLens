@@ -332,3 +332,5 @@ candidates. Reconstruction source/environments unchanged. See presentation READM
 and docs/handoffs/PRESENTATION-001-windows-01.md. Branch docs/windows/progress-presentation.
 
 PHASE1C-004 adds optional400character background description to1C SD-ControlNet. Empty input preserves original prompt. UI disables text for LaMa;API rejects unsupported text/model combinations. Effective prompt saved locally;no new dependencies or1A/1B changes. Quality improvement remains unmeasured;VLM integration requires a separate feasibility survey.
+
+PHASE1C-005:optional local SmolVLM-256M integrated into1C with separate Suggest/Use/edit flow. Existing isolated runtime reused unchanged.4actual trials retained;final public Desk browser VLM4.9775s inference/15.8809s worker/0.6521GiB allocated. Draft wall color correct;floor/lighting unsuitable and filtered. Actual reviewed-prompt SD removal11.0248s/26.0977s/3.1778GiB;outside-mask preservation verified.67Python tests,JS/repo guards and browser adoption/selection/language checks PASS. No measured quality gain;1A/1B unchanged. See PHASE1C-005 handoff and phase1c-005 evidence.

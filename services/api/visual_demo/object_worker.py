@@ -167,6 +167,10 @@ def run(root, identity):
             metrics['gpu']=torch.cuda.get_device_name()
             update('Loading verified local models')
             if job['operation']=='segment':detect(root,config,image,folder,job['request'],metrics,update)
+            elif job['operation']=='suggest':
+                from ml.defurnishing.background_vlm import suggest
+                objects=read(root/'artifacts/phase1c'/job['request']['segmentation_id']/'objects.json')
+                suggest(root,image,objects,job['request']['selected_ids'],metrics,update)
             else:remove(root,config,image,folder,job['request'],metrics,update)
         job.update(status='completed',stage='Completed')
     except Exception as error:
