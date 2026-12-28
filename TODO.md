@@ -88,3 +88,7 @@ PHASE1C-004: done,windows/codex,`codex/phase1c-background-prompt`. Optional boun
 PHASE1C-005: done,windows/codex,`codex/phase1c-small-vlm`. Owner authorizes small local VLM integration. Acceptance:verified pinned checkpoint,real GPU suggestion,review/edit before inpainting,shared GPU lease,UI/API validation and handoff. Reuse unchanged verified defurnishing runtime;preserve1A/1B.
 
 PHASE1C-005 results:4real VLM trials plus public browser segmentation/removal;67tests PASS. Final reviewed draft retains correct wall color,omits unsuitable floor/lighting answers. No general accuracy gain. Next:owner review and broader matched image/mask/seed comparison before model promotion.
+
+PHASE1C-006:owner requests actionable empty-room prompts and automatic filling. Fixed empty-room intent is composed with filtered VLM observations;this template is explicit in metrics,not presented as new VLM reasoning. New suggestion automatically fills editable field;no Use button. Selection changes clear untouched automatic draft,manual edits retained. SD custom prompt is placed first to avoid burying intent after default text. Masks and1A/1B unchanged;Select all still required for all detected objects. No new model or quality claim.
+
+PHASE1C-006 done,windows/codex,`codex/phase1c-empty-room-prompt`:68tests,real browser automatic prompt/29selected-object SD completion and2export validations PASS. Effective prompt priority verified. Shared handoff PHASE1C-006-windows-01.md. No quality gain claim;next owner feedback and matched quality comparison.

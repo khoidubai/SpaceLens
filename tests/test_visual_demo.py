@@ -97,7 +97,17 @@ class VisualDemoTests(unittest.TestCase):
         text,rejected=reviewable_answers(['The wall is orange.','There is a black TV.','The picture is dark.'])
         self.assertEqual(text,'The wall is orange.')
         self.assertEqual(rejected,[1,2])
+        self.assertEqual(reviewable_answers(['The wall is orange.','There are windows on the floor.','A lamp.'])[0],'The wall is orange.')
         self.assertEqual(reviewable_answers(['A chair.','A table.','A lamp.'])[0],'')
+
+    def test_empty_room_prompt_has_actionable_intent_and_bounded_context(self):
+        from ml.defurnishing.background_vlm import empty_room_prompt
+        prompt=empty_room_prompt('The wall is orange.')
+        self.assertIn('Empty unfurnished room',prompt)
+        self.assertIn('clean floor and ceiling',prompt)
+        self.assertIn('no furniture or loose objects',prompt)
+        self.assertIn('The wall is orange.',prompt)
+        self.assertLessEqual(len(empty_room_prompt('orange wall '*200)),400)
 
     def test_manual_room_editor_is_separate_from_reconstruction(self):
         for url in ['/', '/room-editor']:

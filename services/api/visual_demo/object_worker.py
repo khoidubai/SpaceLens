@@ -118,7 +118,7 @@ def remove(root, config, image, folder, request, metrics, update):
     view['inpaint_prompt']='a photograph of the same indoor room, clean bare architectural surfaces, continuous surrounding wall and floor texture, empty space, no objects'
     context=request.get('background_prompt','').strip()
     if context:
-        view['inpaint_prompt'] += ', background to fill: '+context
+        view['inpaint_prompt'] = context+', photograph of the same room, matching architectural perspective'
     metrics['background_prompt']=context
     view['negative_prompt']='furniture, objects, people, '+', '.join(o['label'] for o in selected)+', television, screen, warped walls, extra windows'
     metrics['profile']='phase1c-selected-objects-sd512-35steps-seed73-control0.6-v2'

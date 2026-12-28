@@ -146,3 +146,14 @@ cross-process lease retained;worker exits before SD removal. Model is not reside
 beside inpainting. Job metrics store raw text and review suggestion locally.
 
 Final conditioning uses three simple VQA questions (wall color,floor,lighting). Answers without the requested surface keyword or mentioning furniture are excluded from the adoption draft;all raw answers remain local. This conservative filter is not a semantic accuracy guarantee. The public Desk draft retains wall color;floor/lighting answers are unsuitable. Initial red-box/free-caption trials are retained and not represented as final quality successes.
+
+## Updated empty-room prompt flow (PHASE1C-006)
+
+Supersedes the earlier Use step:Suggest background automatically fills the editable
+Desired background field with fixed empty-room intent plus filtered VLM context.
+Review/edit if desired,then Remove. No automatic inference removal. Select all
+for all detected objects;only masked pixels change and missed objects can remain.
+Changing selection clears untouched generated draft;manual edits remain. Custom
+SD prompt takes priority before a short same-room perspective suffix. Raw VLM
+answers,observed context and prompt-composition provenance remain in job metrics.
+This changes prompting/interaction,not the pretrained VLM or proven image quality.

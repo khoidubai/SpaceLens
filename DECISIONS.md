@@ -357,3 +357,15 @@ furniture-containing answers from adoption draft,retain raw answers. Require use
 Use/edit before removal. Public case supports wall color only;floor/lighting
 responses unreliable. No auto-inpainting,accuracy gain or hidden-structure claim.
 No training/new runtime dependencies.1A/1B preserved. See PHASE1C-005 handoff.
+
+## ADR-0021 — Automatic editable empty-room prompt
+
+Owner explicitly supersedes ADR-0020 manual Use step:AI-generated draft fills
+Desired background automatically;Remove remains a separate user action. Compose
+fixed empty-room intent plus filtered VLM context,retaining raw answers and
+composition provenance. Do not claim the tiny VLM independently wrote the task
+instruction. Context capped120characters and requested prompt prioritized before
+SD default suffix. Empty user prompt keeps historical behavior. Changing selection
+clears untouched automatic text;manual edits survive. All detected-object removal
+requires Select all;unmasked pixels and missed objects remain unchanged. No new
+model,training,1A/1B changes or measured quality improvement implied.

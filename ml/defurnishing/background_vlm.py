@@ -10,10 +10,18 @@ def reviewable_answers(answers):
     fields=[r'\bwall\b',r'\bfloor\b',r'\b(light|lighting|daylight|sunlight|illuminated)\b']
     for i,answer in enumerate(answers):
         mentions_object=any(re.search(r'\b'+re.escape(word)+r'\b',answer,re.I) for word in FURNITURE)
-        if not re.search(fields[i],answer,re.I) or mentions_object:
+        mentions_opening=bool(re.search(r'\b(door|doors|window|windows|sign)\b',answer,re.I))
+        if not re.search(fields[i],answer,re.I) or mentions_object or mentions_opening:
             rejected.append(i)
         else:accepted.append(answer)
     return '; '.join(accepted),rejected
+
+
+def empty_room_prompt(context):
+    intent=('Empty unfurnished room, bare walls, clean floor and ceiling, continuous surfaces, '
+            'matching perspective and lighting, no furniture or loose objects.')
+    context=' '.join(context.split())[:120].rsplit(' ',1)[0] if len(' '.join(context.split()))>120 else ' '.join(context.split())
+    return intent+(' Context: '+context if context else '')
 
 
 def suggest(root,image,objects,selected_ids,metrics,update):
@@ -62,9 +70,9 @@ def suggest(root,image,objects,selected_ids,metrics,update):
         metrics['review_note']='Experimental VLM;answers missing the requested surface or mentioning furniture excluded. Review all remaining claims.'
         metrics['vlm_questions']=questions
         metrics['vlm_answers']=answers
-        if not text:raise ValueError('No usable surface description;enter background manually')
+        metrics['context_available']=bool(text)  # Empty context yields only the explicit user-requested intent template.
         metrics.update(vlm_model=manifest['repository'],vlm_revision=manifest['revision'],
-            profile='context512-bf16-eager-3questions32tokens',background_suggestion=text[:400],raw_suggestion='; '.join(answers),vlm_instruction=instruction,
+            profile='context512-bf16-eager-3questions32tokens',background_suggestion=empty_room_prompt(text),observed_context=text,prompt_composition='fixed empty-room intent plus filtered VLM context',raw_suggestion='; '.join(answers),vlm_instruction=instruction,
             selected_ids=selected_ids,requires_user_review=True,hidden_background='unknown',strict_loading=info)
         del model,processor,inputs,tokens
     release()
